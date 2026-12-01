@@ -143,9 +143,26 @@ keeps its looks (M2's feature file) and its composed UI beside it.
 
 - a kind or feature key that is not an axis or `box`;
 - a literal or `var()` fallback outside primitives;
-- M5's contrast and motion rules.
+- M5's contrast and motion rules;
+- a source token or look that no output emits (M10).
 
 `cl-primitive-verify` checks the same model.
+
+**M10. Unused stays available, and dev uses it (owner 2026-12-01).** "we want
+unused to stay available to become used it needs to be used during dev at
+least then so we stop having confusion." Every look, variant, state and token
+in a source file is emitted, so the dev build loads it and it can be picked.
+Nothing is held as data only (`$extensions … unused`). Nothing is removed,
+parked or proposed for removal because no caller renders it yet. Being unused
+is never a finding to clean up. Only M7's build trimming leaves a look out of
+a release bundle, and it does that by import, never by deleting the source.
+It applies to:
+
+- Button's 7 parked looks: `destructive`, `destructive-hover`, `primary-hover`,
+  `primary-active`, `primary-disabled`, `secondary-hover` and `ghost-hover` (A3);
+- the 132 never-emitted tokens (A4);
+- the presets' `background-image` / `background-alpha` pair. Withdrawn: my
+  2026-11-30 proposal to remove it.
 
 **Open:** axis 5. The ADR types `animation` as a duration only. DTCG has no
 animation or keyframes type. Recommended: the axis keeps the duration, and
@@ -177,11 +194,11 @@ batch, checked by a command. Approval comes between phases.
 | A2b | *Built 2026-11-30; waiting for the owner on screen.* The `PENDING` keys left the kind and feature files. Only the presets' inline-chain pair remains. `kinds/base.css` (generated, imported first) holds one focus ring (`border.focus`, `borderWidth.thin`, `outlineOffset.md`, no fallbacks), the cursor by role, and reduced motion, all under `:where()`. The ring replaces 10 per-kind outlines and the interactive rules' `currentColor` ring. `pointer-events: none` is gone; a disabled Card link drops its `href`. Eight one-sided borders take `sides` and write logical properties. Physical padding and margin became `box`, with `$type: dimension`. The transcript reader's `overflow-wrap` became `wrap-anywhere`; its `overflow` was already Card's. Surfaces get the forced-colors edge | `kind-css.mjs`, its test, `build.mjs`, `Card.svelte`, `TranscriptReader.svelte`; the kind and feature files (one batch) | CSS diff limited to these rules (reviewed line by line); 36 token tests; `pnpm check` 0 errors in both packages; owner on screen |
 | A2c | Literals become aliases, composites become DTCG objects, and the validator turns strict on both. Needs A4's axis files first | the kind and preset files | `ds:tokens:check`; screenshots |
 | A2d | Attribute states (M6): the generator drops `:hover`, `:active`, `:focus-visible` and `data-state="checked"` once the behaviors emit the attributes (A3 onward). The undefined `--hover-filter` / `--active-filter` brightness looks become state-section deltas per kind | `kind-css.mjs`, per kind | owner on screen, per kind |
-| A3 | Button, the reference action (K4, K5): states from behaviors, slots rendered, hover and pressed looks live, the schema from the generated unions | `use-button.svelte.ts`, `Button.svelte`, `button.tokens.json`, `schema.ts`, `Button.test.ts` | `pnpm check`; tests; owner on screen |
+| A3 | Button, the reference action (K4, K5): states from behaviors, slots rendered, the schema from the generated unions. The 7 parked looks are emitted (M10): `destructive` as a variant beside `danger` (the owner chooses which name a caller gets; neither is dropped), and the hover, pressed and disabled looks as state entries. Nothing stays under `unused` | `use-button.svelte.ts`, `Button.svelte`, `button.tokens.json`, `schema.ts`, `Button.test.ts` | `pnpm check`; tests; owner on screen |
 | A4 | `semantic/` becomes the 11 axis files; feature looks leave the global set (K3) | token moves + aliases, one batch | `ds:tokens:check` identical output |
 | A5 | One layer order (K6) | `index.css` files | `pnpm check`; live look unchanged |
 | A6 | Build trimming (K7) | component CSS imports, `app.css` | dev loads every kind; a build bundles only imported kinds |
-| A7 | The remaining K8 notes rewritten, or moved to `docs/history/` with a "superseded by" header; `ADR-001-STYLE-MACRO.md` per the owner's OK | the notes, 5 per phase | no note teaches a superseded rule |
+| A7 | The remaining K8 notes rewritten, or moved to `docs/history/` with a "superseded by" header, `ADR-001-STYLE-MACRO.md` included; none deleted (M10) | the notes, 5 per phase | no note teaches a superseded rule |
 | A8 | The other references, one pattern per phase: field, overlay (Dialog), collection (Tabs), surface (Card), status (Badge), text | per pattern | as A3 |
 
 ### Verified state (2026-11-26)
@@ -1734,7 +1751,7 @@ Recorded per phase in the log below.
   The re-key is proven by every CSS output staying byte-identical (232, 0 changed). Only `PresetRecord`'s type tree and the manifest's paths changed, to the new source shape. Variable names and the type id lists are unchanged.
 
   Found:
-  - Every preset's `background-image` is `none` and every `background-alpha` is `1`: the inline chain's own fallbacks. They are kept as pending; removing them needs the owner's OK.
+  - Every preset's `background-image` is `none` and every `background-alpha` is `1`: the inline chain's own fallbacks. They are kept as pending. Owner 2026-12-01 (M10): they stay, and the proposal to remove them is withdrawn.
   - `retro`'s `cl-crt-flicker 0.1s steps(2, end) infinite` runs about 10 cycles a second. If it flashes, it breaks WCAG 2.3.1; it is for the M5 validator.
   - The build still reads the old tree's kind files (`src/lib/design/components`). The package copies were rewritten to stay byte-identical (E1).
 - 2026-11-30 — **A2b built: cross-cutting rules out of the kind files.** The generated CSS changes, reviewed line by line, are:

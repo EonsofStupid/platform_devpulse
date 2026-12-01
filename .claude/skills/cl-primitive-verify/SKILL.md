@@ -70,8 +70,11 @@ components/<kind>/               — <Kind>.svelte, <kind>.tokens.json, <kind>.g
 - [ ] Composites are DTCG objects; a `shadow` is an object or a list of layer objects, never a
       CSS string
 - [ ] `tone` only on status kinds (plan 0006 §0s D2)
-- [ ] `base` gives a border (transparent if unseen), so the edge shows in forced colors
-- [ ] Nothing parked as unused looks: report each `$extensions … unused` entry
+- [ ] No focus outline, cursor or forced-colors edge in the file: the generator's `kinds/base.css`
+      and the surface edge own them (plan 0006 M5)
+- [ ] Every look in the file is emitted, used or not (plan 0006 M10). A look held as data
+      (`$extensions … unused`) is a finding: it moves into its section so dev loads it. Never
+      report a look for removal because no caller renders it
 
 ### 4. Component — `components/<kind>/`
 
