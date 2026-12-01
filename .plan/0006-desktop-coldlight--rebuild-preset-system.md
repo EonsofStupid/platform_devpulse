@@ -4,18 +4,369 @@ boundary: desktop-coldlight
 paths:
   - packages/coldlight/
   - interfaces/desktop/scripts/build/styledictionary/
+  - interfaces/desktop/src/lib/design/
 touches: [desktop-models, desktop-chat, desktop-devtools]
 status: draft
 owner: Jesse Hades Hall
 created: 2026-10-10
-updated: 2026-10-27
+updated: 2026-11-30
 supersedes: []
 specs:
-  - interfaces/desktop/src/lib/design/MASTER-PLAN.md
+  - packages/coldlight/ADR-001-RENDER-FORGE.md
+  - packages/coldlight/COMPOSITION-CONTRACT.md
+  - packages/coldlight/VISUAL-LANGUAGE.md
   - Design Tokens Format Module 2025.10 (W3C DTCG)
 ---
 
 # Rebuild the ColdLight preset system
+
+## ColdLight as a full design system and engine — 2026-11-26
+
+Owner, 2026-11-26: "I also need to fix my notes for coldlight so its truly a
+real full Design system and engine", after asking whether everything deleted
+was restored, and: "the components are also going to be the base for
+coldlight my design system … all of my major boundaries had notes and docs
+saved to make it clear."
+
+This section governs the work below it. The model ruled on 2026-11-30 comes
+first and wins over anything later in this plan or in any ColdLight note. The
+rest are proposals from 2026-11-26 still awaiting approval: one current
+specification (N), ColdLight's engine made real and single-sourced (E), and the
+deleted ColdLight files brought back through `recovered/` (R).
+
+### The model — owner rulings 2026-11-30
+
+> "the goal for coldlight is to be a full llibrary and design engine. Style
+> dictionary is the engine. We have 11 axis, and then from there we have the
+> raw css for style dictionary when it produces we have it tree shake during
+> our multi stage building where it allows us to have the full library
+> available during dev and then at build we include what is necessary"
+>
+> "the sections should just be predictable logical our files need to be
+> limited to the proper 11 axis and then the names files should be the 11 json
+> that are named"
+>
+> "accessible is crosscutting and not an axes"
+>
+> "get anything that conflicts with this updated and aligned"
+
+It extends §0s (2026-10-22, D1–D6) and changes none of its rulings. The
+11 axes are ADR-001's locked table.
+
+**M1. Eleven axes, one spelling.** `backgroundColor`, `backgroundBlur`,
+`shadow`, `border`, `animation`, `transition`, `typography`, `gradient`,
+`color`, `borderRadius`, `opacity`. Each is one DTCG `$type`. The axis name
+is spelled the same everywhere: in file names, token keys and generator code.
+CSS property names appear only in generated CSS. Expanded, the composites
+give 19 CSS properties. That includes `border-style` and `transition-delay`,
+which today's 17 lack, because the kind files write composites as CSS text.
+
+**M2. Token files.**
+
+| Tier | Files | Holds |
+| --- | --- | --- |
+| Primitives | grouped by raw value type (color, dimension, duration, …) | raw values only; the only place a literal may appear |
+| Semantic | exactly 11 files, `semantic/<axis>.tokens.json` | purpose-named tokens (the §0s role vocabulary: surface, raised, accent, danger …), each an alias of a primitive |
+| Presets | the six families, `presets/<family>.tokens.json` | each family's roles, as aliases of semantic tokens |
+| Kind | `components/<kind>/<kind>.tokens.json` | M3 |
+| Feature | `domains/<domain>/features/<feature>/<feature>.tokens.json` (§5) | a feature's own looks, same sections and keys as a kind file |
+
+Layout values (space, size, breakpoint, z-index) are primitives that Tailwind
+reads for layout. They are not axes. Topic files that are one feature's look
+(today `semantic/{chat,wizard,claude,layout}`, `presets/chat`) move to their
+feature (0s.7).
+
+**M3. The kind file.** Six sections, always in this order: `base`,
+`variant`, `size`, `tone`, `state`, `part`. Inside a section the only keys
+are the 11 axis names, plus one non-axis group, `box`, allowed only in
+`size` and `part`. `box` holds the component's own dimensions: `height`,
+`paddingInline`, `paddingBlock`, `gap` and `iconSize`. They come from
+dimension primitives. They are not page layout, so they are not Tailwind's.
+Every value is an alias. Composites are DTCG objects, never CSS strings. A
+`shadow` is a list of layers (depth, bevel, glow, per
+`scripts/docs/sprints/SPRINT-COLDLIGHT-PIPELINE.md:110`), written as one
+`box-shadow`.
+
+**M4. Variant and tone:** §0s.2 unchanged. Actions keep `primary`,
+`secondary`, `ghost` and `danger` as variants. `tone` (Spectrum's six) is for
+status kinds only (D2). Spectrum S2's Button takes `negative` as a variant the
+same way.
+
+**M5. Accessibility is cross-cutting, never an axis.** Each rule lives in one
+place, so no kind file can leave it out:
+
+| Rule | Owner |
+| --- | --- |
+| Roles, `aria-*`, keyboard, and the state attributes `data-hovered`, `data-pressed`, `data-focus-visible`, `data-selected`, `data-disabled`, `data-open` (§0s.4) | behaviors |
+| One global focus-ring token (color, width, offset), drawn as an `outline` on `[data-focus-visible]` in the base layer, never as a shadow | generator |
+| `prefers-reduced-motion`: the animation and transition axes go to zero | generator |
+| `forced-colors`: every kind has a transparent border in `base`, so its edge shows when shadows, gradients and blur are dropped | generator |
+| Text and background contrast at least 4.5:1 for every variant × tone × state; no flashing more than 3 times a second | validator |
+| Color never the only signal (WCAG 1.4.1): `danger` and the status tones also carry an icon or text | component |
+
+**M6. States and specificity.** The generator selects states only through
+M5's attributes: no `:hover` or `:active`. It emits them in a fixed order
+(hover → focus-visible → pressed → selected → open → disabled) so the later
+state wins. Selectors sit in `:where()`, so the CSS layer order alone decides
+between base, kind, scope and feature rules. That order is declared once, in
+one file.
+
+**M7. Engine and build.** Style Dictionary is the engine and emits all raw
+CSS. Foundation CSS (primitives, semantic, scopes, base, focus ring) ships
+whole. Each component imports its own kind CSS. In dev the full library loads;
+in a build only the imported kinds are bundled.
+
+**M8. Library and features.** ColdLight holds each kind once:
+`primitives/<kind>/` (behavior and ARIA, no styling) and `components/<kind>/`
+(the styled product people import). A feature never copies a component. It
+keeps its looks (M2's feature file) and its composed UI beside it.
+
+**M9. The gate.** The token validators fail the build on:
+
+- a kind or feature key that is not an axis or `box`;
+- a literal or `var()` fallback outside primitives;
+- M5's contrast and motion rules.
+
+`cl-primitive-verify` checks the same model.
+
+**Open:** axis 5. The ADR types `animation` as a duration only. DTCG has no
+animation or keyframes type. Recommended: the axis keeps the duration, and
+the kind file's `state` section names the keyframes.
+
+### Conflicts with the model (found 2026-11-30)
+
+| # | Where | Conflict |
+| --- | --- | --- |
+| K1 | all 20 kind files | keys are CSS properties; Button 14 of 16, Panel 12 of 13; composites are CSS strings; raw `oklch(…)` literals (Button) |
+| K2 | `interfaces/desktop/scripts/build/styledictionary/kind-css.mjs` | concern groups instead of axes; `:hover` / `:active` beside `[data-pressed]`; `checked` on `data-state`; literal fallbacks (`2px`, `currentColor`, `brightness(1.1)`); no reduced-motion, forced-colors or `:where()` |
+| K3 | `tokens/src/semantic/` (15 topic folders), `presets/chat.tokens.json` | not the 11 axis files; feature looks in the global set |
+| K4 | behaviors | `usePress`, `useHover` emit no attribute and nothing uses them; `useButton` sets `role="button"` on a native button and `aria-disabled` without `disabled`; toggle uses `data-state="on"` |
+| K5 | `components/button/` | `tokens.ts` (second token source, exported); `schema.ts` hand-types the variants; header `@defaults` literals; icon and label slots never rendered; hover and pressed looks parked under `unused` |
+| K6 | CSS layers | three orders: `styles/index.css:4`, kinds imported into `layer(components)`, §4 |
+| K7 | build | `app.css` imports the whole library in every build |
+| K8 | notes teaching 8 or 20 axes, `intent`, `preset`, inline `renderForge` or `useColdLight` | `ADR-001-RENDER-FORGE.md`, its near-copy `ADR-001-STYLE-MACRO.md`, `CLAUDE.md`, `.claude/CLAUDE.md`, `DesignArchitecture.md`, `MASTER-PLAN.md`, `COLDLIGHT.md`, `CLASS_COMPOSITION.md`, `INVENTORY.md`, `STYLE_GUIDE.md`, `VISUAL-LANGUAGE.md`, `PRESET_SYSTEM.md`, `config/coldlight/styledictionary/SD5-OKLCH.md`, `docs/S2-STYLE-MACRO-REFERENCE.md` |
+| K9 | `.claude/skills/cl-primitive-verify/SKILL.md` | requires `_internal/`, `_shared/cn.js`, `useColdLight()`, zero ARIA in shells |
+
+### Alignment phases (2026-11-30)
+
+At most 5 hand-written files per phase. A mechanical conversion is one
+batch, checked by a command. Approval comes between phases.
+
+| # | Outcome | Files | Check |
+| --- | --- | --- | --- |
+| A1 | The rule sources state the model (K8 in part, K9) | this plan, `ADR-001-RENDER-FORGE.md`, `CLAUDE.md`, `.claude/CLAUDE.md`, `cl-primitive-verify/SKILL.md` | no rule source names 8 or 20 axes, `intent`, `preset` or inline `renderForge` as current |
+| A2 | Generator and validator on the model (K2): axis keys, `box`, attribute states in order, `:where()`, the M5 blocks, no fallbacks. The 20 kind files are converted in one batch (K1) | `kind-css.mjs`, `kind-coverage`, the conversion script, the global focus-ring token | `ds:tokens:check`; generated CSS for every kind the same as before except the named changes |
+| A3 | Button, the reference action (K4, K5): states from behaviors, slots rendered, hover and pressed looks live, the schema from the generated unions | `use-button.svelte.ts`, `Button.svelte`, `button.tokens.json`, `schema.ts`, `Button.test.ts` | `pnpm check`; tests; owner on screen |
+| A4 | `semantic/` becomes the 11 axis files; feature looks leave the global set (K3) | token moves + aliases, one batch | `ds:tokens:check` identical output |
+| A5 | One layer order (K6) | `index.css` files | `pnpm check`; live look unchanged |
+| A6 | Build trimming (K7) | component CSS imports, `app.css` | dev loads every kind; a build bundles only imported kinds |
+| A7 | The remaining K8 notes rewritten, or moved to `docs/history/` with a "superseded by" header; `ADR-001-STYLE-MACRO.md` per the owner's OK | the notes, 5 per phase | no note teaches a superseded rule |
+| A8 | The other references, one pattern per phase: field, overlay (Dialog), collection (Tabs), surface (Card), status (Badge), text | per pattern | as A3 |
+
+### Verified state (2026-11-26)
+
+Method: git history of every deletion on `main` compared with the index by
+blob and by moved-file similarity; two read-only reviews of the package code
+and of every note; `node scripts/build/styledictionary/build.mjs --check`.
+
+1. **ColdLight exists twice.** `packages/coldlight/` has 1,670 tracked files.
+   `interfaces/desktop/src/lib/design/` has 4,443. It came back in
+   `2cd13bb9` (2026-11-06). The old tree is still the live one:
+   - `src/app.css:2` imports `./lib/design/index.css`, not the package's.
+     The desktop copy lacks `border-default.css`.
+   - `sd.config.mjs:159-161` reads token sources from
+     `src/lib/design/tokens/src` and kind tokens from
+     `src/lib/design/components`. The 20 package `<kind>.tokens.json` files
+     are byte-identical copies that the build does not read.
+   - `build.mjs:165-170` mirrors about 109 outputs back into the old tree.
+   - 37 app files import `$lib/design/...` (102 lines).
+   - The desktop's `tsconfig.json:14` excludes `src/lib/design/**`, so none of
+     it is type-checked.
+   - `interfaces/desktop/scripts/build/styledictionary/tokens/src` (160 files)
+     is a third, unread, byte-identical copy.
+2. **The token build is current.** `--check`: 232 outputs verified, 0 changed.
+   It reports 52 `$description` collisions.
+3. **Engine gaps:**
+   - `catalog/`, `taxonomy/` and `recipes/` are empty, and `patterns/` exports
+     nothing.
+   - `provider/` and `attachments/` have no export and no importer.
+   - `ds:generate` and `ds:validate` point at missing scripts, so `ds:build`
+     fails after the token step.
+   - `coldlight:generate` loads a deleted config.
+   - There is no Vite plugin; `src/lib/design/vite-plugin.ts` is a stub.
+   - `coldlight.config.ts` is stale: its roots point at the old tree, and the
+     build does not read it.
+   - The staged `sd/preprocessors/ts-to-dtcg.ts` loads a deleted config.
+4. **Kinds:**
+   - Primitives: 46 kinds with specs; 9 render a `.svelte`; none have tests,
+     stories or a README.
+   - Components: 99 kinds. 54 have tests and 0 have stories. 28 take no ARIA
+     from the shared behaviors. Only 20 of 99 have a kind token file.
+5. **The component catalog is gone and has no replacement.**
+   `components/_base/component-map.ts` (2,173 lines, `e76c8894`, 2026-03-23),
+   `generated/component-registry.json` (`0382f352`) and
+   `generated/ui-catalog.json` (`1f85fe35`) listed every kind with its
+   category, slots, a11y link and axes. Today only `primitives/catalog.ts`
+   exists, and it covers 46 a11y specs.
+6. **Deleted and not back (ColdLight only).** About 170 files and 58,900
+   lines. The list was written outside the repository and is not kept; R1
+   regenerates it from `git log --diff-filter=D` on `main` into
+   `recovered/repo/`, with deleting commit and date. The largest groups:
+   - 79 per-kind preset token files (14,559 lines, `1f85fe35`). Replaced on
+     2026-10-22 by 7 family files plus kind files, which cover 20 of the 79
+     kinds.
+   - Token sources: 25 files, 27,785 lines.
+   - The colour file: 911 lines.
+   - 5 primitive token files (June).
+   - 14 build outputs.
+   - The March Style Dictionary config and build scripts (4 files).
+   - About 21 small `design/` files (behaviors, builders, surfaces, panels).
+   - Visual page builder tools: 1 gone, 5 only in `recovered/`.
+7. **Notes: 135 hand-written notes.**
+   - 1,405 generated TypeDoc pages in `.cowlevel/` still use the old package
+     name `@devpulse/design`.
+   - 65 more notes are in the old tree, and differing copies are in
+     `scripts/docs/sprints/`.
+   - Current: `COMPOSITION-CONTRACT.md`, `VISUAL-LANGUAGE.md` (palette),
+     `docs/DTCG-REFERENCE.md` §1–12, `docs/BEHAVIORS-ORPHAN-HOOKS.md`, the
+     Style Dictionary 5 and Tailwind 4 reference series, and parts of both
+     `CLAUDE.md` files and `PARKING-LOT.md`. The rest is stale, superseded,
+     duplicated or sprint history.
+   - The notes contradict each other on 27 subjects, among them:
+     - the layer model;
+     - who owns ARIA (Melt UI, or "zero ARIA in primitives", against the
+       2026-10-22 ruling);
+     - Zod against ArkType;
+     - 8, 11 or 20 axes;
+     - 4, 6 or 7 families;
+     - the data-attribute tiers;
+     - Tailwind as visual or layout-only;
+     - where tokens are authored;
+     - catalog against taxonomy.
+   - Plan §0s (2026-10-22) has already decided most of these. The notes were
+     never rewritten to match: §0s.9 named ADR-001, RENDERFORGE, TRUTH,
+     PRESET_SYSTEM and TOKEN_PIPELINE for rewrite.
+   - The specification a full system needs exists only here in the plan, or
+     nowhere:
+     - the family × role surface model;
+     - the kind-file contract;
+     - the public prop vocabulary (layman and advanced);
+     - states;
+     - the Provider and scopes;
+     - theming and modes;
+     - motion;
+     - the CSS layer order;
+     - the generated-output inventory;
+     - per-kind docs;
+     - the a11y and test contract;
+     - Storybook;
+     - the framework-free core;
+     - versioning and migration;
+     - icons, i18n and RTL;
+     - z-index.
+
+### Target — what "a real full design system and engine" means here
+
+Established systems split documentation the same way: Material, Carbon,
+Spectrum and Atlassian. **Foundations** (tokens, colour, type, space,
+elevation, motion, icons) come first. Then **components**: one page per kind
+with anatomy, API, states, a11y and usage. Then **patterns**, then the
+**engine** (how tokens become CSS and types), and **contribution and
+release**. Decisions are recorded as ADRs (MADR format), one per decision,
+never edited after acceptance. Per-component pages are generated from the
+same data the code uses, so they cannot drift. ColdLight follows that:
+
+| Layer | Source of truth | Generated from it |
+| --- | --- | --- |
+| Rulings | `packages/coldlight/DECISIONS.md`: every owner ruling verbatim, dated, with its source file:line; later rulings name what they supersede | — |
+| Foundations | DTCG token files in the package | CSS, Tailwind `@theme` (layout only), TS unions, token manifest |
+| Kinds | `primitives/<kind>/<kind>.spec.ts` + `components/<kind>/<kind>.tokens.json` + `<kind>.types.ts` | **the catalog**: one entry per kind (category, slots, roles, keyboard, a11y link, variants, tones, sizes, states, accepted concerns) → `generated/catalog.json` + TS, per-kind doc pages, Storybook controls, validators |
+| Engine | `docs/spec/` chapters | — |
+| History | `docs/history/`: superseded notes, moved unchanged with a "superseded by … on …" header | — |
+
+The specification chapters live in `packages/coldlight/docs/spec/`:
+
+1. `00-overview.md`: what ColdLight is, what it serves (the app and a future
+   React consumer, through a framework-free core), the entry points, and the
+   layman and advanced vocabulary.
+2. `01-architecture.md`: tokens → behaviors → primitives → components →
+   blocks, with what each layer may and may not do. Also the package
+   boundary, `#coldlight/*`, and feature UI adapters (from the composition
+   contract).
+3. `02-foundations.md`: token tiers (DTCG 2025.10), families × roles, colour
+   in OKLCH with the palette rules, type roles, space, radius, elevation,
+   motion and reduced motion, icon sizes, z-index, modes (dark now, light as
+   L1).
+4. `03-styling-contract.md`: the data-attribute vocabulary, states as
+   React Aria attributes, the CSS `@layer` order, the single `app.css` entry,
+   Tailwind as layout only, and SVG filters.
+5. `04-components.md`: the kind file set, the public props (variant, tone,
+   fillStyle, size, role, surface), controlled state, ARIA ownership, and how
+   to add a kind.
+6. `05-engine.md`: the Style Dictionary 5 config, transforms, preprocessors
+   and formats; every output and where it goes; the check mode; the renderer
+   (`styleAttrs`, `renderForge`); the catalog generator; the validators; and
+   the Vite plugin decision.
+7. `06-provider-and-scopes.md`: the per-concern Provider API and nested
+   scopes.
+8. `07-quality.md`: the a11y contract, test conventions, Storybook as the
+   workshop, and performance budgets.
+9. `08-release-and-migration.md`: release-please, versioning, deprecation,
+   and "dead code stays until included".
+
+`README.md`, `CLAUDE.md` and `.claude/CLAUDE.md` become short entry points
+that link here and agree with each other. Nothing is deleted. Superseded
+notes move to `docs/history/`. Deleting any of them needs the owner's OK per
+item.
+
+### Documentation and engine phases (proposed 2026-11-26, not approved)
+
+Each phase touches at most 5 files, except the mechanical moves marked †,
+which are one `git mv` set checked by a command. Approval comes between
+phases. Notes are written from the code as it is at that phase, never from
+memory.
+
+| # | Outcome | Files | Check |
+| --- | --- | --- | --- |
+| N1 | `DECISIONS.md`: every owner ruling found (notes, sprints, plan 0006 §0s and later), verbatim, dated and sourced; for each superseded ruling, the ruling that replaced it | `packages/coldlight/DECISIONS.md` | every entry's file:line opens to the quoted text |
+| N2 | Spec chapters 00–02 | `docs/spec/00-overview.md`, `01-architecture.md`, `02-foundations.md` | every path and token name in them exists (script check) |
+| N3 | Spec chapters 03–05 | `docs/spec/03-styling-contract.md`, `04-components.md`, `05-engine.md` | as N2; 05 lists every `build.mjs` output |
+| N4 | Spec chapters 06–08; entry points rewritten | `06-…`, `07-…`, `08-…`, `README.md`, `CLAUDE.md` | as N2; no contradiction left between entry points and spec |
+| N5† | Superseded, stale and sprint notes moved to `docs/history/` with a header naming what superseded each; `.claude/CLAUDE.md` rewritten; `ONBOARDING-CASCADE.md` moved to the onboarding owner (decision 7) | about 110 moves + 1 edit | `git diff -M --stat` shows only renames plus the headers |
+| E1† | Token sources live in the package: `packages/coldlight/tokens/` holds the DTCG sources; `sd.config.mjs` reads them and the package's kind files; the unread third copy is listed for the owner | moves + `sd.config.mjs` | `ds:tokens:check` 0 changed |
+| E2 | The app loads ColdLight from the package: `app.css` imports `@devpulse/coldlight/index.css`; the mirror into `src/lib/design/` stops | `app.css`, `build.mjs`, `index.css` | `pnpm check`; live: the app looks the same (screenshots before and after) |
+| E3… | The 37 `$lib/design` importers move to package entry points, 5 files per phase | the importers | `pnpm check` per phase |
+| E4 | The catalog: the build emits `generated/catalog.json` + `catalog.ts` from specs, kind tokens and types, replacing the deleted map, registry and UI catalog | `scripts/.../catalog.mjs`, `build.mjs`, `catalog/index.ts`, package `exports` | every one of the 99 components and 46 primitives has an entry; missing data is listed, not invented |
+| E5 | Validators run: `validate-specs` and catalog coverage join `ds:tokens:check`; `ds:generate`, `ds:validate` and `coldlight:generate` point at working scripts or are removed with the owner's OK | `package.json` scripts, validators | `pnpm ds:build` completes |
+| E6 | Per-kind doc pages generated from the catalog (`docs/kinds/<kind>.md`), and Storybook controls read it | generator, Storybook preview | a page per kind; a story shows the catalog's variants |
+| E7 | Old-tree inventory: for each folder in `src/lib/design/`, what the package already covers, what must be absorbed and what is history; nothing removed without the owner's OK per item | one inventory file | owner review |
+| R1 | The ColdLight deletions come back into `recovered/repo/` byte for byte, each with a `SOURCES.tsv` digest and note | `recovered/repo/...`, `SOURCES.tsv` | `restore_history.py --check` |
+| R2 | The 79 per-kind presets are read for values the kind files lack. For the 59 kinds without a kind file, the values become kind token files (decision 4) | kind token files, 5 per phase | `ds:tokens:check`; screenshot per kind |
+| R3 | The March Style Dictionary config and scripts are compared with today's `sd.config.mjs`; anything today's lacks is absorbed | `sd.config.mjs` and its modules | `ds:tokens:check` |
+
+Order: N1 → N2–N4 (the spec describes the target and marks what is not yet
+true) → R1 → E1 → E2 → E3… → E4 → E5 → E6 → R2 → R3 → N5 → E7. N1 comes
+first because every later phase cites it.
+
+### Decisions needed (2026-11-26)
+
+1. The documentation layout above (`DECISIONS.md` + `docs/spec/` + generated
+   per-kind pages + `docs/history/`). Recommended.
+2. Superseded notes move to `docs/history/` unchanged, with a header; none
+   deleted. Recommended.
+3. Blocks: notes call them a JSON payload for the visual page builder,
+   "where ARIA is applied", or page-level compositions. The code has Svelte
+   blocks. Recommended: page-level Svelte compositions of components, with
+   no new ARIA of their own.
+4. The 79 old per-kind presets: mine their values into kind token files for
+   the 59 kinds without one (recommended), or restore them as files.
+5. Vite plugin (`VITE_PLUGIN_SPEC.md`, never built): build it, or record it as
+   history.
+6. Visual page builder (VPB) debug tools, deleted 2026-03-20 and partly in
+   `recovered/`: restore as a devtool, or keep as history.
+7. `ONBOARDING-CASCADE.md` is an app onboarding spec, not ColdLight. Move it
+   to the onboarding owner under plan 0001. Recommended.
+8. `patterns/`: documentation only, or code?
 
 ## Research checkpoint — 2026-10-27, before further UI implementation
 
@@ -1352,3 +1703,5 @@ Recorded per phase in the log below.
 - 2026-10-24 — **0s.6 inputs: Select's open list gets a surface** (it had none — §0s "floating parts … have no surface"). Found through plan 0001 B3.6: the chat's agent picker listed its options over the session list, unreadable. `select.tokens.json` styles the `content` part as Popover's panel is (surface roles, `elevated` by default, the kind's radius and border width); `SelectContent` spreads `styleAttrs` and drops the class map's `rounded-md border`; the root gains `relative` (layout), so the list is as wide as its trigger instead of the nearest positioned ancestor. Trigger and root stay on the inline chain until their batch. Select's 7 tests pass; live: the picker's list is `oklch(0.18 0.015 240)` with the elevated shadow, 167 px under a 167 px trigger. Found: `coldlight-boundary.mjs` reports `raw-value` 1089 against a 574 baseline — none from this change; the bulk is restored debug and VPB code (`plugins/parasite/parasite.css` 124, `debug/TokenDebugOverlay.svelte` 94, `sys/debug/vpb/*`), and the ratchet is not in `lefthook.yml`, so the baseline predates the restore.
 - 2026-11-03 — **0s.6 inputs: Switch reads on or off.** It had no look for either: the inline chain gave the track a dark fill in both states and the thumb no colour, and nothing moved the thumb, so a switch read the same on and off. Found through plan 0001 B6.3, where a note's switch decides what goes to an agent's company. `switch.tokens.json`: off, the variant's surface role from the family in scope, with the old presets mapped as Toggle's were (default → elevated; glass → glass + deep; stark → stark + glow; flat → flat + minimal; matte → neuro + solid); on, the primary role whatever the family (`state.checked`, a new generator state on `data-state="checked"`); the thumb at the text colour in both. `Switch.svelte` spreads `styleAttrs`; its Tailwind is layout only, including the thumb's travel, and it now sets no padding itself rather than relying on the app's reset, since a browser's default padding on the button pushed the thumb out of place. No caller passed `preset`, so there was nothing to convert (Turso's row form, Memory). InlineMessage's `tone` is still dead (D3): its warnings read as plain text until its status batch.
 - 2026-10-24 — **CodeBlock reports a copy only when the clipboard took it.** `copyCode` called `onCopy` without waiting for `navigator.clipboard.writeText`, so a window without focus (or a refused permission) copied nothing and still said it had; it now reports `onCopy` once the clipboard accepts the text and the new `onCopyError` when it refuses (fail loud). Found through plan 0001 B3.7's "Copy this command". Code's 4 tests pass; live: a real click put the command on the system clipboard. Found: the code kind has no kind file, so `CodeBlock.CopyButton` renders as unstyled text under the code (its 0s.6 batch).
+- 2026-11-26 — **Section "ColdLight as a full design system and engine" added** at owner direction (fix the notes so ColdLight is a real, full design system and engine; confirm what was restored). Evidence gathered read-only: the deletion audit of `main` (summer 2026-06..09: 512 of 522 deleted files back, 6 ColdLight token files lost; year: about 170 ColdLight files and 58,900 lines not back), a census of the package code (two live trees, the build reading the old one, the empty engine folders, the broken `ds:*` scripts, no catalog) and of all 135 notes (27 contradictions, owner rulings indexed), and `build.mjs --check` (232 outputs, 0 changed). Phases N1–N5, E1–E7, R1–R3 and decisions 1–8 await approval. No code or note changed.
+- 2026-11-30 — **The model ruled (M1–M9)** at the top of the 2026-11-26 section: 11 axes spelled one way; 11 semantic axis files; six kind-file sections with axis keys plus `box`; accessibility cross-cutting (behaviors, generator, validator); attribute-only states in a fixed order under `:where()`; per-kind CSS imports so a build bundles only used kinds; one copy of each kind in ColdLight, looks colocated with features. §0s D2 kept: `danger` stays a Button variant, `tone` stays with status kinds. Conflicts K1–K9 listed and alignment phases A1–A8 set. A1 (this plan, `ADR-001-RENDER-FORGE.md`, both ColdLight `CLAUDE.md` files, `cl-primitive-verify`) done the same day. Open: the animation axis.

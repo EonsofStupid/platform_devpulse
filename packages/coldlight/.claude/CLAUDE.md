@@ -7,18 +7,21 @@
 
 ## The One Rule
 
-**ADR-001 is the source of truth. Read `design/ADR-001-RENDER-FORGE.md`.**
+**ADR-001 is the source of truth. Read `ADR-001-RENDER-FORGE.md` (this package's root), then plan 0006's
+model (`.plan/0006-desktop-coldlight--rebuild-preset-system.md`, M1–M9, and §0s).**
 
 ---
 
-## 2-Layer Enterprise Pattern (LOCKED)
+## Layers (LOCKED)
 
 | Layer | Folder | What |
 |-------|--------|------|
-| **BEHAVIORS Hook** | `behaviors/{kind}/` | Behavior. WAI-ARIA APG. ARIA, keyboard, focus, state. NO styling. |
-| **Component** | `components/{kind}/` | THE PRODUCT. Hook + RenderForge in ONE file. What users import. |
+| **Behavior** | `behaviors/<group>/<kind>/` | WAI-ARIA APG. ARIA, keyboard, focus, and the state attributes `data-hovered`, `data-pressed`, `data-focus-visible`, `data-selected`, `data-disabled`, `data-open`. NO styling. |
+| **Component** | `components/<kind>/` | THE PRODUCT. Behavior + `styleAttrs` + its generated kind CSS. What people import. |
 
-**There is NO `ui/` folder. NO dumb middle layer. The component IS the product.**
+**There is NO `ui/` folder inside ColdLight. NO dumb middle layer. The component IS the product.**
+Features keep their own looks (`<feature>.tokens.json`) and composed UI beside them in the app's
+`domains/`; they never copy a component.
 
 **Primitives** (`primitives/{kind}/`) hold the kind's a11y spec and anatomy, and may ship a
 headless `.svelte` where the primitive renders markup: semantic element + ARIA, no styling
@@ -29,35 +32,48 @@ headless `.svelte` where the primitive renders markup: semantic element + ARIA, 
 
 ```svelte
 <script lang="ts">
-  import { useButton } from "#coldlight/primitives/button/index.js";
-  import { renderForge, cssVarString } from "#coldlight/renderforge/index.js";
+  import { useButton } from "#coldlight/behaviors/inputs/button/index.js";
+  import { styleAttrs } from "#coldlight/renderforge/index.js";
+  import { mergeProps } from "#coldlight/utils/merge-props.js";
+  import { BUTTON_DEFAULTS } from "./button.generated.js";
+  import type { ButtonProps } from "./button.types.js";
 
-  let { preset = 'primary', disabled = false, children } = $props();
-  const state = $derived(disabled ? 'disabled' : 'default');
-  const m = $derived(renderForge({ kind: 'button', preset, state }));
+  let { variant = BUTTON_DEFAULTS.variant, size = BUTTON_DEFAULTS.size,
+        children, class: className, ...rest }: ButtonProps = $props();
+  const button = useButton({ /* behavioral props as getters */ });
+  const rootProps = $derived(mergeProps(button.root, rest));
 </script>
-<button {...m.dataAttrs} style={cssVarString(m.cssVars)} {disabled}>
-  {@render children()}
+
+<button {...rootProps} {...styleAttrs({ kind: "button", variant, size })} class={className}>
+  {@render children?.()}
 </button>
 ```
 
-## 20-Axis Visual System
+No inline style. `class` is layout only. Look props: `variant`, `tone` (status kinds), `fillStyle`,
+`size`, `role`, `surface`. Never `preset`, `intent` or per-axis props.
 
-See `RenderForge.md` for the full 20-axis table.
-6 families: surface, frame, text, overlay, interactive, layout.
-Motion axes are universal (not family-gated).
+## 11-Axis Visual System
+
+`backgroundColor`, `backgroundBlur`, `shadow`, `border`, `animation`, `transition`, `typography`,
+`gradient`, `color`, `borderRadius`, `opacity`: one DTCG `$type` each, spelled the same everywhere.
+
+- Kind file `<kind>.tokens.json`: sections `base`, `variant`, `size`, `tone`, `state`, `part`, in
+  that order. Keys are axis names plus `box` (size and part only). Values are aliases, and
+  composites are DTCG objects.
+- Semantic tokens: 11 files, `semantic/<axis>.tokens.json`, purpose-named.
+- Six families (`data-surface` scope): neuro, glass, retro, chrome, flat, stark.
+- Accessibility is cross-cutting, not an axis: behaviors, generator (focus ring, reduced motion,
+  forced colors) and validator (contrast).
 
 ## Key Files
 
 | File | Purpose |
 |------|---------|
 | `ADR-001-RENDER-FORGE.md` | THE architecture. Read first. |
-| `RenderForge.md` | 20-axis spec, 6 laws, glue CSS. |
-| `renderforge/render.ts` | Pure resolver — `renderForge()` |
+| `renderforge/attrs.ts` | `styleAttrs()` — data attributes only |
 | `renderforge/index.ts` | Public API barrel |
-| `renderforge/intent.ts` | Shared intent resolution (Law 6) |
-| `components/_base/types.ts` | ComponentProps + ComponentDef + SlotAxes |
-| `generated/render-base.css` | Glue CSS — `[data-kind]` + `[data-cl-*]` consume vars |
+| `interfaces/desktop/scripts/build/styledictionary/kind-css.mjs` | Kind file → CSS generator |
+| `components/<kind>/<kind>.tokens.json` | The kind's only visual source |
 
 ## Banned
 
@@ -69,12 +85,15 @@ Motion axes are universal (not family-gated).
 - `style-macro/` folder — renamed to `renderforge/`
 - `StyleMacro` — renamed to `renderForge()`
 - `resolveMacro()` — renamed to `renderForge()`
+- Inline `renderForge()` / `cssVarString` in new or converted components — use `styleAttrs`
+- `preset` / `intent` props — use the look props above
 - Zod component schemas — deleted, use const literal + ComponentDef
 - `.schema.ts` files in components — deleted
 - `.props.ts` files in primitives — deleted
 - JS `recipe.ts` in component folders — deleted
 - `ColdLightProps` / `PreparedComponentProps` — deleted
 - Hardcoded colors in components — never
+- CSS property names or literals as kind-file keys or values
 - Shorthand transforms in SD5 — removed
 - Third-party headless UI libraries in product code
 - `any` types

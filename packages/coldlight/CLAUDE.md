@@ -16,7 +16,13 @@ inside ColdLight. See `COMPOSITION-CONTRACT.md` and plan 0006 §0s.
   Components select rules with `styleAttrs`; family scope uses `data-surface`.
   Existing inline `renderForge()` consumers await direct migration; do not copy
   that path into new or converted components.
-- **_base:** Styling contract (ComponentProps, 20-axis schema, registry)
+- **11 axes (ADR-001, plan 0006 M1–M9):** kind files have six sections
+  (base, variant, size, tone, state, part) keyed only by the 11 axis names
+  plus `box`. Values are aliases, and composites are DTCG objects.
+  Semantic tokens are 11 axis files. Accessibility is cross-cutting, never an
+  axis. States are behavior-emitted attributes. Each component imports its
+  kind CSS, so a build bundles only the kinds it uses.
+- **_base:** Styling contract (ComponentProps, registry)
 - **Blocks:** Page-level compositions (VPB). BlockNodes.
 
 ## Config

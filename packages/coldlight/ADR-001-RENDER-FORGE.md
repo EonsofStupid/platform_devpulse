@@ -3,85 +3,63 @@
 **Status:** ACCEPTED — IRREVERSIBLE
 **Date:** 2026-03-21
 **Updated:** 2026-03-22 (2-layer enterprise pattern, 11-axis DTCG)
+**Amended:** 2026-11-30 — aligned to the owner's rulings of 2026-10-22 (plan 0006 §0s, D1–D6) and 2026-11-30 (plan 0006 M1–M9). The amendment replaces this file's March component, recipe, renderer and glue-CSS sections, which no longer match the code. The decision, the layers and the 11-axis table are unchanged.
 **Replaces:** useColdLight(), resolveVisual(), registerRecipe(), 8-axis encoding, per-component visual resolution, 3-layer model, ui/ folder
 
 ---
 
 ## Decision
 
-2-layer enterprise pattern. Primitive hooks for behavior. Components are the product — hook + RenderForge in one file. No third layer. No dumb middle components. No ui/ folder.
+Style Dictionary 5 is the engine. Behavior and accessibility are ColdLight-owned hooks. A component is the product: it joins its behavior to generated CSS through data attributes. No dumb middle components. No ui/ folder inside ColdLight.
 
 ---
 
-## 2-Layer Model (LOCKED)
+## Layers (LOCKED)
 
 | Layer | Folder | Responsibility |
 |-------|--------|---------------|
-| **Primitive Hook** | `primitives/{kind}/` | Pure behavior. WAI-ARIA APG. ARIA, keyboard, focus, state. Anatomy declares slots. Returns reactive attrs. NO styling. NO schema. |
-| **Component** | `components/{kind}/` | THE PRODUCT. What users import. Uses hook for ARIA + RenderForge for visual. Prop-driven. Colocated schema for VPB. |
+| **Behavior** | `behaviors/<group>/<kind>/` | WAI-ARIA APG. Roles, `aria-*`, keyboard, focus, and the state attributes (below). Returns attrs to spread. NO styling. |
+| **Primitive** | `primitives/<kind>/` | The kind's a11y spec and anatomy; may ship a headless `.svelte` (semantic element + ARIA, no styling; owner 2026-10-22). |
+| **Component** | `components/<kind>/` | THE PRODUCT. What people import. Behavior + `styleAttrs` + the kind's generated CSS. |
 
-### Primitive Hook (Behavior)
+Features never copy a component. A feature keeps its own looks (`<feature>.tokens.json`) and its composed UI beside it, in the app's `domains/` (plan 0006 §5, M8).
 
-```
-primitives/{kind}/
-  {kind}.anatomy.ts       — createAnatomy(kind, slots) → data-kind + data-slot
-  {kind}.types.ts         — behavioral props, per-slot typed attrs, return type
-  use-{kind}.svelte.ts    — $state + $derived. ARIA, keyboard, focus, state.
-  index.ts                — barrel
-```
+### Component
 
-```ts
-// Returns reactive attrs to spread onto elements
-const button = $derived(useButton({ disabled, loading, pressed }));
-// button.root → { data-kind: "button", data-slot: "root", role: "button", aria-disabled: ..., onclick: ... }
-```
-
-### Component (The Product)
-
-```
-components/{kind}/
-  {Kind}.svelte           — hook + RenderForge in ONE file. The product.
-  {kind}.types.ts         — extends ComponentProps from _base. Intent + size + behavioral.
-  {kind}.schema.ts         — ArkType schema. `.toJsonSchema()` feeds A2UI catalog + llguidance.
-  index.ts                — barrel (public API, what users import)
+```text
+components/<kind>/
+  <Kind>.svelte           — behavior + styleAttrs. Layout classes only.
+  <kind>.tokens.json      — the kind file (below). The only visual source.
+  <kind>.generated.ts     — generated: variant / size / tone unions and defaults
+  <kind>.types.ts         — public props; imports the generated unions
+  <Kind>.test.ts
+  index.ts                — public API
 ```
 
 ```svelte
 <script lang="ts">
-  import { useButton } from "#coldlight/primitives/button/index.js";
-  import { renderForge } from "#coldlight/renderforge/index.js";
-  import "./button.schema.js";
-  import type { ButtonProps, ButtonSize } from "./button.types.js";
+  import { useButton } from "#coldlight/behaviors/inputs/button/index.js";
+  import { styleAttrs } from "#coldlight/renderforge/index.js";
+  import { mergeProps } from "#coldlight/utils/merge-props.js";
+  import { BUTTON_DEFAULTS } from "./button.generated.js";
+  import type { ButtonProps } from "./button.types.js";
 
-  const SIZE: Record<ButtonSize, string> = {
-    sm: "h-8 px-3 text-sm gap-1.5",
-    md: "h-10 px-4 text-sm gap-2",
-    lg: "h-12 px-6 text-base gap-2.5",
-  };
-
-  let { intent = "primary", size = "md", disabled, loading, pressed,
-        onPressedChange, expanded, type, children, class: className, ...rest
-  }: ButtonProps = $props();
-
-  const button = $derived(useButton({ disabled, loading, pressed, onPressedChange, expanded, type }));
-  const styleId = $derived(`button-${intent}`);
+  let { variant = BUTTON_DEFAULTS.variant, size = BUTTON_DEFAULTS.size,
+        children, class: className, ...rest }: ButtonProps = $props();
+  const button = useButton({ /* behavioral props as getters */ });
+  const rootProps = $derived(mergeProps(button.root, rest));
 </script>
 
-<RenderForge kind="button" style={styleId}>
-  <button {...button.root} {...rest} class="{SIZE[size] ?? SIZE.md} {className ?? ''}">
-    {@render children?.()}
-  </button>
-</RenderForge>
+<button {...rootProps} {...styleAttrs({ kind: "button", variant, size })} class={className}>
+  {@render children?.()}
+</button>
 ```
 
-### Structural Sizing (NOT a visual axis)
+`mergeProps` chains the caller's handlers with the behavior's. `styleAttrs` is spread last, so a caller cannot replace the component's visuals. `class` is layout only.
 
-Size is structural (height, padding, font-size). Const map in the component. Not RenderForge.
+### Look props (plan 0006 §0s.2)
 
-### Intent/Variant → Style ID
-
-Component maps intent prop to style ID: `intent="primary"` → `style="button-primary"`.
-RenderForge resolves the DTCG token group. Component owns this mapping.
+`variant` (role or emphasis), `tone` (status kinds only), `fillStyle`, `size`, `role` (type roles), `surface` (family scope). `preset`, `intent`, style strings and per-axis props are not part of the API.
 
 ---
 
@@ -103,94 +81,71 @@ Every axis = 1 real DTCG `$type`. No invented types. No gaps.
 | 10 | `borderRadius` | `dimension` | `border-radius` | No |
 | 11 | `opacity` | `number` | `opacity` | No |
 
+The axis name is spelled exactly as above in file names, token keys and generator code. CSS property names appear only in generated CSS. Expanded, the axes give 19 CSS properties.
+
+Axis 5 is open (plan 0006 M9): DTCG has no animation type. Recommended: the axis holds the duration, and the kind file's `state` section names the keyframes.
+
 ### Composite Expansion (SD5 `expand: true`, NO shorthand transforms)
 
-SD5 expands every composite into named sub-properties. Every sub-value individually addressable by VPB. More readable than shorthand — each value is named.
+Composites are authored as DTCG objects, never as CSS strings. SD5 expands each into named sub-properties. A `shadow` value is a list of layers (depth, bevel, glow), written as one `box-shadow`.
 
-RenderForge assembles shorthand in `$derived.by` from expanded sub-vars. Glue CSS consumes assembled values.
+### Token files (plan 0006 M2)
 
-### DTCG Style Tokens (Recipes)
+| Tier | Files | Holds |
+|------|-------|-------|
+| Primitives | grouped by raw value type | raw values; the only place a literal may appear |
+| Semantic | exactly 11: `semantic/<axis>.tokens.json` | purpose-named tokens (surface, raised, accent, danger …) aliasing primitives |
+| Presets | six families: `presets/<family>.tokens.json` | each family's roles |
+| Kind | `components/<kind>/<kind>.tokens.json` | the kind file |
+| Feature | `<feature>.tokens.json` beside the feature | a feature's own looks |
 
-Token groups in `tokens/src/component.json` under `style.{kind}-{variant}`:
+Layout values (space, size, breakpoint, z-index) are primitives that Tailwind reads for layout; they are not axes.
+
+### The kind file (plan 0006 M3)
+
+Six sections, always in this order: `base`, `variant`, `size`, `tone`, `state`, `part`. Inside a section, the only keys are the 11 axis names plus `box` (in `size` and `part` only: `height`, `paddingInline`, `paddingBlock`, `gap`, `iconSize`). Every value is an alias.
 
 ```json
 {
-  "style": {
-    "button-primary": {
-      "backgroundColor": { "$type": "color", "$value": "{glass.deep}" },
-      "backgroundBlur":  { "$type": "dimension", "$value": "{blur.lg}" },
-      "shadow":          { "$type": "shadow", "$value": "{shadow.z1}" },
-      "border":          { "$type": "border", "$value": { "color": "{border.strong}", "width": "1px", "style": "solid" } },
-      "animation":       { "$type": "duration", "$value": "0ms" },
-      "transition":      { "$type": "transition", "$value": { "duration": "150ms", "delay": "0ms", "timingFunction": [0, 0, 0.2, 1] } },
-      "typography":      { "$type": "typography", "$value": { "fontFamily": "{font.sans}", "fontSize": "14px", "fontWeight": 500, "letterSpacing": "0em", "lineHeight": 1.5 } },
-      "gradient":        { "$type": "gradient", "$value": [] },
-      "color":           { "$type": "color", "$value": "#ffffff" },
-      "borderRadius":    { "$type": "dimension", "$value": "{radius.lg}" },
-      "opacity":         { "$type": "number", "$value": 1 }
+  "button": {
+    "variant": {
+      "primary": {
+        "backgroundColor": { "$value": "{backgroundColor.accent}" },
+        "shadow":          { "$value": "{shadow.glow}" },
+        "border":          { "$value": "{border.strong}" }
+      }
+    },
+    "size": {
+      "md": {
+        "typography": { "$value": "{typography.label.md}" },
+        "box":        { "height": { "$value": "{size.10}" }, "paddingInline": { "$value": "{space.4}" } }
+      }
     }
   }
 }
 ```
 
-Each axis = own token with real DTCG `$type`. SD5 expands composites. No invented types.
+---
+
+## States and accessibility (cross-cutting, never an axis)
+
+| Rule | Owner |
+|------|-------|
+| Roles, `aria-*`, keyboard; state attributes `data-hovered`, `data-pressed`, `data-focus-visible`, `data-selected`, `data-disabled`, `data-open` | behaviors |
+| States selected by those attributes only (no `:hover` / `:active`), emitted hover → focus-visible → pressed → selected → open → disabled, inside `:where()` | generator |
+| One global focus ring (color, width, offset) as an `outline` on `[data-focus-visible]` | generator |
+| `prefers-reduced-motion` sets animation and transition to zero | generator |
+| `forced-colors`: a transparent border in every kind's `base` | generator |
+| Contrast ≥ 4.5:1 per variant × tone × state; no flashing over 3 per second | validator |
+| Color is never the only signal | component |
 
 ---
 
-## RenderForge Provider
+## Renderer
 
-Three files in `design/renderforge/`:
+`styleAttrs` (`renderforge/attrs.ts`) returns data attributes only: `data-kind`, `data-variant`, `data-size`, `data-tone`, `data-surface`. Generated CSS does the rest. No inline custom properties. The inline `renderForge` chain remains only on kinds not yet moved, and retires with plan 0006 §0s.9.
 
-| File | Purpose |
-|------|---------|
-| `base-state.svelte.ts` | `$state` global reactive theme. VPB pushes updates. |
-| `macro-mappings.ts` | 11 axes → `--cl-*` var names + DTCG types. |
-| `RenderForge.svelte` | Schema-driven `$derived.by` resolver. Reads component's registered schema. Constructs var() refs to expanded SD5 output. Assembles composite shorthands. |
-
-### Resolution
-
-RenderForge constructs `var(--style-{styleId}-{axis})` references from style ID. CSS cascade resolves at paint time.
-
-### Glue CSS (`generated/render-base.css`)
-
-Maps `--cl-*` vars to CSS properties on `[data-kind]` elements. RenderForge assembles composites. Glue CSS consumes assembled values.
-
-```css
-[data-kind] {
-  background-color: var(-bg);
-  backdrop-filter: blur(var(--cl-blur));
-  box-shadow: var(--box-shadow);
-  border: var(--cl-border);
-  animation: var(--cl-animation);
-  transition: var(--cl-transition);
-  font-family: var(--font-family);
-  font-size: var(--font-size);
-  font-weight: var(--font-weight);
-  letter-spacing: var(--tracking);
-  line-height: var(--tracking);
-  background-image: var(--cl-gradient);
-  color: var(--cl-color);
-  border-radius: var(--border-radius);
-  opacity: var(--opacity);
-}
-```
-
-### VPB Integration
-
-VPB pushes updates via custom event → `platformBase` `$state` reacts → RenderForge re-resolves → browser repaints. One update, entire app. Or per-instance.
-
----
-
-## _base Contract (Styling, NOT Primitives)
-
-Primitives have anatomy. Components have `_base`.
-
-- `ComponentProps` — `class?: string`, `children?: Snippet`
-- `ComponentDef` — interface for const literal defs (kind, styleIds, slots)
-- `SlotAxes` — "all" | "none" | per-axis booleans
-- `catalog.ts` — UI catalog of all defs. `getCatalogEntry(kind)`.
-
-Every component has a colocated `{kind}.def.ts` — const literal `as const satisfies ComponentDef`. Added to catalog with one line. No Zod. No runtime validation. TypeScript validates at compile time.
+`data-surface` sets the family scope; the nearest scope wins by inheritance (plan 0006 §0s.5).
 
 ---
 
@@ -198,13 +153,12 @@ Every component has a colocated `{kind}.def.ts` — const literal `as const sati
 
 | Concern | Who |
 |---------|-----|
-| Token storage | DTCG JSON — structured composite objects |
-| Token → CSS custom properties | SD5 — `expand: true`, each sub-value = own property |
-| Composite assembly → shorthand | RenderForge `$derived.by` — reads expanded sub-vars, builds CSS shorthand |
-| Shorthand → paint | Glue CSS — `[data-kind]` consumes `--cl-*` vars |
-| Individual sub-value control | VPB — reads/writes individual expanded sub-values |
-| ARIA + keyboard + focus | Primitive hooks — WAI-ARIA APG compliant |
-| Structure + class + size | Component — extends _base, const map for size |
+| Token storage | DTCG JSON — composites as objects |
+| Token → CSS | SD5 — `expand: true`; kind files through `kind-css.mjs` |
+| Selectors | `[data-kind]`, `[data-slot]`, `[data-variant]`, `[data-size]`, `[data-tone]`, state attributes, `[data-surface]` scopes |
+| ARIA + keyboard + focus + state attributes | Behaviors — WAI-ARIA APG |
+| Structure + layout classes | Component |
+| Shipping | Foundation CSS whole; each component imports its kind CSS, so a build bundles only used kinds and dev has the full library |
 
 ---
 
@@ -213,59 +167,53 @@ Every component has a colocated `{kind}.def.ts` — const literal `as const sati
 | Deleted | Why |
 |---|---|
 | `ui/` folder | Over-engineered third layer. Component IS the product. |
-| `useColdLight()` | Per-component hook. Replaced by RenderForge. |
+| `useColdLight()` | Per-component hook. |
 | `resolveVisual()` | Per-component resolution. |
-| `registerRecipe()` / `recipes/` JS | Recipes are DTCG token groups. |
+| `registerRecipe()` / `recipes/` JS | Recipes are DTCG kind files. |
 | `registry/` folder | Old 8-axis system. |
 | `_schema/` folder | References deleted modules. |
 | JS `recipe.ts` files | Visual classes in JS. |
-| `*.visual.ts` / `compiled-base.ts` | Recipes are in token JSON. |
+| `*.visual.ts` / `compiled-base.ts` | Looks are in token JSON. |
 | `ColdLightProps` / `PreparedComponentProps` | Components extend ComponentProps. |
 | 8-axis encoding | Replaced by 11-axis DTCG. |
-| 3-layer model | Replaced by 2-layer. |
+| 3-layer model | Replaced by behavior + component. |
 | Dumb middle components | Over-engineered. |
 | Shorthand transforms in SD5 | Removed. Expand only. |
+
+Items retired by the 2026-10-22 model (inline chain, `INTENT_MAP`, `KIND_FAMILIES`, per-kind `tokens.ts`, `VisualAxisProps`) leave per plan 0006 §0s.9, each with proof and the owner's OK.
 
 ## What Stays
 
 | Asset | Why |
 |---|---|
 | DTCG JSON tokens | Source of truth. |
-| SD5 pipeline (`expand: true`) | Generates expanded CSS vars. |
-| Primitive hooks | Behavioral ARIA. Unchanged. |
-| Anatomy (`createAnatomy`) | Slot declaration for primitives. |
-| `data-kind` / `data-slot` / `data-state` | Three data attributes. |
-| `_base` (ComponentProps, schema, registry) | Styling contract. |
-| `cn()` utility | Structural class composition. |
+| SD5 pipeline (`expand: true`) | The engine. |
+| Behaviors | ARIA, keyboard, focus, state attributes. |
+| Anatomy (`createAnatomy`) | Slot declaration. |
+| `data-kind` / `data-slot` + look and state attributes | The styling contract. |
 
 ---
 
 ## Checklist — Per Component
 
-- [ ] Primitive hook exists (`primitives/{kind}/use-{kind}.svelte.ts`)
-- [ ] Anatomy declared (`{kind}.anatomy.ts`)
-- [ ] Primitive types with per-slot typed attrs (`{kind}.types.ts`)
-- [ ] Component extends ComponentProps (`components/{kind}/{kind}.types.ts`)
-- [ ] Component uses hook + RenderForge in ONE file (`{Kind}.svelte`)
-- [ ] Intent/variant maps to style ID in component
-- [ ] Structural size as const map in component
-- [ ] ZERO hardcoded colors/backgrounds/shadows in component
-- [ ] Const literal def declares axes + style IDs (`{kind}.def.ts`)
-- [ ] Def added to `_base/catalog.ts`
-- [ ] Schema validates + registers at import time
-- [ ] DTCG style tokens authored (`tokens/src/component.json` → `style.{kind}-{variant}`)
-- [ ] SD5 generates expanded sub-properties for style tokens
-- [ ] Barrel exports component as public API (`index.ts`)
-- [ ] `pnpm svelte-check` — zero errors
-- [ ] `pnpm ds:tokens:build` — clean
-- [ ] Visual renders with token-driven styling
+- [ ] Behavior exists and emits the state attributes it supports
+- [ ] Anatomy declared; every declared slot rendered
+- [ ] Kind file: six sections in order, axis keys plus `box`, aliases only
+- [ ] Generated unions used by `<kind>.types.ts`; nothing hand-declared twice
+- [ ] Component spreads `{...rest}` first, then behavior and `styleAttrs`; layout classes only
+- [ ] ZERO literal colors, shadows or sizes in the component
+- [ ] Component imports its kind CSS
+- [ ] Validators pass (axis keys, no literals, contrast)
+- [ ] `pnpm check` — zero errors
+- [ ] `pnpm ds:tokens:check` — clean
+- [ ] Tests pass; owner sees it on screen
 
 ---
 
 ## Decision Record
 
 **Decided by:** Owner
-**Rationale:** 2-layer pattern (hooks + styled components) is the enterprise standard in 2026. React Spectrum S2, Ark UI, Radix — none use a third layer. The 3-layer split was over-engineering. RenderForge + primitive hooks give full ARIA compliance + full visual control + VPB integration in the minimum possible architecture. 11 axes cover every visual concern. Every axis = real DTCG type.
+**Rationale:** 2-layer pattern (hooks + styled components) is the enterprise standard in 2026. React Spectrum S2, Ark UI, Radix — none use a third layer. The 3-layer split was over-engineering. Behaviors + generated CSS give full ARIA compliance + full visual control + VPB integration in the minimum possible architecture. 11 axes cover every visual concern. Every axis = real DTCG type.
 **Irreversible:** Yes.
 
 ---
