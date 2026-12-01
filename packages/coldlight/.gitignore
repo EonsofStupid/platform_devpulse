@@ -2,3 +2,6 @@
 .vitest/
 __traces__/
 coverage/
+
+# Storybook build output (pnpm build-storybook)
+storybook-static/

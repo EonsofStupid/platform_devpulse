@@ -1448,7 +1448,7 @@ listed, never hidden.
 
 | # | Outcome | Files | Check |
 | --- | --- | --- | --- |
-| W0 | S0 as written, except that the app keeps its Storybook for features. ColdLight's runs from `packages/coldlight` | `.storybook/{main,preview}.ts` in the package, package scripts and deps, the app's `main.ts` | `storybook build` in both; the existing stories load |
+| W0 | *Done 2026-12-01.* S0 as written, except that the app keeps its Storybook for features. ColdLight's runs from `packages/coldlight` | `.storybook/{main,preview}.ts` in the package, package scripts and deps, the app's `main.ts` | `storybook build` in both; the existing stories load |
 | W1 | The kind indexer and Vite plugin. Every kind file appears as Variants / Sizes / States / Parts under its spec's category, with a Docs tab from the spec. **The A2b check happens here** | `.storybook/indexers/kind.ts`, `.storybook/vite-kind-stories.ts`, `main.ts` | the sidebar lists all 20 kind files and 46 specs; Switch, Toggle, Tree and Menu are visible; a11y panel clean |
 | W2 | The global toolbar: family, scheme, direction, forced colors, reduced motion | `preview.ts`, one decorator | each control changes the page live |
 | W3 | Foundations and Families pages from the token files; tokens no output emits are flagged (M10) | `indexers/foundations.ts`, the plugin | one page per axis and family; the 132 never-emitted tokens show, flagged |
@@ -1836,3 +1836,31 @@ Recorded per phase in the log below.
   - A bare alias to a `{value, unit}` dimension needs `$type: dimension`, or the expand rule splits it.
   - Open, not touched: NavItem passes its `href` while disabled, so a disabled NavItem link navigates (it never had `pointer-events: none`).
   - The biome config ignores `scripts/build/styledictionary/`, so its scripts are not linted.
+- 2026-12-01 — **W0 done: ColdLight's workshop runs from its package.**
+  - Built: `packages/coldlight/.storybook/{main,preview}.ts` and `preview.css`
+    (Tailwind, then `index.css`, the body's token colours), framework
+    `@storybook/svelte-vite` 10.6.5, addons svelte-csf, a11y (`test: "error"`),
+    docs and vitest. The Svelte and Tailwind plugins are added once: inside the
+    Vitest run, a second Svelte compiled each component twice. Docs needs
+    `react` / `react-dom` as dev dependencies (tooling only, as in the app). In
+    `vitest.config.ts`, a `unit` and a headless `storybook` project.
+  - Moved, imports switched to `#coldlight/*`: Button and Tree stories beside
+    their components; `Configure.mdx`, `foundations/*.mdx`, `Panel.stories` and
+    the welcome page's 16 assets to `stories/`. The app keeps the AgentHub,
+    failure-recovery and composition stories.
+  - Checks: both `storybook build`s pass; the workshop index lists 6 titles and
+    20 entries. svelte-check reports 0 errors in ColdLight (5635 files), the
+    app (6159) and the app's stories (4743).
+  - Story tests: 2 pass and 12 fail, all on `color-contrast`, none unhandled.
+    - 8 Button stories: the primary Button is 4.37:1 (`#eef7f5` on `#0079ba`;
+      4.5 is required). Its tokens are shared, so the app's primary Buttons
+      fail too. To be fixed in A3, on the owner's OK.
+    - 4 Panel stories: Tailwind's `text-zinc-500` on dark surfaces, 3.07–3.22:1.
+      Fixed when S0 rebuilds Panel as Foundations/Surfaces.
+  - Found:
+    - `PickerDialog` and `DynamicBackground` read the `--accent-primary-*`
+      pointers that only the app's `app.css` defines, so they are unstyled in
+      ColdLight's workshop (A4 moves that layer into the semantic files).
+    - Storybook 11.0.0 was released today. Upgrading is its own phase.
+    - The S0 content rewrites (welcome page, Provider and Terminology pages,
+      Panel → Surfaces) are still to do.

@@ -1,0 +1,12 @@
+/* ColdLight's workshop stylesheet: Tailwind first, then ColdLight, the same
+   order the app uses, so Tailwind's base cannot override the component layers. */
+@import "tailwindcss";
+@import "../index.css";
+
+/* The canvas carries the page colours the app's body has, from tokens. */
+html,
+body {
+	background: var(--color-void-base);
+	color: var(--text-primary);
+	font-family: var(--font-sans);
+}

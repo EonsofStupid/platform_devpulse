@@ -1,6 +1,6 @@
 <!-- @file Button stories — real generated variants, states and compositions. -->
 <script module lang="ts">
-import { BUTTON_SIZES, BUTTON_VARIANTS } from "@devpulse/coldlight/components/button";
+import { BUTTON_SIZES, BUTTON_VARIANTS } from "#coldlight/components/button/index.js";
 import { defineMeta } from "@storybook/addon-svelte-csf";
 
 const { Story } = defineMeta({
@@ -26,10 +26,10 @@ const { Story } = defineMeta({
 </script>
 
 <script lang="ts">
-import { Button, type ButtonSize, type ButtonVariant } from "@devpulse/coldlight/components/button";
-import { Card } from "@devpulse/coldlight/components/card";
-import { Heading } from "@devpulse/coldlight/components/heading";
-import { Text } from "@devpulse/coldlight/components/text";
+import { Button, type ButtonSize, type ButtonVariant } from "#coldlight/components/button/index.js";
+import { Card } from "#coldlight/components/card/index.js";
+import { Heading } from "#coldlight/components/heading/index.js";
+import { Text } from "#coldlight/components/text/index.js";
 </script>
 
 <Story name="Default">

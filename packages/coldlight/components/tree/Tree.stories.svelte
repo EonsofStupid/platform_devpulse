@@ -6,8 +6,8 @@ const { Story } = defineMeta({ title: "ColdLight/Tree", tags: ["autodocs"] });
 </script>
 
 <script lang="ts">
-import { Card } from "@devpulse/coldlight/components/card";
-import { Tree, TreeItem } from "@devpulse/coldlight/components/tree";
+import { Card } from "#coldlight/components/card/index.js";
+import { Tree, TreeItem } from "#coldlight/components/tree/index.js";
 </script>
 
 <Story name="Workspace hierarchy">

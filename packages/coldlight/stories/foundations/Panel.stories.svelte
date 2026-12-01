@@ -41,8 +41,8 @@ const { Story } = defineMeta({
 </script>
 
 <script lang="ts">
-	import { Button } from "@devpulse/coldlight/components/button";
-	import { cn } from "@devpulse/coldlight/utils";
+	import { Button } from "#coldlight/components/button/index.js";
+	import { cn } from "#coldlight/utils/index.js";
 
 	const SURFACE_MAP: Record<string, string> = {
 		'glass-void': 'bg-[var(--glass-void)] backdrop-blur-[1.25rem]',
