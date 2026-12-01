@@ -1393,6 +1393,71 @@ Rewriting the two stories in place would be the shortcut. The path:
 Order: F0 → P0 → S0 → S1 → S2…; L1 and Phase 2 when the owner orders them
 (they give the Provider's visual props their effect).
 
+### Workshop generated from the sources (owner 2026-12-01)
+
+> "We should be building coldlight truly in parallel and then we have the
+> variants for this site colocated. We want strict patterns that make it easy
+> over time to develop and grow and scale this and generate organized UI that
+> has tabs and groups it all naturally for configurations at build so we do
+> not have to author routes manually."
+
+Why: the A2b check could not be done. Toggle and Menu render nowhere, Tree
+only in one hand-written story, and `/ui-demo` shows Buttons only. M10 needs
+every look visible in dev. A hand-written gallery would fall behind the files
+the way the stories did.
+
+**The pattern.** Nobody writes a page, route or story to make a look visible.
+The workshop is generated from the files that already define the look:
+
+| Source (already exists) | Gives the workshop |
+| --- | --- |
+| `primitives/<kind>/<kind>.spec.ts` (46): `label`, `description`, `category`, slots with element, role and ARIA | the sidebar group (`category`), the docs page's anatomy and accessibility tables |
+| `components/<kind>/<kind>.tokens.json` (20): the variant, size, tone, state and part sections and their defaults | the matrices: every variant × size, every tone, every state, every part |
+| `<kind>.types.ts` | the Controls panel |
+| `semantic/` and `primitives/` token files, the 6 family scopes | Foundations: one page per axis showing every token, including the never-emitted ones flagged as such (M10), and one page per family |
+| `domains/<domain>/ui/<name>/<name>.tokens.json` (the app's feature looks) | the app's workshop, grouped by domain |
+
+**The mechanism** (verified in the Storybook 10.6.5 docs, "Indexers"):
+
+1. An `experimental_indexers` entry reads each kind file and its spec, then
+   returns the index entries. The sidebar becomes `Components/<Category>/<Kind>/{Variants, Sizes, States, Parts}`
+   plus a Docs tab, and `Foundations/<Axis>` and `Families/<Family>`.
+2. A Vite plugin turns that import into CSF at load time, so no story file
+   exists on disk.
+3. Storybook supplies the tabs (Docs, Canvas) and the panels (Controls,
+   Accessibility, Interactions). A global toolbar sets the family
+   (`data-surface`), color scheme, direction (ltr/rtl), forced colors and
+   reduced motion, so every page shows every combination.
+
+Hand-written `<Kind>.stories.svelte` files beside a component still exist. They
+hold the interaction tests (play functions) and real-content examples, and
+they merge under the same title.
+
+**In parallel, with the site's looks colocated.** ColdLight's workshop lives
+in `packages/coldlight` and imports nothing from the app (S0). The app keeps a
+workshop of its own for its features. It indexes the feature token files the
+same way and composes ColdLight's workshop through Storybook `refs`, so one
+sidebar shows both and neither copies the other.
+
+This changes S0's "nothing left behind in the app": the app keeps a feature
+workshop, and only ColdLight's own stories and config move.
+
+A kind with a spec but no kind file yet (83 of the 103 components) still gets
+a page. It shows the docs from its spec and a "no kind file yet" status. It is
+listed, never hidden.
+
+| # | Outcome | Files | Check |
+| --- | --- | --- | --- |
+| W0 | S0 as written, except that the app keeps its Storybook for features. ColdLight's runs from `packages/coldlight` | `.storybook/{main,preview}.ts` in the package, package scripts and deps, the app's `main.ts` | `storybook build` in both; the existing stories load |
+| W1 | The kind indexer and Vite plugin. Every kind file appears as Variants / Sizes / States / Parts under its spec's category, with a Docs tab from the spec. **The A2b check happens here** | `.storybook/indexers/kind.ts`, `.storybook/vite-kind-stories.ts`, `main.ts` | the sidebar lists all 20 kind files and 46 specs; Switch, Toggle, Tree and Menu are visible; a11y panel clean |
+| W2 | The global toolbar: family, scheme, direction, forced colors, reduced motion | `preview.ts`, one decorator | each control changes the page live |
+| W3 | Foundations and Families pages from the token files; tokens no output emits are flagged (M10) | `indexers/foundations.ts`, the plugin | one page per axis and family; the 132 never-emitted tokens show, flagged |
+| W4 | The app's feature workshop: feature token files by domain, with ColdLight's workshop composed through `refs` | the app's `.storybook/main.ts`, its indexer | AgentHub and chat feature looks are visible beside ColdLight's |
+
+Order: W0 → W1 (owner checks A2b in it) → W2 → A3 (Button, checked in the
+workshop with `destructive` beside `danger`) → W3 → W4. S1 and S2 then cover
+only the hand-written interaction stories, not the visual matrices.
+
 ### Tests and behaviour contracts (owner 2026-10-22: "fix the errors and not take shortcuts")
 
 **Measured 2026-10-22.**
