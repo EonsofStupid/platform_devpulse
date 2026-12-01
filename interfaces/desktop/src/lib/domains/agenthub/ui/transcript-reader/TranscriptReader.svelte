@@ -57,7 +57,7 @@ $effect(() => {
 			{:else if !error && visible.length === 0}<Text size="sm">No conversation messages on this page. Show tools and diagnostics or load an older page.</Text>{/if}
 			{#each visible as event, index (`${event.id}:${index}`)}
 				{#if event.presentation === "conversation"}
-					<div data-ui="agenthub-transcript-reader" data-slot="message" class="shrink-0">
+					<div data-ui="agenthub-transcript-reader" data-slot="message" class="shrink-0 wrap-anywhere">
 					<Card variant="minimal" class="gap-2 p-3">
 						<Text size="xs" weight="semibold">{event.kind === "user_message" ? "You" : event.kind === "assistant_message" ? providerName : event.kind.replaceAll("_", " ")}</Text>
 						<Text as="div" size="sm" class="whitespace-pre-wrap break-words">{event.text}</Text>

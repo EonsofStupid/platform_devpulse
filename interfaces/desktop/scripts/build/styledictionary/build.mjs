@@ -27,7 +27,7 @@ import { publishArtifacts } from './artifacts.mjs';
 import { kindFamiliesArtifact } from './derive-kind-families.mjs';
 import { presetCatalogArtifact } from './generate-preset-catalog.mjs';
 import StyleDictionary from 'style-dictionary';
-import { kindTypes } from './kind-css.mjs';
+import { kindBaseCss, kindTypes } from './kind-css.mjs';
 import config, { FEATURE_FILES, KIND_FILES, SURFACE_DEFAULT, SURFACE_FAMILIES } from './sd.config.mjs';
 import { surfaceTypes } from './surface-scopes.mjs';
 
@@ -144,10 +144,18 @@ async function build() {
 	for (const { kind, group, meta } of KIND_FILES) {
 		emit(`${OUT}/components/${kind}/${kind}.generated.ts`, kindTypes(kind, group, meta));
 	}
+	// base.css: the rules every kind shares (focus ring, cursor, reduced motion), first so kinds refine them.
+	if (KIND_FILES.some(({ kind }) => kind === 'base')) throw new Error('A kind named "base" would overwrite kinds/base.css');
+	emit(`${OUT}/styles/components/kinds/base.css`, kindBaseCss());
 	const kindImports = KIND_FILES.map(({ kind }) => `@import "./${kind}.css";`);
 	emit(
 		`${OUT}/styles/components/kinds/index.css`,
-		['/* AUTO-GENERATED — DO NOT EDIT. One file per colocated kind tokens file. */', ...kindImports, ''].join('\n'),
+		[
+			'/* AUTO-GENERATED — DO NOT EDIT. The shared kind rules, then one file per colocated kind tokens file. */',
+			'@import "./base.css";',
+			...kindImports,
+			'',
+		].join('\n'),
 	);
 	console.log(`[SD5] Kinds: ${KIND_FILES.map(({ kind }) => kind).join(', ') || '(none yet)'}`);
 

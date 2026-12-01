@@ -25,9 +25,6 @@
 			"borderRadius": {
 				"$value": "{radius.full}",
 				"$type": "dimension"
-			},
-			"cursor": {
-				"$value": "pointer"
 			}
 		},
 		"variant": {
@@ -90,27 +87,10 @@
 					"$value": "none"
 				}
 			},
-			"focus-visible": {
-				"outline-style": {
-					"$value": "solid",
-					"$type": "strokeStyle"
-				},
-				"outline-width": {
-					"$value": "2px",
-					"$type": "dimension"
-				},
-				"outline-offset": {
-					"$value": "2px",
-					"$type": "dimension"
-				}
-			},
 			"disabled": {
 				"opacity": {
 					"$value": 0.5,
 					"$type": "number"
-				},
-				"pointer-events": {
-					"$value": "none"
 				}
 			}
 		},

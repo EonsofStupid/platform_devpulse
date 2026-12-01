@@ -24,7 +24,8 @@
 	font-weight: var(--context-menu-font-weight);
 	letter-spacing: var(--context-menu-letter-spacing);
 	line-height: var(--context-menu-line-height);
-	padding: var(--context-menu-padding);
+	padding-block: var(--context-menu-padding-block);
+	padding-inline: var(--context-menu-padding-inline);
 	font-size: var(--context-menu-font-size);
 }
 
@@ -125,27 +126,30 @@
 }
 
 [data-kind="context-menu"][data-slot="content"][data-size="sm"] {
-	--context-menu-padding: 0.75rem;
+	--context-menu-padding-block: 0.75rem;
+	--context-menu-padding-inline: 0.75rem;
 	--context-menu-font-size: 0.875rem;
 }
 
 [data-kind="context-menu"][data-slot="content"][data-size="md"] {
-	--context-menu-padding: 1rem;
+	--context-menu-padding-block: 1rem;
+	--context-menu-padding-inline: 1rem;
 	--context-menu-font-size: 0.875rem;
 }
 
 [data-kind="context-menu"][data-slot="content"][data-size="lg"] {
-	--context-menu-padding: 1.5rem;
+	--context-menu-padding-block: 1.5rem;
+	--context-menu-padding-inline: 1.5rem;
 	--context-menu-font-size: 1rem;
 }
 
 [data-kind="context-menu"][data-slot="item"] {
-	--context-menu-item-cursor: default;
-	cursor: var(--context-menu-item-cursor);
 	--context-menu-item-border-radius: var(--radius-sm);
 	border-radius: var(--context-menu-item-border-radius);
-	--context-menu-item-padding: var(--space-1) var(--space-2);
-	padding: var(--context-menu-item-padding);
+	--context-menu-item-padding-block: var(--space-1);
+	padding-block: var(--context-menu-item-padding-block);
+	--context-menu-item-padding-inline: var(--space-2);
+	padding-inline: var(--context-menu-item-padding-inline);
 	--context-menu-item-color: var(--text-primary);
 	color: var(--context-menu-item-color);
 }
@@ -153,15 +157,19 @@
 [data-kind="context-menu"][data-slot="separator"] {
 	--context-menu-separator-height: 0.0625rem;
 	height: var(--context-menu-separator-height);
-	--context-menu-separator-margin: var(--space-1);
-	margin: var(--context-menu-separator-margin);
+	--context-menu-separator-margin-block: var(--space-1);
+	margin-block: var(--context-menu-separator-margin-block);
+	--context-menu-separator-margin-inline: var(--space-1);
+	margin-inline: var(--context-menu-separator-margin-inline);
 	--context-menu-separator-background-color: var(--interaction-hover);
 	background-color: var(--context-menu-separator-background-color);
 }
 
 [data-kind="context-menu"][data-slot="group-label"] {
-	--context-menu-group-label-padding: var(--space-1) var(--space-2);
-	padding: var(--context-menu-group-label-padding);
+	--context-menu-group-label-padding-block: var(--space-1);
+	padding-block: var(--context-menu-group-label-padding-block);
+	--context-menu-group-label-padding-inline: var(--space-2);
+	padding-inline: var(--context-menu-group-label-padding-inline);
 	--context-menu-group-label-font-weight: 600;
 	font-weight: var(--context-menu-group-label-font-weight);
 	--context-menu-group-label-color: var(--text-primary);
@@ -176,13 +184,16 @@
 [data-kind="context-menu"][data-slot="item"]:focus-visible {
 	--context-menu-item-background-color: var(--interaction-active);
 	background-color: var(--context-menu-item-background-color);
-	--context-menu-item-outline-style: none;
-	outline-style: var(--context-menu-item-outline-style);
 }
 
 [data-kind="context-menu"][data-slot="item"]:is(:disabled, [data-disabled], [aria-disabled="true"]) {
 	--context-menu-item-opacity: 0.5;
 	opacity: var(--context-menu-item-opacity);
-	--context-menu-item-cursor: not-allowed;
-	cursor: var(--context-menu-item-cursor);
+}
+
+@media (forced-colors: active) {
+	:where([data-kind="context-menu"][data-slot="separator"], [data-kind="context-menu"][data-slot="item"], [data-kind="context-menu"][data-slot="content"]) {
+		outline: var(--border-width-hairline) solid CanvasText;
+		outline-offset: calc(-1 * var(--border-width-hairline));
+	}
 }

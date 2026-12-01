@@ -68,9 +68,6 @@
 				"opacity": {
 					"$value": 0.6,
 					"$type": "number"
-				},
-				"pointer-events": {
-					"$value": "none"
 				}
 			}
 		}

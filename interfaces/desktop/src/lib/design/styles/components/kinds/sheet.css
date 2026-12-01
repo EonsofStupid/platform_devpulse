@@ -159,3 +159,10 @@
 	--sheet-close-gradient: var(--sheet-gradient);
 	background-image: var(--sheet-close-gradient);
 }
+
+@media (forced-colors: active) {
+	:where([data-kind="sheet"][data-slot="overlay"], [data-kind="sheet"][data-slot="close"], [data-kind="sheet"][data-slot="content"]) {
+		outline: var(--border-width-hairline) solid CanvasText;
+		outline-offset: calc(-1 * var(--border-width-hairline));
+	}
+}

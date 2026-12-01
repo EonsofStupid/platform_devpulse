@@ -80,9 +80,15 @@
 		},
 		"size": {
 			"sm": {
-				"padding": {
-					"$value": "0.75rem",
-					"$type": "dimension"
+				"box": {
+					"paddingBlock": {
+						"$value": "0.75rem",
+						"$type": "dimension"
+					},
+					"paddingInline": {
+						"$value": "0.75rem",
+						"$type": "dimension"
+					}
 				},
 				"typography": {
 					"fontSize": {
@@ -92,9 +98,15 @@
 				}
 			},
 			"md": {
-				"padding": {
-					"$value": "1rem",
-					"$type": "dimension"
+				"box": {
+					"paddingBlock": {
+						"$value": "1rem",
+						"$type": "dimension"
+					},
+					"paddingInline": {
+						"$value": "1rem",
+						"$type": "dimension"
+					}
 				},
 				"typography": {
 					"fontSize": {
@@ -104,9 +116,15 @@
 				}
 			},
 			"lg": {
-				"padding": {
-					"$value": "1.5rem",
-					"$type": "dimension"
+				"box": {
+					"paddingBlock": {
+						"$value": "1.5rem",
+						"$type": "dimension"
+					},
+					"paddingInline": {
+						"$value": "1.5rem",
+						"$type": "dimension"
+					}
 				},
 				"typography": {
 					"fontSize": {
@@ -117,21 +135,20 @@
 			}
 		},
 		"part": {
-			"trigger": {
-				"cursor": {
-					"$value": "pointer"
-				}
-			},
 			"item": {
-				"cursor": {
-					"$value": "default"
-				},
 				"borderRadius": {
 					"$value": "{radius.sm}",
 					"$type": "dimension"
 				},
-				"padding": {
-					"$value": "{space.1} {space.2}"
+				"box": {
+					"paddingBlock": {
+						"$value": "{space.1}",
+						"$type": "dimension"
+					},
+					"paddingInline": {
+						"$value": "{space.2}",
+						"$type": "dimension"
+					}
 				},
 				"color": {
 					"$value": "{text.primary}",
@@ -148,18 +165,12 @@
 						"backgroundColor": {
 							"$value": "{interaction.active}",
 							"$type": "color"
-						},
-						"outline-style": {
-							"$value": "none"
 						}
 					},
 					"disabled": {
 						"opacity": {
 							"$value": 0.5,
 							"$type": "number"
-						},
-						"cursor": {
-							"$value": "not-allowed"
 						}
 					}
 				}
@@ -169,11 +180,15 @@
 					"height": {
 						"$value": "0.0625rem",
 						"$type": "dimension"
+					},
+					"marginBlock": {
+						"$value": "{space.1}",
+						"$type": "dimension"
+					},
+					"marginInline": {
+						"$value": "{space.1}",
+						"$type": "dimension"
 					}
-				},
-				"margin": {
-					"$value": "{space.1}",
-					"$type": "dimension"
 				},
 				"backgroundColor": {
 					"$value": "{interaction.hover}",
@@ -181,8 +196,15 @@
 				}
 			},
 			"group-label": {
-				"padding": {
-					"$value": "{space.1} {space.2}"
+				"box": {
+					"paddingBlock": {
+						"$value": "{space.1}",
+						"$type": "dimension"
+					},
+					"paddingInline": {
+						"$value": "{space.2}",
+						"$type": "dimension"
+					}
 				},
 				"typography": {
 					"fontWeight": {

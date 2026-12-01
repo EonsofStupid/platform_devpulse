@@ -5,12 +5,10 @@
 [data-kind="tree"][data-slot="item"] {
 	--tree-border-radius: var(--radius-md);
 	--tree-border-width: 0;
-	--tree-cursor: pointer;
 	--tree-font-size: 0.875rem;
 	--tree-line-height: 1.5;
 	border-radius: var(--tree-border-radius);
 	border-width: var(--tree-border-width);
-	cursor: var(--tree-cursor);
 	font-size: var(--tree-font-size);
 	line-height: var(--tree-line-height);
 	background-color: var(--tree-background-color);
@@ -117,30 +115,29 @@
 	--tree-letter-spacing: var(--surface-role-muted-letter-spacing);
 }
 
-[data-kind="tree"][data-slot="item"]:focus-visible {
-	--tree-outline-style: solid;
-	--tree-outline-width: 0.125rem;
-	--tree-outline-offset: 0.125rem;
-	outline-style: var(--tree-outline-style);
-	outline-width: var(--tree-outline-width);
-	outline-offset: var(--tree-outline-offset);
-}
-
 [data-kind="tree"][data-slot="item"][data-selected] {
 	--tree-font-weight: 700;
 }
 
 [data-kind="tree"][data-slot="item"]:is(:disabled, [data-disabled], [aria-disabled="true"]) {
 	--tree-opacity: 0.5;
-	--tree-cursor: not-allowed;
 }
 
 [data-kind="tree"][data-slot="row"] {
-	--tree-row-padding: 0.375rem 0.5rem;
-	padding: var(--tree-row-padding);
+	--tree-row-padding-block: 0.375rem;
+	padding-block: var(--tree-row-padding-block);
+	--tree-row-padding-inline: 0.5rem;
+	padding-inline: var(--tree-row-padding-inline);
 }
 
 [data-kind="tree"][data-slot="group"] {
 	--tree-group-margin-inline-start: 1rem;
 	margin-inline-start: var(--tree-group-margin-inline-start);
+}
+
+@media (forced-colors: active) {
+	:where([data-kind="tree"][data-slot="item"]) {
+		outline: var(--border-width-hairline) solid CanvasText;
+		outline-offset: calc(-1 * var(--border-width-hairline));
+	}
 }

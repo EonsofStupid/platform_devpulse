@@ -36,30 +36,10 @@
 							"$type": "color"
 						}
 					},
-					"focus-visible": {
-						"outline-style": {
-							"$value": "solid"
-						},
-						"outline-width": {
-							"$value": "0.125rem",
-							"$type": "dimension"
-						},
-						"outline-color": {
-							"$value": "{border.focus}",
-							"$type": "color"
-						},
-						"outline-offset": {
-							"$value": "0.125rem",
-							"$type": "dimension"
-						}
-					},
 					"disabled": {
 						"opacity": {
 							"$value": 0.5,
 							"$type": "number"
-						},
-						"cursor": {
-							"$value": "not-allowed"
 						}
 					}
 				}
@@ -69,11 +49,11 @@
 					"paddingInline": {
 						"$value": "{space.4}",
 						"$type": "dimension"
+					},
+					"paddingBlockEnd": {
+						"$value": "{space.4}",
+						"$type": "dimension"
 					}
-				},
-				"padding-bottom": {
-					"$value": "{space.4}",
-					"$type": "dimension"
 				},
 				"color": {
 					"$value": "{text.secondary}",

@@ -124,10 +124,17 @@
 		},
 		"part": {
 			"header": {
-				"padding": {
-					"$value": "{space.3} {space.4}"
+				"box": {
+					"paddingBlock": {
+						"$value": "{space.3}",
+						"$type": "dimension"
+					},
+					"paddingInline": {
+						"$value": "{space.4}",
+						"$type": "dimension"
+					}
 				},
-				"border-bottom": {
+				"border": {
 					"$value": "0.0625rem solid {interaction.hover}"
 				},
 				"typography": {
@@ -139,11 +146,23 @@
 				"color": {
 					"$value": "{text.primary}",
 					"$type": "color"
+				},
+				"$extensions": {
+					"com.coldlight": {
+						"sides": ["blockEnd"]
+					}
 				}
 			},
 			"body": {
-				"padding": {
-					"$value": "{space.3} {space.4}"
+				"box": {
+					"paddingBlock": {
+						"$value": "{space.3}",
+						"$type": "dimension"
+					},
+					"paddingInline": {
+						"$value": "{space.4}",
+						"$type": "dimension"
+					}
 				},
 				"color": {
 					"$value": "{text.secondary}",
@@ -151,11 +170,23 @@
 				}
 			},
 			"footer": {
-				"padding": {
-					"$value": "{space.3} {space.4}"
+				"box": {
+					"paddingBlock": {
+						"$value": "{space.3}",
+						"$type": "dimension"
+					},
+					"paddingInline": {
+						"$value": "{space.4}",
+						"$type": "dimension"
+					}
 				},
-				"border-top": {
+				"border": {
 					"$value": "0.0625rem solid {interaction.hover}"
+				},
+				"$extensions": {
+					"com.coldlight": {
+						"sides": ["blockStart"]
+					}
 				}
 			}
 		}

@@ -60,12 +60,17 @@
 					"$value": "{glass.void}",
 					"$type": "color"
 				},
-				"border-bottom": {
+				"border": {
 					"$value": "0.0625rem solid {border.subtle}"
 				},
 				"borderRadius": {
 					"$value": "{radius.lg}",
 					"$type": "dimension"
+				},
+				"$extensions": {
+					"com.coldlight": {
+						"sides": ["blockEnd"]
+					}
 				}
 			},
 			"trigger": {
@@ -98,30 +103,10 @@
 							"$type": "color"
 						}
 					},
-					"focus-visible": {
-						"outline-style": {
-							"$value": "solid"
-						},
-						"outline-width": {
-							"$value": "0.125rem",
-							"$type": "dimension"
-						},
-						"outline-color": {
-							"$value": "{border.focus}",
-							"$type": "color"
-						},
-						"outline-offset": {
-							"$value": "0.125rem",
-							"$type": "dimension"
-						}
-					},
 					"disabled": {
 						"opacity": {
 							"$value": 0.5,
 							"$type": "number"
-						},
-						"cursor": {
-							"$value": "not-allowed"
 						}
 					}
 				}

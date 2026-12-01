@@ -88,8 +88,13 @@
 		"part": {
 			"line": {
 				"$description": "A hairline between entries.",
-				"border-bottom": {
+				"border": {
 					"$value": "{borderWidth.hairline} solid {border.subtle}"
+				},
+				"$extensions": {
+					"com.coldlight": {
+						"sides": ["blockEnd"]
+					}
 				}
 			},
 			"time": {

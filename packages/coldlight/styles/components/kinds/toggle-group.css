@@ -131,3 +131,10 @@
 	--toggle-group-letter-spacing: var(--surface-role-muted-letter-spacing);
 	--toggle-group-line-height: var(--surface-role-muted-line-height);
 }
+
+@media (forced-colors: active) {
+	:where([data-kind="toggle-group"]) {
+		outline: var(--border-width-hairline) solid CanvasText;
+		outline-offset: calc(-1 * var(--border-width-hairline));
+	}
+}

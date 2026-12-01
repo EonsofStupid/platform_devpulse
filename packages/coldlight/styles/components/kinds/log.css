@@ -113,8 +113,8 @@
 }
 
 [data-kind="log"][data-slot="line"] {
-	--log-line-border-bottom: var(--border-width-hairline) solid var(--border-subtle);
-	border-bottom: var(--log-line-border-bottom);
+	--log-line-border: var(--border-width-hairline) solid var(--border-subtle);
+	border-block-end: var(--log-line-border);
 }
 
 [data-kind="log"][data-slot="time"] {
@@ -150,4 +150,11 @@
 [data-kind="log"][data-slot="level"][data-tone="muted"] {
 	--log-level-color: var(--text-muted);
 	color: var(--log-level-color);
+}
+
+@media (forced-colors: active) {
+	:where([data-kind="log"][data-slot="root"]) {
+		outline: var(--border-width-hairline) solid CanvasText;
+		outline-offset: calc(-1 * var(--border-width-hairline));
+	}
 }

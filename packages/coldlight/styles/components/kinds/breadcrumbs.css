@@ -39,14 +39,3 @@
 	--breadcrumbs-link-color: var(--text-primary);
 	color: var(--breadcrumbs-link-color);
 }
-
-[data-kind="breadcrumbs"][data-slot="link"]:focus-visible {
-	--breadcrumbs-link-outline-style: solid;
-	outline-style: var(--breadcrumbs-link-outline-style);
-	--breadcrumbs-link-outline-width: 0.125rem;
-	outline-width: var(--breadcrumbs-link-outline-width);
-	--breadcrumbs-link-outline-color: var(--border-focus);
-	outline-color: var(--breadcrumbs-link-outline-color);
-	--breadcrumbs-link-outline-offset: 0.125rem;
-	outline-offset: var(--breadcrumbs-link-outline-offset);
-}

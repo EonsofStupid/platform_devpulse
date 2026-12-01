@@ -3,8 +3,8 @@
  */
 
 [data-kind="accordion"][data-slot="item"] {
-	--accordion-border-bottom: 0.0625rem solid var(--interaction-hover);
-	border-bottom: var(--accordion-border-bottom);
+	--accordion-border: 0.0625rem solid var(--interaction-hover);
+	border-block-end: var(--accordion-border);
 }
 
 [data-kind="accordion"][data-slot="trigger"] {
@@ -21,8 +21,8 @@
 [data-kind="accordion"][data-slot="content"] {
 	--accordion-content-padding-inline: var(--space-4);
 	padding-inline: var(--accordion-content-padding-inline);
-	--accordion-content-padding-bottom: var(--space-4);
-	padding-bottom: var(--accordion-content-padding-bottom);
+	--accordion-content-padding-block-end: var(--space-4);
+	padding-block-end: var(--accordion-content-padding-block-end);
 	--accordion-content-color: var(--text-secondary);
 	color: var(--accordion-content-color);
 }
@@ -37,20 +37,14 @@
 	background-color: var(--accordion-trigger-background-color);
 }
 
-[data-kind="accordion"][data-slot="trigger"]:focus-visible {
-	--accordion-trigger-outline-style: solid;
-	outline-style: var(--accordion-trigger-outline-style);
-	--accordion-trigger-outline-width: 0.125rem;
-	outline-width: var(--accordion-trigger-outline-width);
-	--accordion-trigger-outline-color: var(--border-focus);
-	outline-color: var(--accordion-trigger-outline-color);
-	--accordion-trigger-outline-offset: 0.125rem;
-	outline-offset: var(--accordion-trigger-outline-offset);
-}
-
 [data-kind="accordion"][data-slot="trigger"]:is(:disabled, [data-disabled], [aria-disabled="true"]) {
 	--accordion-trigger-opacity: 0.5;
 	opacity: var(--accordion-trigger-opacity);
-	--accordion-trigger-cursor: not-allowed;
-	cursor: var(--accordion-trigger-cursor);
+}
+
+@media (forced-colors: active) {
+	:where([data-kind="accordion"][data-slot="trigger"]) {
+		outline: var(--border-width-hairline) solid CanvasText;
+		outline-offset: calc(-1 * var(--border-width-hairline));
+	}
 }

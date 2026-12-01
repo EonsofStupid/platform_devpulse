@@ -8,7 +8,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { STATE_SELECTORS, kindCss, kindTokenFilter, kindTypes, readKindFile } from './kind-css.mjs';
+import { STATE_SELECTORS, kindBaseCss, kindCss, kindTokenFilter, kindTypes, readKindFile } from './kind-css.mjs';
 
 test('checked reads the state a control writes, on the kind that holds it', () => {
 	assert.equal(STATE_SELECTORS.checked, '[data-state="checked"]');
@@ -67,7 +67,7 @@ test('references become var(); gradient reads into background-image', () => {
 	assert.match(css, /background-image: var\(--chip-gradient\);/);
 });
 
-test('states come last and match the behavior attributes; interactive adds its rules', () => {
+test('states come last and match the behavior attributes; interactive adds its rules, not focus or cursor', () => {
 	const css = kindCss(
 		dictionary([token('chip.variant.bold.opacity', '1'), token('chip.state.disabled.opacity', '0.5')]),
 		'chip',
@@ -76,26 +76,26 @@ test('states come last and match the behavior attributes; interactive adds its r
 	);
 	const disabled = css.indexOf('[data-kind="chip"]:is(:disabled, [data-disabled], [aria-disabled="true"]) {\n\t--chip-opacity');
 	assert.ok(disabled > css.indexOf('[data-variant="bold"]'), 'state after variant');
-	assert.match(css, /\[data-kind="chip"\] \{\n\tcursor: pointer;\n\toutline-offset: var\(--focus-offset, 2px\);/);
-	assert.match(css, /cursor: not-allowed;/);
+	assert.match(css, /\[data-kind="chip"\] \{\n\t-webkit-tap-highlight-color: transparent;\n\}/);
+	assert.doesNotMatch(css, /outline|cursor|pointer-events/, 'focus ring and cursor are every kind\'s (kindBaseCss)');
 	assert.match(css, /filter: var\(--hover-filter, brightness\(1\.1\)\);/);
 });
 
 test('a property only states set is read only in those states', () => {
 	const group = {
 		variant: { bold: { opacity: { $value: '1' } } },
-		state: { 'focus-visible': { 'outline-style': { $value: 'solid' } }, disabled: { opacity: { $value: '0.5' } } },
+		state: { 'focus-visible': { shadow: { $value: 'none' } }, disabled: { opacity: { $value: '0.5' } } },
 	};
 	const css = kindCss(
-		dictionary([token('chip.variant.bold.opacity', '1'), token('chip.state.focus-visible.outline-style', 'solid'), token('chip.state.disabled.opacity', '0.5')]),
+		dictionary([token('chip.variant.bold.opacity', '1'), token('chip.state.focus-visible.shadow', 'none'), token('chip.state.disabled.opacity', '0.5')]),
 		'chip',
 		{},
 		group,
 	);
 	const base = css.slice(0, css.indexOf('}'));
 	assert.match(base, /opacity: var\(--chip-opacity\);/);
-	assert.doesNotMatch(base, /outline-style/);
-	assert.match(css, /\[data-kind="chip"\]:focus-visible \{\n\t--chip-outline-style: solid;\n\toutline-style: var\(--chip-outline-style\);\n\}/);
+	assert.doesNotMatch(base, /box-shadow/);
+	assert.match(css, /\[data-kind="chip"\]:focus-visible \{\n\t--chip-box-shadow: none;\n\tbox-shadow: var\(--chip-box-shadow\);\n\}/);
 	assert.match(css, /:is\(:disabled, \[data-disabled\], \[aria-disabled="true"\]\) \{\n\t--chip-opacity: 0\.5;\n\}/, 'opacity is read on the kind already');
 });
 
@@ -153,7 +153,7 @@ test('a slot scopes every rule to that part', () => {
 	);
 	assert.match(css, /^\[data-kind="menu"\]\[data-slot="content"\] \{\n\t--menu-color: red;/);
 	assert.match(css, /\[data-kind="menu"\]\[data-slot="content"\]:hover \{\n\t--menu-color: blue;/);
-	assert.match(css, /\[data-kind="menu"\]\[data-slot="content"\]:focus-visible \{/);
+	assert.match(css, /\[data-kind="menu"\]\[data-slot="content"\]:active \{/);
 	assert.doesNotMatch(css, /\[data-kind="menu"\] \{/);
 });
 
@@ -224,6 +224,44 @@ test('a part token at any other depth throws', () => {
 		() => kindCss(dictionary([token('log.part.level.other.hover.color', 'red')]), 'log', {}, group),
 		/"other\.hover\.color" is nested too deep/,
 	);
+});
+
+test('a border names its sides on the kind or on a part, and writes those sides only', () => {
+	const group = {
+		base: { border: { color: { $value: 'red' } } },
+		part: { list: { $extensions: { 'com.coldlight': { sides: ['blockEnd'] } }, border: { $value: '1px solid red' } } },
+	};
+	const css = kindCss(
+		dictionary([token('tabs.base.border.color', 'red'), token('tabs.part.list.border', '1px solid red')]),
+		'tabs',
+		{ sides: ['inlineStart'] },
+		group,
+	);
+	assert.match(css, /border-inline-start-color: var\(--tabs-border-color\);/);
+	assert.match(css, /\[data-slot="list"\] \{\n\t--tabs-list-border: 1px solid red;\n\tborder-block-end: var\(--tabs-list-border\);\n\}/);
+	assert.throws(() => kindCss(dictionary([]), 'tabs', { sides: ['left'] }, {}), /sides must list blockStart/);
+});
+
+test('a surface keeps its edge in forced colors; a kind without one gets no rule', () => {
+	const css = kindCss(
+		dictionary([token('chip.base.backgroundColor', 'red'), token('chip.part.panel.shadow', 'none')]),
+		'chip',
+		{},
+		{ base: { backgroundColor: { $value: 'red' } }, part: { panel: { shadow: { $value: 'none' } } } },
+	);
+	assert.match(css, /@media \(forced-colors: active\) \{\n\t:where\(\[data-kind="chip"\]\[data-slot="panel"\], \[data-kind="chip"\]\) \{\n\t\toutline: var\(--border-width-hairline\) solid CanvasText;/);
+	const plain = kindCss(dictionary([token('chip.base.color', 'red')]), 'chip', {}, { base: { color: { $value: 'red' } } });
+	assert.doesNotMatch(plain, /forced-colors/);
+});
+
+test('kindBaseCss: one focus ring from tokens, cursor by role, reduced motion; all at zero specificity', () => {
+	const css = kindBaseCss();
+	assert.match(css, /:where\(\[data-kind\], \[data-ui\], \[data-slot\]\):focus-visible \{\n\toutline: var\(--border-width-thin\) solid var\(--border-focus\);\n\toutline-offset: var\(--outline-offset-md\);/);
+	assert.match(css, /\[role="treeitem"\]\)\) \{\n\tcursor: pointer;/);
+	assert.match(css, /\[role="option"\]\)\) \{\n\tcursor: default;/);
+	assert.ok(css.indexOf('cursor: not-allowed') > css.indexOf('cursor: default'), 'disabled wins by order');
+	assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+	assert.doesNotMatch(css, /var\(--[a-z-]+, /, 'no fallbacks');
 });
 
 test('kind tokens are found by path, not by file', () => {

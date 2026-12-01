@@ -1,4 +1,5 @@
-/* AUTO-GENERATED — DO NOT EDIT. One file per colocated kind tokens file. */
+/* AUTO-GENERATED — DO NOT EDIT. The shared kind rules, then one file per colocated kind tokens file. */
+@import "./base.css";
 @import "./accordion.css";
 @import "./breadcrumbs.css";
 @import "./button.css";

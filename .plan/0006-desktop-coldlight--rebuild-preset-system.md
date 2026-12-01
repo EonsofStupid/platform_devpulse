@@ -117,7 +117,8 @@ place, so no kind file can leave it out:
 | Roles, `aria-*`, keyboard, and the state attributes `data-hovered`, `data-pressed`, `data-focus-visible`, `data-selected`, `data-disabled`, `data-open` (§0s.4) | behaviors |
 | One global focus-ring token (color, width, offset), drawn as an `outline` on `[data-focus-visible]` in the base layer, never as a shadow | generator |
 | `prefers-reduced-motion`: the animation and transition axes go to zero | generator |
-| `forced-colors`: every kind has a transparent border in `base`, so its edge shows when shadows, gradients and blur are dropped | generator |
+| `forced-colors`: every element that paints a surface (background, shadow, gradient) gets a 1px inset outline in system colors, so its edge shows when those are dropped. An outline takes no space; a transparent border in `base` would have added 1px to every borderless kind (changed 2026-11-30 in A2b) | generator |
+| The cursor follows the role the behavior sets: pointer for buttons, links, tabs, switches, checkboxes, radios and tree items; the arrow for menu items and options; not-allowed when disabled | generator (`kinds/base.css`) |
 | Text and background contrast at least 4.5:1 for every variant × tone × state; no flashing more than 3 times a second | validator |
 | Color never the only signal (WCAG 1.4.1): `danger` and the status tones also carry an icon or text | component |
 
@@ -173,7 +174,7 @@ batch, checked by a command. Approval comes between phases.
 | --- | --- | --- | --- |
 | A1 | The rule sources state the model (K8 in part, K9) | this plan, `ADR-001-RENDER-FORGE.md`, `CLAUDE.md`, `.claude/CLAUDE.md`, `cl-primitive-verify/SKILL.md` | no rule source names 8 or 20 axes, `intent`, `preset` or inline `renderForge` as current |
 | A2a | *Done 2026-11-30.* Every kind, feature and preset file is keyed by the 11 axes, sub-value groups and `box`. The generator reads them through `AXES` / `SHORTHANDS` / `BOX` and rejects any other key, a misplaced `box`, an unknown group and out-of-order sections. A preset's variables keep their CSS names (`--preset-<id>-<css property>`), which the family scopes and the inline chain read | `kind-css.mjs`, `surface-scopes.mjs`, `sd.config.mjs`, both tests; 20 kind files (both copies), 5 feature files, 7 presets, one batch | `ds:tokens:check`: every CSS output byte-identical (232, 0 changed); 33 token tests; `pnpm check` 0 errors in both packages |
-| A2b | Content to the model (K1, K2): the `PENDING` keys leave. One focus ring (`border.focus`, 2px, offset 2px) replaces 10 per-kind outlines and the undefined `--focus-ring` / `--focus-offset`. Cursor goes to the interactive rules. `pointer-events: none` is dropped. Six one-sided borders take `sides`. Physical padding and margin become `box`. `overflow` moves to layout classes. `:where()`; the M5 reduced-motion and forced-colors blocks | `kind-css.mjs`, its test, the focus-ring token, the kind files (one batch) | CSS diff limited to these rules; owner on screen: Switch, Toggle and Tree rings change from `currentColor` to `border.focus`, and menu items gain the ring |
+| A2b | *Built 2026-11-30; waiting for the owner on screen.* The `PENDING` keys left the kind and feature files. Only the presets' inline-chain pair remains. `kinds/base.css` (generated, imported first) holds one focus ring (`border.focus`, `borderWidth.thin`, `outlineOffset.md`, no fallbacks), the cursor by role, and reduced motion, all under `:where()`. The ring replaces 10 per-kind outlines and the interactive rules' `currentColor` ring. `pointer-events: none` is gone; a disabled Card link drops its `href`. Eight one-sided borders take `sides` and write logical properties. Physical padding and margin became `box`, with `$type: dimension`. The transcript reader's `overflow-wrap` became `wrap-anywhere`; its `overflow` was already Card's. Surfaces get the forced-colors edge | `kind-css.mjs`, its test, `build.mjs`, `Card.svelte`, `TranscriptReader.svelte`; the kind and feature files (one batch) | CSS diff limited to these rules (reviewed line by line); 36 token tests; `pnpm check` 0 errors in both packages; owner on screen |
 | A2c | Literals become aliases, composites become DTCG objects, and the validator turns strict on both. Needs A4's axis files first | the kind and preset files | `ds:tokens:check`; screenshots |
 | A2d | Attribute states (M6): the generator drops `:hover`, `:active`, `:focus-visible` and `data-state="checked"` once the behaviors emit the attributes (A3 onward). The undefined `--hover-filter` / `--active-filter` brightness looks become state-section deltas per kind | `kind-css.mjs`, per kind | owner on screen, per kind |
 | A3 | Button, the reference action (K4, K5): states from behaviors, slots rendered, hover and pressed looks live, the schema from the generated unions | `use-button.svelte.ts`, `Button.svelte`, `button.tokens.json`, `schema.ts`, `Button.test.ts` | `pnpm check`; tests; owner on screen |
@@ -1736,3 +1737,20 @@ Recorded per phase in the log below.
   - Every preset's `background-image` is `none` and every `background-alpha` is `1`: the inline chain's own fallbacks. They are kept as pending; removing them needs the owner's OK.
   - `retro`'s `cl-crt-flicker 0.1s steps(2, end) infinite` runs about 10 cycles a second. If it flashes, it breaks WCAG 2.3.1; it is for the M5 validator.
   - The build still reads the old tree's kind files (`src/lib/design/components`). The package copies were rewritten to stay byte-identical (E1).
+- 2026-11-30 — **A2b built: cross-cutting rules out of the kind files.** The generated CSS changes, reviewed line by line, are:
+  - per-kind focus outlines, cursors and `pointer-events` removed;
+  - `border-bottom` / `border-top` / `border-left-*` became `border-block-end` / `border-block-start` / `border-inline-start-*`;
+  - `padding` / `margin` / `padding-bottom` became `padding-block` + `padding-inline`, `margin-block` + `margin-inline` and `padding-block-end`;
+  - 22 surfaces gained the forced-colors edge;
+  - `kinds/base.css` is new.
+
+  What the owner should see:
+  - Switch, Toggle and Tree focus rings turn from `currentColor` to `border.focus`.
+  - Menu items show the ring as well as their highlight, since they had `outline-style: none`.
+  - The Tree root and FactoryBoard's whole section lose a pointer cursor they should never have had; their items and buttons keep one.
+
+  Found:
+  - Without `pointer-events: none`, a disabled Card link still navigated, so a disabled link now drops its `href` (APG). Button, Toggle and Switch already drop the caller's click while disabled.
+  - A bare alias to a `{value, unit}` dimension needs `$type: dimension`, or the expand rule splits it.
+  - Open, not touched: NavItem passes its `href` while disabled, so a disabled NavItem link navigates (it never had `pointer-events: none`).
+  - The biome config ignores `scripts/build/styledictionary/`, so its scripts are not linted.

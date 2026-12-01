@@ -137,8 +137,8 @@
 [data-kind="tabs"][data-slot="list"] {
 	--tabs-list-background-color: var(--glass-void);
 	background-color: var(--tabs-list-background-color);
-	--tabs-list-border-bottom: 0.0625rem solid var(--border-subtle);
-	border-bottom: var(--tabs-list-border-bottom);
+	--tabs-list-border: 0.0625rem solid var(--border-subtle);
+	border-block-end: var(--tabs-list-border);
 	--tabs-list-border-radius: var(--radius-lg);
 	border-radius: var(--tabs-list-border-radius);
 }
@@ -169,20 +169,14 @@
 	background-color: var(--tabs-trigger-background-color);
 }
 
-[data-kind="tabs"][data-slot="trigger"]:focus-visible {
-	--tabs-trigger-outline-style: solid;
-	outline-style: var(--tabs-trigger-outline-style);
-	--tabs-trigger-outline-width: 0.125rem;
-	outline-width: var(--tabs-trigger-outline-width);
-	--tabs-trigger-outline-color: var(--border-focus);
-	outline-color: var(--tabs-trigger-outline-color);
-	--tabs-trigger-outline-offset: 0.125rem;
-	outline-offset: var(--tabs-trigger-outline-offset);
-}
-
 [data-kind="tabs"][data-slot="trigger"]:is(:disabled, [data-disabled], [aria-disabled="true"]) {
 	--tabs-trigger-opacity: 0.5;
 	opacity: var(--tabs-trigger-opacity);
-	--tabs-trigger-cursor: not-allowed;
-	cursor: var(--tabs-trigger-cursor);
+}
+
+@media (forced-colors: active) {
+	:where([data-kind="tabs"][data-slot="list"], [data-kind="tabs"][data-slot="trigger"], [data-kind="tabs"][data-slot="root"]) {
+		outline: var(--border-width-hairline) solid CanvasText;
+		outline-offset: calc(-1 * var(--border-width-hairline));
+	}
 }

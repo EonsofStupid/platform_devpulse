@@ -1,6 +1,7 @@
 [
 	"interfaces/desktop/src/lib/design/styles/components/components.generated.css",
 	"interfaces/desktop/src/lib/design/styles/components/kinds/accordion.css",
+	"interfaces/desktop/src/lib/design/styles/components/kinds/base.css",
 	"interfaces/desktop/src/lib/design/styles/components/kinds/breadcrumbs.css",
 	"interfaces/desktop/src/lib/design/styles/components/kinds/button.css",
 	"interfaces/desktop/src/lib/design/styles/components/kinds/card.css",
@@ -134,6 +135,7 @@
 	"packages/coldlight/renderforge/generated/surfaces.ts",
 	"packages/coldlight/styles/components/components.generated.css",
 	"packages/coldlight/styles/components/kinds/accordion.css",
+	"packages/coldlight/styles/components/kinds/base.css",
 	"packages/coldlight/styles/components/kinds/breadcrumbs.css",
 	"packages/coldlight/styles/components/kinds/button.css",
 	"packages/coldlight/styles/components/kinds/card.css",

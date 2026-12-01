@@ -3,20 +3,23 @@
 		"$extensions": {
 			"com.coldlight": {
 				"accepts": ["interactive"],
-				"slot": "root"
+				"slot": "root",
+				"sides": ["inlineStart"]
 			}
 		},
 		"base": {
-			"border-left-width": {
-				"$type": "dimension",
-				"$value": {
-					"value": 4,
-					"unit": "px"
+			"border": {
+				"width": {
+					"$type": "dimension",
+					"$value": {
+						"value": 4,
+						"unit": "px"
+					}
+				},
+				"color": {
+					"$type": "color",
+					"$value": "transparent"
 				}
-			},
-			"border-left-color": {
-				"$type": "color",
-				"$value": "transparent"
 			},
 			"borderRadius": {
 				"$type": "dimension",
@@ -32,9 +35,11 @@
 					"$type": "color",
 					"$value": "var(--accent-teal-fill)"
 				},
-				"border-left-color": {
-					"$type": "color",
-					"$value": "var(--accent-teal-main)"
+				"border": {
+					"color": {
+						"$type": "color",
+						"$value": "var(--accent-teal-main)"
+					}
 				},
 				"shadow": {
 					"$value": "none"

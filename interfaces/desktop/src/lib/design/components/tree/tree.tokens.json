@@ -21,9 +21,6 @@
 					"$type": "dimension"
 				}
 			},
-			"cursor": {
-				"$value": "pointer"
-			},
 			"typography": {
 				"fontSize": {
 					"$value": "0.875rem",
@@ -80,19 +77,6 @@
 			}
 		},
 		"state": {
-			"focus-visible": {
-				"outline-style": {
-					"$value": "solid"
-				},
-				"outline-width": {
-					"$value": "2px",
-					"$type": "dimension"
-				},
-				"outline-offset": {
-					"$value": "2px",
-					"$type": "dimension"
-				}
-			},
 			"selected": {
 				"typography": {
 					"fontWeight": {
@@ -105,16 +89,20 @@
 				"opacity": {
 					"$value": 0.5,
 					"$type": "number"
-				},
-				"cursor": {
-					"$value": "not-allowed"
 				}
 			}
 		},
 		"part": {
 			"row": {
-				"padding": {
-					"$value": "0.375rem 0.5rem"
+				"box": {
+					"paddingBlock": {
+						"$value": "0.375rem",
+						"$type": "dimension"
+					},
+					"paddingInline": {
+						"$value": "0.5rem",
+						"$type": "dimension"
+					}
 				}
 			},
 			"group": {

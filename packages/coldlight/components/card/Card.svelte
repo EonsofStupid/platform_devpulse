@@ -50,8 +50,10 @@ const look = $derived(styleAttrs({ kind: "card", variant, surface }));
 </script>
 
 {#if as === "a"}
+	<!-- A disabled link has no href, so nothing activates it; role keeps it announced as a link. -->
 	<a
-		{href}
+		href={disabled ? undefined : href}
+		role={disabled ? "link" : undefined}
 		{target}
 		aria-label={label || undefined}
 		aria-labelledby={labelledBy || undefined}

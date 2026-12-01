@@ -6,11 +6,9 @@
 	--toggle-border-style: solid;
 	--toggle-border-radius: var(--radius-md);
 	--toggle-font-weight: 500;
-	--toggle-cursor: pointer;
 	border-style: var(--toggle-border-style);
 	border-radius: var(--toggle-border-radius);
 	font-weight: var(--toggle-font-weight);
-	cursor: var(--toggle-cursor);
 	background-color: var(--toggle-background-color);
 	box-shadow: var(--toggle-box-shadow);
 	color: var(--toggle-color);
@@ -140,17 +138,13 @@
 	--toggle-line-height: 1.5rem;
 }
 
-[data-kind="toggle"]:focus-visible {
-	--toggle-outline-style: solid;
-	--toggle-outline-width: 0.125rem;
-	--toggle-outline-offset: 0.125rem;
-	outline-style: var(--toggle-outline-style);
-	outline-width: var(--toggle-outline-width);
-	outline-offset: var(--toggle-outline-offset);
-}
-
 [data-kind="toggle"]:is(:disabled, [data-disabled], [aria-disabled="true"]) {
 	--toggle-opacity: 0.5;
-	--toggle-pointer-events: none;
-	pointer-events: var(--toggle-pointer-events);
+}
+
+@media (forced-colors: active) {
+	:where([data-kind="toggle"]) {
+		outline: var(--border-width-hairline) solid CanvasText;
+		outline-offset: calc(-1 * var(--border-width-hairline));
+	}
 }

@@ -7,19 +7,7 @@
 }
 
 [data-ui="agenthub-factory-board"][data-slot="root"] {
-	cursor: pointer;
-	outline-offset: var(--focus-offset, 2px);
 	-webkit-tap-highlight-color: transparent;
-}
-
-[data-ui="agenthub-factory-board"][data-slot="root"]:focus-visible {
-	outline: 2px solid var(--focus-ring, currentColor);
-	outline-offset: var(--focus-offset, 2px);
-}
-
-[data-ui="agenthub-factory-board"][data-slot="root"]:is(:disabled, [data-disabled], [aria-disabled="true"]) {
-	cursor: not-allowed;
-	pointer-events: none;
 }
 
 [data-ui="agenthub-factory-board"][data-slot="root"]:hover {
@@ -51,4 +39,11 @@
 [data-ui="agenthub-factory-board"][data-slot="muted"] {
 	--agenthub-factory-board-muted-color: var(--text-secondary);
 	color: var(--agenthub-factory-board-muted-color);
+}
+
+@media (forced-colors: active) {
+	:where([data-ui="agenthub-factory-board"][data-slot="column"], [data-ui="agenthub-factory-board"][data-slot="root"]) {
+		outline: var(--border-width-hairline) solid CanvasText;
+		outline-offset: calc(-1 * var(--border-width-hairline));
+	}
 }

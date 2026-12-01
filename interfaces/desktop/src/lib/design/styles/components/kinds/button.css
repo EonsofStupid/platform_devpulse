@@ -27,19 +27,7 @@
 }
 
 [data-kind="button"] {
-	cursor: pointer;
-	outline-offset: var(--focus-offset, 2px);
 	-webkit-tap-highlight-color: transparent;
-}
-
-[data-kind="button"]:focus-visible {
-	outline: 2px solid var(--focus-ring, currentColor);
-	outline-offset: var(--focus-offset, 2px);
-}
-
-[data-kind="button"]:is(:disabled, [data-disabled], [aria-disabled="true"]) {
-	cursor: not-allowed;
-	pointer-events: none;
 }
 
 [data-kind="button"]:hover {
@@ -155,4 +143,11 @@
 
 [data-kind="button"]:is(:disabled, [data-disabled], [aria-disabled="true"]) {
 	--button-opacity: 0.5;
+}
+
+@media (forced-colors: active) {
+	:where([data-kind="button"]) {
+		outline: var(--border-width-hairline) solid CanvasText;
+		outline-offset: calc(-1 * var(--border-width-hairline));
+	}
 }
