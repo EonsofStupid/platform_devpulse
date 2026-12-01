@@ -67,7 +67,7 @@ which today's 17 lack, because the kind files write composites as CSS text.
 | --- | --- | --- |
 | Primitives | grouped by raw value type (color, dimension, duration, …) | raw values only; the only place a literal may appear |
 | Semantic | exactly 11 files, `semantic/<axis>.tokens.json` | purpose-named tokens (the §0s role vocabulary: surface, raised, accent, danger …), each an alias of a primitive |
-| Presets | the six families, `presets/<family>.tokens.json` | each family's roles, as aliases of semantic tokens |
+| Presets | the six families, `presets/<family>.tokens.json` | each family's roles, as aliases of semantic tokens. **Superseded by M11 (proposed):** they become recipe groups inside the 11 axis files |
 | Kind | `components/<kind>/<kind>.tokens.json` | M3 |
 | Feature | `domains/<domain>/features/<feature>/<feature>.tokens.json` (§5) | a feature's own looks, same sections and keys as a kind file |
 
@@ -163,6 +163,95 @@ It applies to:
 - the 132 never-emitted tokens (A4);
 - the presets' `background-image` / `background-alpha` pair. Withdrawn: my
   2026-11-30 proposal to remove it.
+
+**M11. Recipes and a theme per entity (owner 2026-12-01).** "We should only be
+authoring the json 11 files that have defined style dictionary requirements
+fully meet that allow us then to have the recipes individually be grouped and
+then can also be mixed and matched so we are not having to abuse override but
+rather having a true per entity theme system." This corrects §0s D1, where
+the family is a scope that sets every look below it, and M2's presets tier.
+
+*Proposed, for owner review:*
+
+- **Authored values live only in the 11 axis files.** Each axis file groups
+  its tokens by recipe: `<axis>.<recipe>.<role>`, for example
+  `backgroundColor.glass.raised`, `backgroundColor.vector.raised` and
+  `borderRadius.vector.control`.
+  - The recipes are today's six families (neuro, glass, retro, chrome, flat,
+    stark) plus the owner's flat vector 2.0 (`vector`).
+  - Every recipe in an axis defines the same roles. A missing role fails the
+    build, so any mix is complete.
+  - Recipes are DTCG groups, not the deleted JS `recipe.ts` or `recipes/`
+    folder.
+- **Mix per axis, per entity.** An entity (a component, a feature, any
+  element) picks a recipe per axis with `data-<axis>="<recipe>"`, from a
+  component prop or a container.
+  - The generated CSS sets that axis's role variables. Custom properties
+    inherit, so the nearest choice wins through the cascade's own
+    inheritance: no specificity fights, no `!important`.
+  - Recipes in different axes never touch the same property, so mixing them
+    never overrides.
+- **A theme is data:** one recipe per axis, saved under a name.
+  - Today's `data-surface="<family>"` becomes the shorthand that sets all 11
+    axes to one recipe, so every current look keeps working.
+  - The ColdLight default theme is the owner's mix: vector for content and
+    controls. Overlay kinds (dialog, popover, sheet, toast, menu) default
+    their material axes to glass in their kind file.
+- **Kind files name roles, not values** (`"backgroundColor": "raised"`). The
+  selected recipe supplies what `raised` is, as kinds read the family's
+  `--surface-role-*` today.
+- **Nothing is lost (M10):** each `presets/<family>.tokens.json` moves into
+  the axis files as that family's recipe, with byte-identical CSS checked.
+
+**M12. Light and dark, tuned for eye care (owner 2026-12-01).** Both modes are
+first-class and tuned separately, not inverted. Glow, bevel and depth go on
+surfaces, edges and display headings. Body and UI text stay crisp, with no
+`text-shadow`. This supersedes `VISUAL-LANGUAGE.md`'s "dark variant only" and
+"text neumorphism" for body text. Contrast: WCAG 2.2 AA is the gate the build
+fails on (4.5:1 text; 3:1 large text and UI parts). APCA, the perceptual model
+behind WCAG 3, tunes each mode.
+
+*Proposed:*
+
+- **Where modes live.** A color with two mode values keeps both in its axis
+  file. The generator writes CSS `light-dark()`, which follows `color-scheme`.
+  Any entity can set its own scheme, which makes the scheme part of the
+  per-entity theme. A non-color mode difference sits in
+  `$extensions["com.coldlight"].modes`.
+  - Style Dictionary 5.8.0, the latest, does not read the DTCG Resolver
+    Module 2025.10 (checked in its source). The build also generates a
+    resolver document from the files, so other tools can read the modes.
+- **Eye care:**
+  - no pure black or white. Dark-mode text stays near L 0.92 (not 1.0) to
+    cut halation, and light-mode paper stays at L 0.95–0.97 (as
+    `modes/light.tokens.json` already has it);
+  - accents lose chroma in dark mode, so they don't vibrate against the
+    background;
+  - glass only on floating layers, and solid under
+    `prefers-reduced-transparency`;
+  - APCA targets reported per mode (body Lc 75 or more, UI Lc 60 or more,
+    and a ceiling in dark mode against glare).
+- The primary Button's 4.37:1 is fixed under these rules in A3.
+
+**M13. Interaction in material and in shape/physics (owner 2026-12-01).**
+"We allow for a mixture to ensure the best experience when necessary."
+
+*Proposed:*
+
+- **Material:** each recipe defines its own state deltas on the material axes
+  (`backgroundColor`, `backgroundBlur`, `gradient`, `shadow`, `border`,
+  `opacity`). Glass brightens its edge and sheen; vector shifts its fill.
+- **Shape and physics:**
+  - `borderRadius` morphs between states;
+  - press squish and spring settle are keyframes on the `animation` axis
+    (this answers "Open: axis 5": the axis holds duration and keyframes, and
+    `transform` stays inside keyframes, so no twelfth axis);
+  - springs are authored as stiffness / damping / mass on the `transition`
+    axis and generated as CSS `linear()` easing.
+- **The mix:** CSS by default, with no script on press, hover or open. Where
+  the pointer drives the motion (drag, fling, a sheen following the cursor),
+  a behavior uses Svelte's built-in `Spring` (`svelte/motion`, no new
+  dependency) and writes custom properties. Reduced motion stops both.
 
 **Open:** axis 5. The ADR types `animation` as a duration only. DTCG has no
 animation or keyframes type. Recommended: the axis keeps the duration, and
@@ -1457,6 +1546,20 @@ listed, never hidden.
 Order: W0 → W1 (owner checks A2b in it) → W2 → A3 (Button, checked in the
 workshop with `destructive` beside `danger`) → W3 → W4. S1 and S2 then cover
 only the hand-written interaction stories, not the visual matrices.
+
+**Recipes, modes and physics (M11–M13), proposed phases.** Each waits for
+the owner's go. With them, W2's toolbar gains a recipe picker per axis and a
+scheme switch, so every mix can be seen before it ships.
+
+| # | Outcome | Check |
+| --- | --- | --- |
+| T1 | The 11 axis files exist, and the six families' preset values move into them as recipe groups (absorbs A4). `data-surface` still sets everything | `ds:tokens:check`: CSS identical; every recipe defines every role |
+| T2 | Per-axis selection: `data-<axis>` attributes, the generated per-recipe CSS, themes as data, a look prop on components; kind files name roles | `pnpm check`; the workshop mixes recipes live |
+| T3 | Modes and eye care: `light-dark()` from the axis files, a per-entity `color-scheme`, the WCAG AA gate and APCA report, glass solid under reduced transparency, the generated resolver document | validator; both modes in the workshop |
+| T4 | The `vector` recipe (flat vector 2.0), from the owner's references | owner on screen |
+| T5 | Physics: spring tokens to `linear()`, keyframes on the `animation` axis, the pointer behavior with `Spring` | reduced motion stops it; owner on screen |
+
+Proposed order: W1 → T1 → W2 → T2 → T3 → A3 → T4 → T5 → W3 → W4.
 
 ### Tests and behaviour contracts (owner 2026-10-22: "fix the errors and not take shortcuts")
 

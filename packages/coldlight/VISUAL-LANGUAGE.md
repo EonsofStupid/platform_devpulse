@@ -22,10 +22,14 @@ ColdLight produces interfaces with:
 - **Glass depth** — 4-5 visible inset shadow layers creating crisp raised edges, frosted blur + saturation
 - **Glow emission** — 20-40px spread at 0.6-0.8 opacity, shape-aware halos, accent-colored
 - **Bevel relief** — 5-7 layer inset shadow stacks for crisp elevated neumorphism
-- **Text neumorphism** — Glow/bevel/depth applied directly ON text via text-shadow, not container
+- **Text neumorphism** — Glow/bevel/depth on large display headings only. Body and UI text stay
+  crisp with no text-shadow (owner 2026-12-01, eye care; plan 0006 M12)
 - **Circuit board grids** — Radial glow halos, teal/purple accent variants
 - **OKLCH color system** — Perceptually uniform, wide-gamut, authored as HEX → transformed to oklch
-- **Dark-first** — Dark variant only
+- **Light and dark, each tuned** — both first-class and tuned separately for eye care, not
+  inverted (owner 2026-12-01, superseding "dark variant only"; plan 0006 M12)
+- **Flat vector 2.0 and glass** — mixed per entity through recipes in the 11 axis files
+  (owner 2026-12-01; plan 0006 M11)
 
 **3x heavy visuals, optimized. Not conservative. Not MVP. Full neumorphic depth.**
 
