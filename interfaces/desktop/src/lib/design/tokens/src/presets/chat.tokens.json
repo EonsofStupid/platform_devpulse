@@ -1,27 +1,22 @@
 {
 	"$extensions": {
 		"com.coldlight": {
-			"semanticFamilies": [
-				"surface",
-				"elevation",
-				"frame",
-				"motion"
-			],
+			"semanticFamilies": ["surface", "elevation", "frame", "motion"],
 			"format": "coldlight-style-presets-v1",
 			"note": "Composite preset leaves — elevation uses DTCG shadow; surface uses color/dimension; keep render glue out of token values."
 		}
 	},
 	"preset": {
 		"chat-bubble-user": {
-			"background-color": {
+			"backgroundColor": {
 				"$value": "var(--accent-teal-fill)",
 				"$type": "color"
 			},
-			"border-radius": {
+			"borderRadius": {
 				"$value": "0.75rem",
 				"$type": "dimension"
 			},
-			"box-shadow": {
+			"shadow": {
 				"$value": "0 0.125rem 0.75rem 0 var(--accent-teal-glow)",
 				"$type": "shadow"
 			},
@@ -29,15 +24,17 @@
 				"$value": "var(--text-primary)",
 				"$type": "color"
 			},
-			"border-color": {
-				"$value": "var(--accent-teal-main)",
-				"$type": "color"
+			"border": {
+				"color": {
+					"$value": "var(--accent-teal-main)",
+					"$type": "color"
+				},
+				"width": {
+					"$value": "0.0625rem",
+					"$type": "dimension"
+				}
 			},
-			"border-width": {
-				"$value": "0.0625rem",
-				"$type": "dimension"
-			},
-			"backdrop-filter": {
+			"backgroundBlur": {
 				"$value": "none",
 				"$type": "dimension"
 			},
@@ -49,37 +46,41 @@
 				"$value": "none",
 				"$type": "string"
 			},
-			"transition-duration": {
-				"$value": "150ms",
-				"$type": "duration"
-			},
-			"transition-timing-function": {
-				"$value": "cubic-bezier(0, 0, 0.2, 1)",
-				"$type": "cubicBezier"
+			"transition": {
+				"duration": {
+					"$value": "150ms",
+					"$type": "duration"
+				},
+				"timingFunction": {
+					"$value": "cubic-bezier(0, 0, 0.2, 1)",
+					"$type": "cubicBezier"
+				}
 			},
 			"gradient": {
 				"$value": "none",
 				"$type": "gradient"
 			},
-			"font-family": {
-				"$value": "{font.sans}",
-				"$type": "fontFamily"
-			},
-			"font-size": {
-				"$value": "0.875rem",
-				"$type": "dimension"
-			},
-			"font-weight": {
-				"$value": "500",
-				"$type": "fontWeight"
-			},
-			"letter-spacing": {
-				"$value": "0em",
-				"$type": "dimension"
-			},
-			"line-height": {
-				"$value": "1.5",
-				"$type": "number"
+			"typography": {
+				"fontFamily": {
+					"$value": "{font.sans}",
+					"$type": "fontFamily"
+				},
+				"fontSize": {
+					"$value": "0.875rem",
+					"$type": "dimension"
+				},
+				"fontWeight": {
+					"$value": "500",
+					"$type": "fontWeight"
+				},
+				"letterSpacing": {
+					"$value": "0em",
+					"$type": "dimension"
+				},
+				"lineHeight": {
+					"$value": "1.5",
+					"$type": "number"
+				}
 			},
 			"background-image": {
 				"$value": "none",
@@ -99,15 +100,15 @@
 			}
 		},
 		"chat-bubble-ai-developer": {
-			"background-color": {
+			"backgroundColor": {
 				"$value": "var(--surface-inset)",
 				"$type": "color"
 			},
-			"border-radius": {
+			"borderRadius": {
 				"$value": "0.75rem",
 				"$type": "dimension"
 			},
-			"box-shadow": {
+			"shadow": {
 				"$value": "0 0.125rem 0.5rem 0 var(--accent-teal-glow)",
 				"$type": "shadow"
 			},
@@ -115,15 +116,17 @@
 				"$value": "var(--text-primary)",
 				"$type": "color"
 			},
-			"border-color": {
-				"$value": "var(--chat-mode-developer)",
-				"$type": "color"
+			"border": {
+				"color": {
+					"$value": "var(--chat-mode-developer)",
+					"$type": "color"
+				},
+				"width": {
+					"$value": "0.0625rem",
+					"$type": "dimension"
+				}
 			},
-			"border-width": {
-				"$value": "0.0625rem",
-				"$type": "dimension"
-			},
-			"backdrop-filter": {
+			"backgroundBlur": {
 				"$value": "none",
 				"$type": "dimension"
 			},
@@ -135,37 +138,41 @@
 				"$value": "none",
 				"$type": "string"
 			},
-			"transition-duration": {
-				"$value": "150ms",
-				"$type": "duration"
-			},
-			"transition-timing-function": {
-				"$value": "cubic-bezier(0, 0, 0.2, 1)",
-				"$type": "cubicBezier"
+			"transition": {
+				"duration": {
+					"$value": "150ms",
+					"$type": "duration"
+				},
+				"timingFunction": {
+					"$value": "cubic-bezier(0, 0, 0.2, 1)",
+					"$type": "cubicBezier"
+				}
 			},
 			"gradient": {
 				"$value": "none",
 				"$type": "gradient"
 			},
-			"font-family": {
-				"$value": "{font.sans}",
-				"$type": "fontFamily"
-			},
-			"font-size": {
-				"$value": "0.875rem",
-				"$type": "dimension"
-			},
-			"font-weight": {
-				"$value": "500",
-				"$type": "fontWeight"
-			},
-			"letter-spacing": {
-				"$value": "0em",
-				"$type": "dimension"
-			},
-			"line-height": {
-				"$value": "1.5",
-				"$type": "number"
+			"typography": {
+				"fontFamily": {
+					"$value": "{font.sans}",
+					"$type": "fontFamily"
+				},
+				"fontSize": {
+					"$value": "0.875rem",
+					"$type": "dimension"
+				},
+				"fontWeight": {
+					"$value": "500",
+					"$type": "fontWeight"
+				},
+				"letterSpacing": {
+					"$value": "0em",
+					"$type": "dimension"
+				},
+				"lineHeight": {
+					"$value": "1.5",
+					"$type": "number"
+				}
 			},
 			"background-image": {
 				"$value": "none",
@@ -185,15 +192,15 @@
 			}
 		},
 		"chat-bubble-ai-planning": {
-			"background-color": {
+			"backgroundColor": {
 				"$value": "var(--surface-inset)",
 				"$type": "color"
 			},
-			"border-radius": {
+			"borderRadius": {
 				"$value": "0.75rem",
 				"$type": "dimension"
 			},
-			"box-shadow": {
+			"shadow": {
 				"$value": "0 0.125rem 0.5rem 0 var(--accent-purple-glow)",
 				"$type": "shadow"
 			},
@@ -201,15 +208,17 @@
 				"$value": "var(--text-primary)",
 				"$type": "color"
 			},
-			"border-color": {
-				"$value": "var(--chat-mode-planning)",
-				"$type": "color"
+			"border": {
+				"color": {
+					"$value": "var(--chat-mode-planning)",
+					"$type": "color"
+				},
+				"width": {
+					"$value": "0.0625rem",
+					"$type": "dimension"
+				}
 			},
-			"border-width": {
-				"$value": "0.0625rem",
-				"$type": "dimension"
-			},
-			"backdrop-filter": {
+			"backgroundBlur": {
 				"$value": "none",
 				"$type": "dimension"
 			},
@@ -221,37 +230,41 @@
 				"$value": "none",
 				"$type": "string"
 			},
-			"transition-duration": {
-				"$value": "150ms",
-				"$type": "duration"
-			},
-			"transition-timing-function": {
-				"$value": "cubic-bezier(0, 0, 0.2, 1)",
-				"$type": "cubicBezier"
+			"transition": {
+				"duration": {
+					"$value": "150ms",
+					"$type": "duration"
+				},
+				"timingFunction": {
+					"$value": "cubic-bezier(0, 0, 0.2, 1)",
+					"$type": "cubicBezier"
+				}
 			},
 			"gradient": {
 				"$value": "none",
 				"$type": "gradient"
 			},
-			"font-family": {
-				"$value": "{font.sans}",
-				"$type": "fontFamily"
-			},
-			"font-size": {
-				"$value": "0.875rem",
-				"$type": "dimension"
-			},
-			"font-weight": {
-				"$value": "500",
-				"$type": "fontWeight"
-			},
-			"letter-spacing": {
-				"$value": "0em",
-				"$type": "dimension"
-			},
-			"line-height": {
-				"$value": "1.5",
-				"$type": "number"
+			"typography": {
+				"fontFamily": {
+					"$value": "{font.sans}",
+					"$type": "fontFamily"
+				},
+				"fontSize": {
+					"$value": "0.875rem",
+					"$type": "dimension"
+				},
+				"fontWeight": {
+					"$value": "500",
+					"$type": "fontWeight"
+				},
+				"letterSpacing": {
+					"$value": "0em",
+					"$type": "dimension"
+				},
+				"lineHeight": {
+					"$value": "1.5",
+					"$type": "number"
+				}
 			},
 			"background-image": {
 				"$value": "none",
@@ -271,15 +284,15 @@
 			}
 		},
 		"chat-bubble-ai-image": {
-			"background-color": {
+			"backgroundColor": {
 				"$value": "var(--surface-inset)",
 				"$type": "color"
 			},
-			"border-radius": {
+			"borderRadius": {
 				"$value": "0.75rem",
 				"$type": "dimension"
 			},
-			"box-shadow": {
+			"shadow": {
 				"$value": "0 0.125rem 0.5rem 0 var(--accent-ember-glow)",
 				"$type": "shadow"
 			},
@@ -287,15 +300,17 @@
 				"$value": "var(--text-primary)",
 				"$type": "color"
 			},
-			"border-color": {
-				"$value": "var(--chat-mode-image)",
-				"$type": "color"
+			"border": {
+				"color": {
+					"$value": "var(--chat-mode-image)",
+					"$type": "color"
+				},
+				"width": {
+					"$value": "0.0625rem",
+					"$type": "dimension"
+				}
 			},
-			"border-width": {
-				"$value": "0.0625rem",
-				"$type": "dimension"
-			},
-			"backdrop-filter": {
+			"backgroundBlur": {
 				"$value": "none",
 				"$type": "dimension"
 			},
@@ -307,37 +322,41 @@
 				"$value": "none",
 				"$type": "string"
 			},
-			"transition-duration": {
-				"$value": "150ms",
-				"$type": "duration"
-			},
-			"transition-timing-function": {
-				"$value": "cubic-bezier(0, 0, 0.2, 1)",
-				"$type": "cubicBezier"
+			"transition": {
+				"duration": {
+					"$value": "150ms",
+					"$type": "duration"
+				},
+				"timingFunction": {
+					"$value": "cubic-bezier(0, 0, 0.2, 1)",
+					"$type": "cubicBezier"
+				}
 			},
 			"gradient": {
 				"$value": "none",
 				"$type": "gradient"
 			},
-			"font-family": {
-				"$value": "{font.sans}",
-				"$type": "fontFamily"
-			},
-			"font-size": {
-				"$value": "0.875rem",
-				"$type": "dimension"
-			},
-			"font-weight": {
-				"$value": "500",
-				"$type": "fontWeight"
-			},
-			"letter-spacing": {
-				"$value": "0em",
-				"$type": "dimension"
-			},
-			"line-height": {
-				"$value": "1.5",
-				"$type": "number"
+			"typography": {
+				"fontFamily": {
+					"$value": "{font.sans}",
+					"$type": "fontFamily"
+				},
+				"fontSize": {
+					"$value": "0.875rem",
+					"$type": "dimension"
+				},
+				"fontWeight": {
+					"$value": "500",
+					"$type": "fontWeight"
+				},
+				"letterSpacing": {
+					"$value": "0em",
+					"$type": "dimension"
+				},
+				"lineHeight": {
+					"$value": "1.5",
+					"$type": "number"
+				}
 			},
 			"background-image": {
 				"$value": "none",
@@ -357,15 +376,15 @@
 			}
 		},
 		"chat-bubble-ai-general": {
-			"background-color": {
+			"backgroundColor": {
 				"$value": "var(--surface-inset)",
 				"$type": "color"
 			},
-			"border-radius": {
+			"borderRadius": {
 				"$value": "0.75rem",
 				"$type": "dimension"
 			},
-			"box-shadow": {
+			"shadow": {
 				"$value": "none",
 				"$type": "shadow"
 			},
@@ -373,15 +392,17 @@
 				"$value": "var(--text-primary)",
 				"$type": "color"
 			},
-			"border-color": {
-				"$value": "var(--chat-mode-general)",
-				"$type": "color"
+			"border": {
+				"color": {
+					"$value": "var(--chat-mode-general)",
+					"$type": "color"
+				},
+				"width": {
+					"$value": "0.0625rem",
+					"$type": "dimension"
+				}
 			},
-			"border-width": {
-				"$value": "0.0625rem",
-				"$type": "dimension"
-			},
-			"backdrop-filter": {
+			"backgroundBlur": {
 				"$value": "none",
 				"$type": "dimension"
 			},
@@ -393,37 +414,41 @@
 				"$value": "none",
 				"$type": "string"
 			},
-			"transition-duration": {
-				"$value": "150ms",
-				"$type": "duration"
-			},
-			"transition-timing-function": {
-				"$value": "cubic-bezier(0, 0, 0.2, 1)",
-				"$type": "cubicBezier"
+			"transition": {
+				"duration": {
+					"$value": "150ms",
+					"$type": "duration"
+				},
+				"timingFunction": {
+					"$value": "cubic-bezier(0, 0, 0.2, 1)",
+					"$type": "cubicBezier"
+				}
 			},
 			"gradient": {
 				"$value": "none",
 				"$type": "gradient"
 			},
-			"font-family": {
-				"$value": "{font.sans}",
-				"$type": "fontFamily"
-			},
-			"font-size": {
-				"$value": "0.875rem",
-				"$type": "dimension"
-			},
-			"font-weight": {
-				"$value": "500",
-				"$type": "fontWeight"
-			},
-			"letter-spacing": {
-				"$value": "0em",
-				"$type": "dimension"
-			},
-			"line-height": {
-				"$value": "1.5",
-				"$type": "number"
+			"typography": {
+				"fontFamily": {
+					"$value": "{font.sans}",
+					"$type": "fontFamily"
+				},
+				"fontSize": {
+					"$value": "0.875rem",
+					"$type": "dimension"
+				},
+				"fontWeight": {
+					"$value": "500",
+					"$type": "fontWeight"
+				},
+				"letterSpacing": {
+					"$value": "0em",
+					"$type": "dimension"
+				},
+				"lineHeight": {
+					"$value": "1.5",
+					"$type": "number"
+				}
 			},
 			"background-image": {
 				"$value": "none",
@@ -443,15 +468,15 @@
 			}
 		},
 		"chat-bubble-system": {
-			"background-color": {
+			"backgroundColor": {
 				"$value": "var(--surface-inset)",
 				"$type": "color"
 			},
-			"border-radius": {
+			"borderRadius": {
 				"$value": "0.75rem",
 				"$type": "dimension"
 			},
-			"box-shadow": {
+			"shadow": {
 				"$value": "0 0 0.75rem 0 var(--accent-ember-glow)",
 				"$type": "shadow"
 			},
@@ -459,15 +484,17 @@
 				"$value": "var(--text-primary)",
 				"$type": "color"
 			},
-			"border-color": {
-				"$value": "var(--accent-ember-main)",
-				"$type": "color"
+			"border": {
+				"color": {
+					"$value": "var(--accent-ember-main)",
+					"$type": "color"
+				},
+				"width": {
+					"$value": "0.0625rem",
+					"$type": "dimension"
+				}
 			},
-			"border-width": {
-				"$value": "0.0625rem",
-				"$type": "dimension"
-			},
-			"backdrop-filter": {
+			"backgroundBlur": {
 				"$value": "none",
 				"$type": "dimension"
 			},
@@ -479,37 +506,41 @@
 				"$value": "cl-glow-pulse 3s ease-in-out infinite",
 				"$type": "string"
 			},
-			"transition-duration": {
-				"$value": "150ms",
-				"$type": "duration"
-			},
-			"transition-timing-function": {
-				"$value": "cubic-bezier(0, 0, 0.2, 1)",
-				"$type": "cubicBezier"
+			"transition": {
+				"duration": {
+					"$value": "150ms",
+					"$type": "duration"
+				},
+				"timingFunction": {
+					"$value": "cubic-bezier(0, 0, 0.2, 1)",
+					"$type": "cubicBezier"
+				}
 			},
 			"gradient": {
 				"$value": "none",
 				"$type": "gradient"
 			},
-			"font-family": {
-				"$value": "{font.sans}",
-				"$type": "fontFamily"
-			},
-			"font-size": {
-				"$value": "0.875rem",
-				"$type": "dimension"
-			},
-			"font-weight": {
-				"$value": "500",
-				"$type": "fontWeight"
-			},
-			"letter-spacing": {
-				"$value": "0em",
-				"$type": "dimension"
-			},
-			"line-height": {
-				"$value": "1.5",
-				"$type": "number"
+			"typography": {
+				"fontFamily": {
+					"$value": "{font.sans}",
+					"$type": "fontFamily"
+				},
+				"fontSize": {
+					"$value": "0.875rem",
+					"$type": "dimension"
+				},
+				"fontWeight": {
+					"$value": "500",
+					"$type": "fontWeight"
+				},
+				"letterSpacing": {
+					"$value": "0em",
+					"$type": "dimension"
+				},
+				"lineHeight": {
+					"$value": "1.5",
+					"$type": "number"
+				}
 			},
 			"background-image": {
 				"$value": "none",
@@ -529,15 +560,15 @@
 			}
 		},
 		"chat-mode-pill-active": {
-			"background-color": {
+			"backgroundColor": {
 				"$value": "var(--chat-mode-developer)",
 				"$type": "color"
 			},
-			"border-radius": {
+			"borderRadius": {
 				"$value": "9999px",
 				"$type": "dimension"
 			},
-			"box-shadow": {
+			"shadow": {
 				"$value": "0 0 0.75rem 0 var(--accent-teal-glow)",
 				"$type": "shadow"
 			},
@@ -545,15 +576,17 @@
 				"$value": "var(--text-primary)",
 				"$type": "color"
 			},
-			"border-color": {
-				"$value": "var(--accent-teal-main)",
-				"$type": "color"
+			"border": {
+				"color": {
+					"$value": "var(--accent-teal-main)",
+					"$type": "color"
+				},
+				"width": {
+					"$value": "0.0625rem",
+					"$type": "dimension"
+				}
 			},
-			"border-width": {
-				"$value": "0.0625rem",
-				"$type": "dimension"
-			},
-			"backdrop-filter": {
+			"backgroundBlur": {
 				"$value": "none",
 				"$type": "dimension"
 			},
@@ -565,37 +598,41 @@
 				"$value": "cl-glow-pulse 4s ease-in-out infinite",
 				"$type": "string"
 			},
-			"transition-duration": {
-				"$value": "150ms",
-				"$type": "duration"
-			},
-			"transition-timing-function": {
-				"$value": "cubic-bezier(0, 0, 0.2, 1)",
-				"$type": "cubicBezier"
+			"transition": {
+				"duration": {
+					"$value": "150ms",
+					"$type": "duration"
+				},
+				"timingFunction": {
+					"$value": "cubic-bezier(0, 0, 0.2, 1)",
+					"$type": "cubicBezier"
+				}
 			},
 			"gradient": {
 				"$value": "none",
 				"$type": "gradient"
 			},
-			"font-family": {
-				"$value": "{font.sans}",
-				"$type": "fontFamily"
-			},
-			"font-size": {
-				"$value": "0.6875rem",
-				"$type": "dimension"
-			},
-			"font-weight": {
-				"$value": "600",
-				"$type": "fontWeight"
-			},
-			"letter-spacing": {
-				"$value": "0em",
-				"$type": "dimension"
-			},
-			"line-height": {
-				"$value": "1.5",
-				"$type": "number"
+			"typography": {
+				"fontFamily": {
+					"$value": "{font.sans}",
+					"$type": "fontFamily"
+				},
+				"fontSize": {
+					"$value": "0.6875rem",
+					"$type": "dimension"
+				},
+				"fontWeight": {
+					"$value": "600",
+					"$type": "fontWeight"
+				},
+				"letterSpacing": {
+					"$value": "0em",
+					"$type": "dimension"
+				},
+				"lineHeight": {
+					"$value": "1.5",
+					"$type": "number"
+				}
 			},
 			"background-image": {
 				"$value": "none",
@@ -615,15 +652,15 @@
 			}
 		},
 		"chat-mode-pill-idle": {
-			"background-color": {
+			"backgroundColor": {
 				"$value": "var(--surface-inset)",
 				"$type": "color"
 			},
-			"border-radius": {
+			"borderRadius": {
 				"$value": "9999px",
 				"$type": "dimension"
 			},
-			"box-shadow": {
+			"shadow": {
 				"$value": "none",
 				"$type": "shadow"
 			},
@@ -631,15 +668,17 @@
 				"$value": "var(--text-muted)",
 				"$type": "color"
 			},
-			"border-color": {
-				"$value": "var(--border-subtle)",
-				"$type": "color"
+			"border": {
+				"color": {
+					"$value": "var(--border-subtle)",
+					"$type": "color"
+				},
+				"width": {
+					"$value": "0.0625rem",
+					"$type": "dimension"
+				}
 			},
-			"border-width": {
-				"$value": "0.0625rem",
-				"$type": "dimension"
-			},
-			"backdrop-filter": {
+			"backgroundBlur": {
 				"$value": "none",
 				"$type": "dimension"
 			},
@@ -651,37 +690,41 @@
 				"$value": "none",
 				"$type": "string"
 			},
-			"transition-duration": {
-				"$value": "150ms",
-				"$type": "duration"
-			},
-			"transition-timing-function": {
-				"$value": "cubic-bezier(0, 0, 0.2, 1)",
-				"$type": "cubicBezier"
+			"transition": {
+				"duration": {
+					"$value": "150ms",
+					"$type": "duration"
+				},
+				"timingFunction": {
+					"$value": "cubic-bezier(0, 0, 0.2, 1)",
+					"$type": "cubicBezier"
+				}
 			},
 			"gradient": {
 				"$value": "none",
 				"$type": "gradient"
 			},
-			"font-family": {
-				"$value": "{font.sans}",
-				"$type": "fontFamily"
-			},
-			"font-size": {
-				"$value": "0.6875rem",
-				"$type": "dimension"
-			},
-			"font-weight": {
-				"$value": "500",
-				"$type": "fontWeight"
-			},
-			"letter-spacing": {
-				"$value": "0em",
-				"$type": "dimension"
-			},
-			"line-height": {
-				"$value": "1.5",
-				"$type": "number"
+			"typography": {
+				"fontFamily": {
+					"$value": "{font.sans}",
+					"$type": "fontFamily"
+				},
+				"fontSize": {
+					"$value": "0.6875rem",
+					"$type": "dimension"
+				},
+				"fontWeight": {
+					"$value": "500",
+					"$type": "fontWeight"
+				},
+				"letterSpacing": {
+					"$value": "0em",
+					"$type": "dimension"
+				},
+				"lineHeight": {
+					"$value": "1.5",
+					"$type": "number"
+				}
 			},
 			"background-image": {
 				"$value": "none",
@@ -701,15 +744,15 @@
 			}
 		},
 		"chat-decision-card": {
-			"background-color": {
+			"backgroundColor": {
 				"$value": "var(--surface-subtle)",
 				"$type": "color"
 			},
-			"border-radius": {
+			"borderRadius": {
 				"$value": "0.75rem",
 				"$type": "dimension"
 			},
-			"box-shadow": {
+			"shadow": {
 				"$value": "0 0 0.75rem 0 var(--accent-purple-glow)",
 				"$type": "shadow"
 			},
@@ -717,15 +760,17 @@
 				"$value": "var(--text-primary)",
 				"$type": "color"
 			},
-			"border-color": {
-				"$value": "var(--accent-purple-main)",
-				"$type": "color"
+			"border": {
+				"color": {
+					"$value": "var(--accent-purple-main)",
+					"$type": "color"
+				},
+				"width": {
+					"$value": "0.0625rem",
+					"$type": "dimension"
+				}
 			},
-			"border-width": {
-				"$value": "0.0625rem",
-				"$type": "dimension"
-			},
-			"backdrop-filter": {
+			"backgroundBlur": {
 				"$value": "none",
 				"$type": "dimension"
 			},
@@ -737,37 +782,41 @@
 				"$value": "none",
 				"$type": "string"
 			},
-			"transition-duration": {
-				"$value": "150ms",
-				"$type": "duration"
-			},
-			"transition-timing-function": {
-				"$value": "cubic-bezier(0, 0, 0.2, 1)",
-				"$type": "cubicBezier"
+			"transition": {
+				"duration": {
+					"$value": "150ms",
+					"$type": "duration"
+				},
+				"timingFunction": {
+					"$value": "cubic-bezier(0, 0, 0.2, 1)",
+					"$type": "cubicBezier"
+				}
 			},
 			"gradient": {
 				"$value": "none",
 				"$type": "gradient"
 			},
-			"font-family": {
-				"$value": "{font.sans}",
-				"$type": "fontFamily"
-			},
-			"font-size": {
-				"$value": "0.875rem",
-				"$type": "dimension"
-			},
-			"font-weight": {
-				"$value": "500",
-				"$type": "fontWeight"
-			},
-			"letter-spacing": {
-				"$value": "0em",
-				"$type": "dimension"
-			},
-			"line-height": {
-				"$value": "1.5",
-				"$type": "number"
+			"typography": {
+				"fontFamily": {
+					"$value": "{font.sans}",
+					"$type": "fontFamily"
+				},
+				"fontSize": {
+					"$value": "0.875rem",
+					"$type": "dimension"
+				},
+				"fontWeight": {
+					"$value": "500",
+					"$type": "fontWeight"
+				},
+				"letterSpacing": {
+					"$value": "0em",
+					"$type": "dimension"
+				},
+				"lineHeight": {
+					"$value": "1.5",
+					"$type": "number"
+				}
 			},
 			"background-image": {
 				"$value": "none",
@@ -787,15 +836,15 @@
 			}
 		},
 		"chat-voice-orb-idle": {
-			"background-color": {
+			"backgroundColor": {
 				"$value": "transparent",
 				"$type": "color"
 			},
-			"border-radius": {
+			"borderRadius": {
 				"$value": "9999px",
 				"$type": "dimension"
 			},
-			"box-shadow": {
+			"shadow": {
 				"$value": "0 0 0.5rem 0 var(--accent-teal-glow)",
 				"$type": "shadow"
 			},
@@ -803,15 +852,17 @@
 				"$value": "var(--text-primary)",
 				"$type": "color"
 			},
-			"border-color": {
-				"$value": "var(--accent-teal-main)",
-				"$type": "color"
+			"border": {
+				"color": {
+					"$value": "var(--accent-teal-main)",
+					"$type": "color"
+				},
+				"width": {
+					"$value": "0.125rem",
+					"$type": "dimension"
+				}
 			},
-			"border-width": {
-				"$value": "0.125rem",
-				"$type": "dimension"
-			},
-			"backdrop-filter": {
+			"backgroundBlur": {
 				"$value": "none",
 				"$type": "dimension"
 			},
@@ -823,37 +874,41 @@
 				"$value": "none",
 				"$type": "string"
 			},
-			"transition-duration": {
-				"$value": "150ms",
-				"$type": "duration"
-			},
-			"transition-timing-function": {
-				"$value": "cubic-bezier(0, 0, 0.2, 1)",
-				"$type": "cubicBezier"
+			"transition": {
+				"duration": {
+					"$value": "150ms",
+					"$type": "duration"
+				},
+				"timingFunction": {
+					"$value": "cubic-bezier(0, 0, 0.2, 1)",
+					"$type": "cubicBezier"
+				}
 			},
 			"gradient": {
 				"$value": "none",
 				"$type": "gradient"
 			},
-			"font-family": {
-				"$value": "{font.sans}",
-				"$type": "fontFamily"
-			},
-			"font-size": {
-				"$value": "0.875rem",
-				"$type": "dimension"
-			},
-			"font-weight": {
-				"$value": "500",
-				"$type": "fontWeight"
-			},
-			"letter-spacing": {
-				"$value": "0em",
-				"$type": "dimension"
-			},
-			"line-height": {
-				"$value": "1.5",
-				"$type": "number"
+			"typography": {
+				"fontFamily": {
+					"$value": "{font.sans}",
+					"$type": "fontFamily"
+				},
+				"fontSize": {
+					"$value": "0.875rem",
+					"$type": "dimension"
+				},
+				"fontWeight": {
+					"$value": "500",
+					"$type": "fontWeight"
+				},
+				"letterSpacing": {
+					"$value": "0em",
+					"$type": "dimension"
+				},
+				"lineHeight": {
+					"$value": "1.5",
+					"$type": "number"
+				}
 			},
 			"background-image": {
 				"$value": "none",
@@ -873,15 +928,15 @@
 			}
 		},
 		"chat-voice-orb-listening": {
-			"background-color": {
+			"backgroundColor": {
 				"$value": "var(--chat-voice-active)",
 				"$type": "color"
 			},
-			"border-radius": {
+			"borderRadius": {
 				"$value": "9999px",
 				"$type": "dimension"
 			},
-			"box-shadow": {
+			"shadow": {
 				"$value": "0 0 0.75rem 0 var(--chat-voice-pulse)",
 				"$type": "shadow"
 			},
@@ -889,15 +944,17 @@
 				"$value": "var(--text-primary)",
 				"$type": "color"
 			},
-			"border-color": {
-				"$value": "var(--signal-error)",
-				"$type": "color"
+			"border": {
+				"color": {
+					"$value": "var(--signal-error)",
+					"$type": "color"
+				},
+				"width": {
+					"$value": "0.125rem",
+					"$type": "dimension"
+				}
 			},
-			"border-width": {
-				"$value": "0.125rem",
-				"$type": "dimension"
-			},
-			"backdrop-filter": {
+			"backgroundBlur": {
 				"$value": "none",
 				"$type": "dimension"
 			},
@@ -909,37 +966,41 @@
 				"$value": "cl-alert-pulse 1.5s ease-in-out infinite",
 				"$type": "string"
 			},
-			"transition-duration": {
-				"$value": "150ms",
-				"$type": "duration"
-			},
-			"transition-timing-function": {
-				"$value": "cubic-bezier(0, 0, 0.2, 1)",
-				"$type": "cubicBezier"
+			"transition": {
+				"duration": {
+					"$value": "150ms",
+					"$type": "duration"
+				},
+				"timingFunction": {
+					"$value": "cubic-bezier(0, 0, 0.2, 1)",
+					"$type": "cubicBezier"
+				}
 			},
 			"gradient": {
 				"$value": "none",
 				"$type": "gradient"
 			},
-			"font-family": {
-				"$value": "{font.sans}",
-				"$type": "fontFamily"
-			},
-			"font-size": {
-				"$value": "0.875rem",
-				"$type": "dimension"
-			},
-			"font-weight": {
-				"$value": "500",
-				"$type": "fontWeight"
-			},
-			"letter-spacing": {
-				"$value": "0em",
-				"$type": "dimension"
-			},
-			"line-height": {
-				"$value": "1.5",
-				"$type": "number"
+			"typography": {
+				"fontFamily": {
+					"$value": "{font.sans}",
+					"$type": "fontFamily"
+				},
+				"fontSize": {
+					"$value": "0.875rem",
+					"$type": "dimension"
+				},
+				"fontWeight": {
+					"$value": "500",
+					"$type": "fontWeight"
+				},
+				"letterSpacing": {
+					"$value": "0em",
+					"$type": "dimension"
+				},
+				"lineHeight": {
+					"$value": "1.5",
+					"$type": "number"
+				}
 			},
 			"background-image": {
 				"$value": "none",
@@ -959,15 +1020,15 @@
 			}
 		},
 		"chat-cortex-node": {
-			"background-color": {
+			"backgroundColor": {
 				"$value": "var(--surface-inset)",
 				"$type": "color"
 			},
-			"border-radius": {
+			"borderRadius": {
 				"$value": "9999px",
 				"$type": "dimension"
 			},
-			"box-shadow": {
+			"shadow": {
 				"$value": "none",
 				"$type": "shadow"
 			},
@@ -975,15 +1036,17 @@
 				"$value": "var(--text-muted)",
 				"$type": "color"
 			},
-			"border-color": {
-				"$value": "var(--accent-teal-main)",
-				"$type": "color"
+			"border": {
+				"color": {
+					"$value": "var(--accent-teal-main)",
+					"$type": "color"
+				},
+				"width": {
+					"$value": "0.0625rem",
+					"$type": "dimension"
+				}
 			},
-			"border-width": {
-				"$value": "0.0625rem",
-				"$type": "dimension"
-			},
-			"backdrop-filter": {
+			"backgroundBlur": {
 				"$value": "none",
 				"$type": "dimension"
 			},
@@ -995,37 +1058,41 @@
 				"$value": "none",
 				"$type": "string"
 			},
-			"transition-duration": {
-				"$value": "150ms",
-				"$type": "duration"
-			},
-			"transition-timing-function": {
-				"$value": "cubic-bezier(0, 0, 0.2, 1)",
-				"$type": "cubicBezier"
+			"transition": {
+				"duration": {
+					"$value": "150ms",
+					"$type": "duration"
+				},
+				"timingFunction": {
+					"$value": "cubic-bezier(0, 0, 0.2, 1)",
+					"$type": "cubicBezier"
+				}
 			},
 			"gradient": {
 				"$value": "none",
 				"$type": "gradient"
 			},
-			"font-family": {
-				"$value": "{font.sans}",
-				"$type": "fontFamily"
-			},
-			"font-size": {
-				"$value": "0.625rem",
-				"$type": "dimension"
-			},
-			"font-weight": {
-				"$value": "500",
-				"$type": "fontWeight"
-			},
-			"letter-spacing": {
-				"$value": "0em",
-				"$type": "dimension"
-			},
-			"line-height": {
-				"$value": "1.5",
-				"$type": "number"
+			"typography": {
+				"fontFamily": {
+					"$value": "{font.sans}",
+					"$type": "fontFamily"
+				},
+				"fontSize": {
+					"$value": "0.625rem",
+					"$type": "dimension"
+				},
+				"fontWeight": {
+					"$value": "500",
+					"$type": "fontWeight"
+				},
+				"letterSpacing": {
+					"$value": "0em",
+					"$type": "dimension"
+				},
+				"lineHeight": {
+					"$value": "1.5",
+					"$type": "number"
+				}
 			},
 			"background-image": {
 				"$value": "none",
@@ -1045,15 +1112,15 @@
 			}
 		},
 		"chat-session-row-active": {
-			"background-color": {
+			"backgroundColor": {
 				"$value": "var(--accent-teal-fill)",
 				"$type": "color"
 			},
-			"border-radius": {
+			"borderRadius": {
 				"$value": "0.5rem",
 				"$type": "dimension"
 			},
-			"box-shadow": {
+			"shadow": {
 				"$value": "none",
 				"$type": "shadow"
 			},
@@ -1061,15 +1128,17 @@
 				"$value": "var(--text-primary)",
 				"$type": "color"
 			},
-			"border-color": {
-				"$value": "transparent",
-				"$type": "color"
+			"border": {
+				"color": {
+					"$value": "transparent",
+					"$type": "color"
+				},
+				"width": {
+					"$value": "0",
+					"$type": "dimension"
+				}
 			},
-			"border-width": {
-				"$value": "0",
-				"$type": "dimension"
-			},
-			"backdrop-filter": {
+			"backgroundBlur": {
 				"$value": "none",
 				"$type": "dimension"
 			},
@@ -1081,37 +1150,41 @@
 				"$value": "none",
 				"$type": "string"
 			},
-			"transition-duration": {
-				"$value": "150ms",
-				"$type": "duration"
-			},
-			"transition-timing-function": {
-				"$value": "cubic-bezier(0, 0, 0.2, 1)",
-				"$type": "cubicBezier"
+			"transition": {
+				"duration": {
+					"$value": "150ms",
+					"$type": "duration"
+				},
+				"timingFunction": {
+					"$value": "cubic-bezier(0, 0, 0.2, 1)",
+					"$type": "cubicBezier"
+				}
 			},
 			"gradient": {
 				"$value": "none",
 				"$type": "gradient"
 			},
-			"font-family": {
-				"$value": "{font.sans}",
-				"$type": "fontFamily"
-			},
-			"font-size": {
-				"$value": "0.875rem",
-				"$type": "dimension"
-			},
-			"font-weight": {
-				"$value": "500",
-				"$type": "fontWeight"
-			},
-			"letter-spacing": {
-				"$value": "0em",
-				"$type": "dimension"
-			},
-			"line-height": {
-				"$value": "1.5",
-				"$type": "number"
+			"typography": {
+				"fontFamily": {
+					"$value": "{font.sans}",
+					"$type": "fontFamily"
+				},
+				"fontSize": {
+					"$value": "0.875rem",
+					"$type": "dimension"
+				},
+				"fontWeight": {
+					"$value": "500",
+					"$type": "fontWeight"
+				},
+				"letterSpacing": {
+					"$value": "0em",
+					"$type": "dimension"
+				},
+				"lineHeight": {
+					"$value": "1.5",
+					"$type": "number"
+				}
 			},
 			"background-image": {
 				"$value": "none",
@@ -1131,15 +1204,15 @@
 			}
 		},
 		"chat-frame-shell": {
-			"background-color": {
+			"backgroundColor": {
 				"$value": "var(--surface-chrome)",
 				"$type": "color"
 			},
-			"border-radius": {
+			"borderRadius": {
 				"$value": "0.875rem",
 				"$type": "dimension"
 			},
-			"box-shadow": {
+			"shadow": {
 				"$value": "0 0.25rem 1rem 0 oklch(0 0 0 / 0.45), 0 0 0.5rem 0 var(--accent-teal-glow), inset 0 0.0625rem 0 0 oklch(1 0 0 / 0.06)",
 				"$type": "shadow"
 			},
@@ -1147,15 +1220,17 @@
 				"$value": "var(--text-primary)",
 				"$type": "color"
 			},
-			"border-color": {
-				"$value": "var(--accent-teal-main)",
-				"$type": "color"
+			"border": {
+				"color": {
+					"$value": "var(--accent-teal-main)",
+					"$type": "color"
+				},
+				"width": {
+					"$value": "0.0625rem",
+					"$type": "dimension"
+				}
 			},
-			"border-width": {
-				"$value": "0.0625rem",
-				"$type": "dimension"
-			},
-			"backdrop-filter": {
+			"backgroundBlur": {
 				"$value": "none",
 				"$type": "dimension"
 			},
@@ -1167,37 +1242,41 @@
 				"$value": "none",
 				"$type": "string"
 			},
-			"transition-duration": {
-				"$value": "150ms",
-				"$type": "duration"
-			},
-			"transition-timing-function": {
-				"$value": "cubic-bezier(0, 0, 0.2, 1)",
-				"$type": "cubicBezier"
+			"transition": {
+				"duration": {
+					"$value": "150ms",
+					"$type": "duration"
+				},
+				"timingFunction": {
+					"$value": "cubic-bezier(0, 0, 0.2, 1)",
+					"$type": "cubicBezier"
+				}
 			},
 			"gradient": {
 				"$value": "none",
 				"$type": "gradient"
 			},
-			"font-family": {
-				"$value": "{font.sans}",
-				"$type": "fontFamily"
-			},
-			"font-size": {
-				"$value": "0.875rem",
-				"$type": "dimension"
-			},
-			"font-weight": {
-				"$value": "500",
-				"$type": "fontWeight"
-			},
-			"letter-spacing": {
-				"$value": "0em",
-				"$type": "dimension"
-			},
-			"line-height": {
-				"$value": "1.5",
-				"$type": "number"
+			"typography": {
+				"fontFamily": {
+					"$value": "{font.sans}",
+					"$type": "fontFamily"
+				},
+				"fontSize": {
+					"$value": "0.875rem",
+					"$type": "dimension"
+				},
+				"fontWeight": {
+					"$value": "500",
+					"$type": "fontWeight"
+				},
+				"letterSpacing": {
+					"$value": "0em",
+					"$type": "dimension"
+				},
+				"lineHeight": {
+					"$value": "1.5",
+					"$type": "number"
+				}
 			},
 			"background-image": {
 				"$value": "none",

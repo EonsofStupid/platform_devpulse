@@ -6,34 +6,98 @@
 			"com.coldlight": {
 				"slot": "content",
 				"accepts": ["surface", "text", "frame"],
-				"defaults": { "variant": "elevated" }
+				"defaults": {
+					"variant": "elevated"
+				}
 			}
 		},
 		"base": {
-			"border-style": { "$value": "solid", "$type": "strokeStyle" }
+			"border": {
+				"style": {
+					"$value": "solid",
+					"$type": "strokeStyle"
+				}
+			}
 		},
 		"variant": {
-			"elevated": { "$extensions": { "com.coldlight": { "role": "elevated" } } },
-			"deep": { "$extensions": { "com.coldlight": { "role": "deep" } } },
-			"minimal": { "$extensions": { "com.coldlight": { "role": "minimal" } } },
-			"solid": { "$extensions": { "com.coldlight": { "role": "solid" } } },
-			"glow": { "$extensions": { "com.coldlight": { "role": "glow" } } },
-			"muted": { "$extensions": { "com.coldlight": { "role": "muted" } } }
+			"elevated": {
+				"$extensions": {
+					"com.coldlight": {
+						"role": "elevated"
+					}
+				}
+			},
+			"deep": {
+				"$extensions": {
+					"com.coldlight": {
+						"role": "deep"
+					}
+				}
+			},
+			"minimal": {
+				"$extensions": {
+					"com.coldlight": {
+						"role": "minimal"
+					}
+				}
+			},
+			"solid": {
+				"$extensions": {
+					"com.coldlight": {
+						"role": "solid"
+					}
+				}
+			},
+			"glow": {
+				"$extensions": {
+					"com.coldlight": {
+						"role": "glow"
+					}
+				}
+			},
+			"muted": {
+				"$extensions": {
+					"com.coldlight": {
+						"role": "muted"
+					}
+				}
+			}
 		},
 		"part": {
 			"overlay": {
-				"background-color": { "$value": "transparent", "$type": "color" },
-				"color": { "$value": "inherit" }
+				"backgroundColor": {
+					"$value": "transparent",
+					"$type": "color"
+				},
+				"color": {
+					"$value": "inherit"
+				}
 			},
 			"close": {
 				"$description": "Today's look kept: the close button wears the panel's surface (it inherited the panel's variables, which drew a faint ring around the ✕). Reads the panel's --sheet-* properties, which it inherits.",
-				"background-color": { "$value": "var(--sheet-background-color)" },
-				"border-color": { "$value": "var(--sheet-border-color)" },
-				"border-width": { "$value": "var(--sheet-border-width)" },
-				"border-style": { "$value": "solid" },
-				"border-radius": { "$value": "var(--sheet-border-radius)" },
-				"box-shadow": { "$value": "var(--sheet-box-shadow)" },
-				"gradient": { "$value": "var(--sheet-gradient)" }
+				"backgroundColor": {
+					"$value": "var(--sheet-background-color)"
+				},
+				"border": {
+					"color": {
+						"$value": "var(--sheet-border-color)"
+					},
+					"width": {
+						"$value": "var(--sheet-border-width)"
+					},
+					"style": {
+						"$value": "solid"
+					}
+				},
+				"borderRadius": {
+					"$value": "var(--sheet-border-radius)"
+				},
+				"shadow": {
+					"$value": "var(--sheet-box-shadow)"
+				},
+				"gradient": {
+					"$value": "var(--sheet-gradient)"
+				}
 			}
 		}
 	}

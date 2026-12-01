@@ -25004,7 +25004,7 @@
 				"path": [
 					"preset",
 					"chat-bubble-user",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chat-bubble-user-background-color",
 				"value": "var(--accent-teal-fill)",
@@ -25016,7 +25016,7 @@
 				"path": [
 					"preset",
 					"chat-bubble-user",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-chat-bubble-user-border-radius",
 				"value": "0.75rem",
@@ -25028,7 +25028,7 @@
 				"path": [
 					"preset",
 					"chat-bubble-user",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chat-bubble-user-box-shadow",
 				"value": "0 0.125rem 0.75rem 0 var(--accent-teal-glow)",
@@ -25052,7 +25052,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-user",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chat-bubble-user-border-color",
 				"value": "var(--accent-teal-main)",
@@ -25064,7 +25065,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-user",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-chat-bubble-user-border-width",
 				"value": "0.0625rem",
@@ -25076,7 +25078,7 @@
 				"path": [
 					"preset",
 					"chat-bubble-user",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-chat-bubble-user-backdrop-filter",
 				"value": "none",
@@ -25112,7 +25114,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-user",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-chat-bubble-user-transition-duration",
 				"value": "150ms",
@@ -25124,7 +25127,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-user",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-chat-bubble-user-transition-timing-function",
 				"value": "cubic-bezier(0, 0, 0.2, 1)",
@@ -25148,7 +25152,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-user",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-chat-bubble-user-font-family",
 				"value": [
@@ -25164,7 +25169,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-user",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-chat-bubble-user-font-size",
 				"value": "0.875rem",
@@ -25176,7 +25182,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-user",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-chat-bubble-user-font-weight",
 				"value": "500",
@@ -25188,7 +25195,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-user",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-chat-bubble-user-letter-spacing",
 				"value": "0em",
@@ -25200,7 +25208,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-user",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-chat-bubble-user-line-height",
 				"value": "1.5",
@@ -25236,7 +25245,7 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-developer",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chat-bubble-ai-developer-background-color",
 				"value": "var(--surface-inset)",
@@ -25248,7 +25257,7 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-developer",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-chat-bubble-ai-developer-border-radius",
 				"value": "0.75rem",
@@ -25260,7 +25269,7 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-developer",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chat-bubble-ai-developer-box-shadow",
 				"value": "0 0.125rem 0.5rem 0 var(--accent-teal-glow)",
@@ -25284,7 +25293,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-developer",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chat-bubble-ai-developer-border-color",
 				"value": "var(--chat-mode-developer)",
@@ -25296,7 +25306,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-developer",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-chat-bubble-ai-developer-border-width",
 				"value": "0.0625rem",
@@ -25308,7 +25319,7 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-developer",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-chat-bubble-ai-developer-backdrop-filter",
 				"value": "none",
@@ -25344,7 +25355,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-developer",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-chat-bubble-ai-developer-transition-duration",
 				"value": "150ms",
@@ -25356,7 +25368,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-developer",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-chat-bubble-ai-developer-transition-timing-function",
 				"value": "cubic-bezier(0, 0, 0.2, 1)",
@@ -25380,7 +25393,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-developer",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-chat-bubble-ai-developer-font-family",
 				"value": [
@@ -25396,7 +25410,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-developer",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-chat-bubble-ai-developer-font-size",
 				"value": "0.875rem",
@@ -25408,7 +25423,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-developer",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-chat-bubble-ai-developer-font-weight",
 				"value": "500",
@@ -25420,7 +25436,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-developer",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-chat-bubble-ai-developer-letter-spacing",
 				"value": "0em",
@@ -25432,7 +25449,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-developer",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-chat-bubble-ai-developer-line-height",
 				"value": "1.5",
@@ -25468,7 +25486,7 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-planning",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chat-bubble-ai-planning-background-color",
 				"value": "var(--surface-inset)",
@@ -25480,7 +25498,7 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-planning",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-chat-bubble-ai-planning-border-radius",
 				"value": "0.75rem",
@@ -25492,7 +25510,7 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-planning",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chat-bubble-ai-planning-box-shadow",
 				"value": "0 0.125rem 0.5rem 0 var(--accent-purple-glow)",
@@ -25516,7 +25534,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-planning",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chat-bubble-ai-planning-border-color",
 				"value": "var(--chat-mode-planning)",
@@ -25528,7 +25547,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-planning",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-chat-bubble-ai-planning-border-width",
 				"value": "0.0625rem",
@@ -25540,7 +25560,7 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-planning",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-chat-bubble-ai-planning-backdrop-filter",
 				"value": "none",
@@ -25576,7 +25596,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-planning",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-chat-bubble-ai-planning-transition-duration",
 				"value": "150ms",
@@ -25588,7 +25609,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-planning",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-chat-bubble-ai-planning-transition-timing-function",
 				"value": "cubic-bezier(0, 0, 0.2, 1)",
@@ -25612,7 +25634,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-planning",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-chat-bubble-ai-planning-font-family",
 				"value": [
@@ -25628,7 +25651,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-planning",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-chat-bubble-ai-planning-font-size",
 				"value": "0.875rem",
@@ -25640,7 +25664,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-planning",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-chat-bubble-ai-planning-font-weight",
 				"value": "500",
@@ -25652,7 +25677,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-planning",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-chat-bubble-ai-planning-letter-spacing",
 				"value": "0em",
@@ -25664,7 +25690,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-planning",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-chat-bubble-ai-planning-line-height",
 				"value": "1.5",
@@ -25700,7 +25727,7 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-image",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chat-bubble-ai-image-background-color",
 				"value": "var(--surface-inset)",
@@ -25712,7 +25739,7 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-image",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-chat-bubble-ai-image-border-radius",
 				"value": "0.75rem",
@@ -25724,7 +25751,7 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-image",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chat-bubble-ai-image-box-shadow",
 				"value": "0 0.125rem 0.5rem 0 var(--accent-ember-glow)",
@@ -25748,7 +25775,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-image",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chat-bubble-ai-image-border-color",
 				"value": "var(--chat-mode-image)",
@@ -25760,7 +25788,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-image",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-chat-bubble-ai-image-border-width",
 				"value": "0.0625rem",
@@ -25772,7 +25801,7 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-image",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-chat-bubble-ai-image-backdrop-filter",
 				"value": "none",
@@ -25808,7 +25837,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-image",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-chat-bubble-ai-image-transition-duration",
 				"value": "150ms",
@@ -25820,7 +25850,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-image",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-chat-bubble-ai-image-transition-timing-function",
 				"value": "cubic-bezier(0, 0, 0.2, 1)",
@@ -25844,7 +25875,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-image",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-chat-bubble-ai-image-font-family",
 				"value": [
@@ -25860,7 +25892,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-image",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-chat-bubble-ai-image-font-size",
 				"value": "0.875rem",
@@ -25872,7 +25905,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-image",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-chat-bubble-ai-image-font-weight",
 				"value": "500",
@@ -25884,7 +25918,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-image",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-chat-bubble-ai-image-letter-spacing",
 				"value": "0em",
@@ -25896,7 +25931,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-image",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-chat-bubble-ai-image-line-height",
 				"value": "1.5",
@@ -25932,7 +25968,7 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-general",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chat-bubble-ai-general-background-color",
 				"value": "var(--surface-inset)",
@@ -25944,7 +25980,7 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-general",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-chat-bubble-ai-general-border-radius",
 				"value": "0.75rem",
@@ -25956,7 +25992,7 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-general",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chat-bubble-ai-general-box-shadow",
 				"value": "none",
@@ -25980,7 +26016,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-general",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chat-bubble-ai-general-border-color",
 				"value": "var(--chat-mode-general)",
@@ -25992,7 +26029,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-general",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-chat-bubble-ai-general-border-width",
 				"value": "0.0625rem",
@@ -26004,7 +26042,7 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-general",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-chat-bubble-ai-general-backdrop-filter",
 				"value": "none",
@@ -26040,7 +26078,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-general",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-chat-bubble-ai-general-transition-duration",
 				"value": "150ms",
@@ -26052,7 +26091,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-general",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-chat-bubble-ai-general-transition-timing-function",
 				"value": "cubic-bezier(0, 0, 0.2, 1)",
@@ -26076,7 +26116,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-general",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-chat-bubble-ai-general-font-family",
 				"value": [
@@ -26092,7 +26133,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-general",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-chat-bubble-ai-general-font-size",
 				"value": "0.875rem",
@@ -26104,7 +26146,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-general",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-chat-bubble-ai-general-font-weight",
 				"value": "500",
@@ -26116,7 +26159,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-general",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-chat-bubble-ai-general-letter-spacing",
 				"value": "0em",
@@ -26128,7 +26172,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-ai-general",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-chat-bubble-ai-general-line-height",
 				"value": "1.5",
@@ -26164,7 +26209,7 @@
 				"path": [
 					"preset",
 					"chat-bubble-system",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chat-bubble-system-background-color",
 				"value": "var(--surface-inset)",
@@ -26176,7 +26221,7 @@
 				"path": [
 					"preset",
 					"chat-bubble-system",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-chat-bubble-system-border-radius",
 				"value": "0.75rem",
@@ -26188,7 +26233,7 @@
 				"path": [
 					"preset",
 					"chat-bubble-system",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chat-bubble-system-box-shadow",
 				"value": "0 0 0.75rem 0 var(--accent-ember-glow)",
@@ -26212,7 +26257,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-system",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chat-bubble-system-border-color",
 				"value": "var(--accent-ember-main)",
@@ -26224,7 +26270,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-system",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-chat-bubble-system-border-width",
 				"value": "0.0625rem",
@@ -26236,7 +26283,7 @@
 				"path": [
 					"preset",
 					"chat-bubble-system",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-chat-bubble-system-backdrop-filter",
 				"value": "none",
@@ -26272,7 +26319,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-system",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-chat-bubble-system-transition-duration",
 				"value": "150ms",
@@ -26284,7 +26332,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-system",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-chat-bubble-system-transition-timing-function",
 				"value": "cubic-bezier(0, 0, 0.2, 1)",
@@ -26308,7 +26357,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-system",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-chat-bubble-system-font-family",
 				"value": [
@@ -26324,7 +26374,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-system",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-chat-bubble-system-font-size",
 				"value": "0.875rem",
@@ -26336,7 +26387,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-system",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-chat-bubble-system-font-weight",
 				"value": "500",
@@ -26348,7 +26400,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-system",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-chat-bubble-system-letter-spacing",
 				"value": "0em",
@@ -26360,7 +26413,8 @@
 				"path": [
 					"preset",
 					"chat-bubble-system",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-chat-bubble-system-line-height",
 				"value": "1.5",
@@ -26396,7 +26450,7 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chat-mode-pill-active-background-color",
 				"value": "var(--chat-mode-developer)",
@@ -26408,7 +26462,7 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-active",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-chat-mode-pill-active-border-radius",
 				"value": "9999px",
@@ -26420,7 +26474,7 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-active",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chat-mode-pill-active-box-shadow",
 				"value": "0 0 0.75rem 0 var(--accent-teal-glow)",
@@ -26444,7 +26498,8 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-active",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chat-mode-pill-active-border-color",
 				"value": "var(--accent-teal-main)",
@@ -26456,7 +26511,8 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-active",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-chat-mode-pill-active-border-width",
 				"value": "0.0625rem",
@@ -26468,7 +26524,7 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-active",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-chat-mode-pill-active-backdrop-filter",
 				"value": "none",
@@ -26504,7 +26560,8 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-active",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-chat-mode-pill-active-transition-duration",
 				"value": "150ms",
@@ -26516,7 +26573,8 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-active",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-chat-mode-pill-active-transition-timing-function",
 				"value": "cubic-bezier(0, 0, 0.2, 1)",
@@ -26540,7 +26598,8 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-active",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-chat-mode-pill-active-font-family",
 				"value": [
@@ -26556,7 +26615,8 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-active",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-chat-mode-pill-active-font-size",
 				"value": "0.6875rem",
@@ -26568,7 +26628,8 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-active",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-chat-mode-pill-active-font-weight",
 				"value": "600",
@@ -26580,7 +26641,8 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-active",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-chat-mode-pill-active-letter-spacing",
 				"value": "0em",
@@ -26592,7 +26654,8 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-active",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-chat-mode-pill-active-line-height",
 				"value": "1.5",
@@ -26628,7 +26691,7 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-idle",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chat-mode-pill-idle-background-color",
 				"value": "var(--surface-inset)",
@@ -26640,7 +26703,7 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-idle",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-chat-mode-pill-idle-border-radius",
 				"value": "9999px",
@@ -26652,7 +26715,7 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-idle",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chat-mode-pill-idle-box-shadow",
 				"value": "none",
@@ -26676,7 +26739,8 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-idle",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chat-mode-pill-idle-border-color",
 				"value": "var(--border-subtle)",
@@ -26688,7 +26752,8 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-idle",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-chat-mode-pill-idle-border-width",
 				"value": "0.0625rem",
@@ -26700,7 +26765,7 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-idle",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-chat-mode-pill-idle-backdrop-filter",
 				"value": "none",
@@ -26736,7 +26801,8 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-idle",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-chat-mode-pill-idle-transition-duration",
 				"value": "150ms",
@@ -26748,7 +26814,8 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-idle",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-chat-mode-pill-idle-transition-timing-function",
 				"value": "cubic-bezier(0, 0, 0.2, 1)",
@@ -26772,7 +26839,8 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-idle",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-chat-mode-pill-idle-font-family",
 				"value": [
@@ -26788,7 +26856,8 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-idle",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-chat-mode-pill-idle-font-size",
 				"value": "0.6875rem",
@@ -26800,7 +26869,8 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-idle",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-chat-mode-pill-idle-font-weight",
 				"value": "500",
@@ -26812,7 +26882,8 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-idle",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-chat-mode-pill-idle-letter-spacing",
 				"value": "0em",
@@ -26824,7 +26895,8 @@
 				"path": [
 					"preset",
 					"chat-mode-pill-idle",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-chat-mode-pill-idle-line-height",
 				"value": "1.5",
@@ -26860,7 +26932,7 @@
 				"path": [
 					"preset",
 					"chat-decision-card",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chat-decision-card-background-color",
 				"value": "var(--surface-subtle)",
@@ -26872,7 +26944,7 @@
 				"path": [
 					"preset",
 					"chat-decision-card",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-chat-decision-card-border-radius",
 				"value": "0.75rem",
@@ -26884,7 +26956,7 @@
 				"path": [
 					"preset",
 					"chat-decision-card",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chat-decision-card-box-shadow",
 				"value": "0 0 0.75rem 0 var(--accent-purple-glow)",
@@ -26908,7 +26980,8 @@
 				"path": [
 					"preset",
 					"chat-decision-card",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chat-decision-card-border-color",
 				"value": "var(--accent-purple-main)",
@@ -26920,7 +26993,8 @@
 				"path": [
 					"preset",
 					"chat-decision-card",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-chat-decision-card-border-width",
 				"value": "0.0625rem",
@@ -26932,7 +27006,7 @@
 				"path": [
 					"preset",
 					"chat-decision-card",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-chat-decision-card-backdrop-filter",
 				"value": "none",
@@ -26968,7 +27042,8 @@
 				"path": [
 					"preset",
 					"chat-decision-card",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-chat-decision-card-transition-duration",
 				"value": "150ms",
@@ -26980,7 +27055,8 @@
 				"path": [
 					"preset",
 					"chat-decision-card",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-chat-decision-card-transition-timing-function",
 				"value": "cubic-bezier(0, 0, 0.2, 1)",
@@ -27004,7 +27080,8 @@
 				"path": [
 					"preset",
 					"chat-decision-card",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-chat-decision-card-font-family",
 				"value": [
@@ -27020,7 +27097,8 @@
 				"path": [
 					"preset",
 					"chat-decision-card",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-chat-decision-card-font-size",
 				"value": "0.875rem",
@@ -27032,7 +27110,8 @@
 				"path": [
 					"preset",
 					"chat-decision-card",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-chat-decision-card-font-weight",
 				"value": "500",
@@ -27044,7 +27123,8 @@
 				"path": [
 					"preset",
 					"chat-decision-card",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-chat-decision-card-letter-spacing",
 				"value": "0em",
@@ -27056,7 +27136,8 @@
 				"path": [
 					"preset",
 					"chat-decision-card",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-chat-decision-card-line-height",
 				"value": "1.5",
@@ -27092,7 +27173,7 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-idle",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chat-voice-orb-idle-background-color",
 				"value": "transparent",
@@ -27104,7 +27185,7 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-idle",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-chat-voice-orb-idle-border-radius",
 				"value": "9999px",
@@ -27116,7 +27197,7 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-idle",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chat-voice-orb-idle-box-shadow",
 				"value": "0 0 0.5rem 0 var(--accent-teal-glow)",
@@ -27140,7 +27221,8 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-idle",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chat-voice-orb-idle-border-color",
 				"value": "var(--accent-teal-main)",
@@ -27152,7 +27234,8 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-idle",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-chat-voice-orb-idle-border-width",
 				"value": "0.125rem",
@@ -27164,7 +27247,7 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-idle",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-chat-voice-orb-idle-backdrop-filter",
 				"value": "none",
@@ -27200,7 +27283,8 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-idle",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-chat-voice-orb-idle-transition-duration",
 				"value": "150ms",
@@ -27212,7 +27296,8 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-idle",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-chat-voice-orb-idle-transition-timing-function",
 				"value": "cubic-bezier(0, 0, 0.2, 1)",
@@ -27236,7 +27321,8 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-idle",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-chat-voice-orb-idle-font-family",
 				"value": [
@@ -27252,7 +27338,8 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-idle",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-chat-voice-orb-idle-font-size",
 				"value": "0.875rem",
@@ -27264,7 +27351,8 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-idle",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-chat-voice-orb-idle-font-weight",
 				"value": "500",
@@ -27276,7 +27364,8 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-idle",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-chat-voice-orb-idle-letter-spacing",
 				"value": "0em",
@@ -27288,7 +27377,8 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-idle",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-chat-voice-orb-idle-line-height",
 				"value": "1.5",
@@ -27324,7 +27414,7 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-listening",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chat-voice-orb-listening-background-color",
 				"value": "var(--chat-voice-active)",
@@ -27336,7 +27426,7 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-listening",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-chat-voice-orb-listening-border-radius",
 				"value": "9999px",
@@ -27348,7 +27438,7 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-listening",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chat-voice-orb-listening-box-shadow",
 				"value": "0 0 0.75rem 0 var(--chat-voice-pulse)",
@@ -27372,7 +27462,8 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-listening",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chat-voice-orb-listening-border-color",
 				"value": "var(--signal-error)",
@@ -27384,7 +27475,8 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-listening",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-chat-voice-orb-listening-border-width",
 				"value": "0.125rem",
@@ -27396,7 +27488,7 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-listening",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-chat-voice-orb-listening-backdrop-filter",
 				"value": "none",
@@ -27432,7 +27524,8 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-listening",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-chat-voice-orb-listening-transition-duration",
 				"value": "150ms",
@@ -27444,7 +27537,8 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-listening",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-chat-voice-orb-listening-transition-timing-function",
 				"value": "cubic-bezier(0, 0, 0.2, 1)",
@@ -27468,7 +27562,8 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-listening",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-chat-voice-orb-listening-font-family",
 				"value": [
@@ -27484,7 +27579,8 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-listening",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-chat-voice-orb-listening-font-size",
 				"value": "0.875rem",
@@ -27496,7 +27592,8 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-listening",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-chat-voice-orb-listening-font-weight",
 				"value": "500",
@@ -27508,7 +27605,8 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-listening",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-chat-voice-orb-listening-letter-spacing",
 				"value": "0em",
@@ -27520,7 +27618,8 @@
 				"path": [
 					"preset",
 					"chat-voice-orb-listening",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-chat-voice-orb-listening-line-height",
 				"value": "1.5",
@@ -27556,7 +27655,7 @@
 				"path": [
 					"preset",
 					"chat-cortex-node",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chat-cortex-node-background-color",
 				"value": "var(--surface-inset)",
@@ -27568,7 +27667,7 @@
 				"path": [
 					"preset",
 					"chat-cortex-node",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-chat-cortex-node-border-radius",
 				"value": "9999px",
@@ -27580,7 +27679,7 @@
 				"path": [
 					"preset",
 					"chat-cortex-node",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chat-cortex-node-box-shadow",
 				"value": "none",
@@ -27604,7 +27703,8 @@
 				"path": [
 					"preset",
 					"chat-cortex-node",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chat-cortex-node-border-color",
 				"value": "var(--accent-teal-main)",
@@ -27616,7 +27716,8 @@
 				"path": [
 					"preset",
 					"chat-cortex-node",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-chat-cortex-node-border-width",
 				"value": "0.0625rem",
@@ -27628,7 +27729,7 @@
 				"path": [
 					"preset",
 					"chat-cortex-node",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-chat-cortex-node-backdrop-filter",
 				"value": "none",
@@ -27664,7 +27765,8 @@
 				"path": [
 					"preset",
 					"chat-cortex-node",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-chat-cortex-node-transition-duration",
 				"value": "150ms",
@@ -27676,7 +27778,8 @@
 				"path": [
 					"preset",
 					"chat-cortex-node",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-chat-cortex-node-transition-timing-function",
 				"value": "cubic-bezier(0, 0, 0.2, 1)",
@@ -27700,7 +27803,8 @@
 				"path": [
 					"preset",
 					"chat-cortex-node",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-chat-cortex-node-font-family",
 				"value": [
@@ -27716,7 +27820,8 @@
 				"path": [
 					"preset",
 					"chat-cortex-node",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-chat-cortex-node-font-size",
 				"value": "0.625rem",
@@ -27728,7 +27833,8 @@
 				"path": [
 					"preset",
 					"chat-cortex-node",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-chat-cortex-node-font-weight",
 				"value": "500",
@@ -27740,7 +27846,8 @@
 				"path": [
 					"preset",
 					"chat-cortex-node",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-chat-cortex-node-letter-spacing",
 				"value": "0em",
@@ -27752,7 +27859,8 @@
 				"path": [
 					"preset",
 					"chat-cortex-node",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-chat-cortex-node-line-height",
 				"value": "1.5",
@@ -27788,7 +27896,7 @@
 				"path": [
 					"preset",
 					"chat-session-row-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chat-session-row-active-background-color",
 				"value": "var(--accent-teal-fill)",
@@ -27800,7 +27908,7 @@
 				"path": [
 					"preset",
 					"chat-session-row-active",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-chat-session-row-active-border-radius",
 				"value": "0.5rem",
@@ -27812,7 +27920,7 @@
 				"path": [
 					"preset",
 					"chat-session-row-active",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chat-session-row-active-box-shadow",
 				"value": "none",
@@ -27836,7 +27944,8 @@
 				"path": [
 					"preset",
 					"chat-session-row-active",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chat-session-row-active-border-color",
 				"value": "transparent",
@@ -27848,7 +27957,8 @@
 				"path": [
 					"preset",
 					"chat-session-row-active",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-chat-session-row-active-border-width",
 				"value": "0",
@@ -27860,7 +27970,7 @@
 				"path": [
 					"preset",
 					"chat-session-row-active",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-chat-session-row-active-backdrop-filter",
 				"value": "none",
@@ -27896,7 +28006,8 @@
 				"path": [
 					"preset",
 					"chat-session-row-active",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-chat-session-row-active-transition-duration",
 				"value": "150ms",
@@ -27908,7 +28019,8 @@
 				"path": [
 					"preset",
 					"chat-session-row-active",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-chat-session-row-active-transition-timing-function",
 				"value": "cubic-bezier(0, 0, 0.2, 1)",
@@ -27932,7 +28044,8 @@
 				"path": [
 					"preset",
 					"chat-session-row-active",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-chat-session-row-active-font-family",
 				"value": [
@@ -27948,7 +28061,8 @@
 				"path": [
 					"preset",
 					"chat-session-row-active",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-chat-session-row-active-font-size",
 				"value": "0.875rem",
@@ -27960,7 +28074,8 @@
 				"path": [
 					"preset",
 					"chat-session-row-active",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-chat-session-row-active-font-weight",
 				"value": "500",
@@ -27972,7 +28087,8 @@
 				"path": [
 					"preset",
 					"chat-session-row-active",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-chat-session-row-active-letter-spacing",
 				"value": "0em",
@@ -27984,7 +28100,8 @@
 				"path": [
 					"preset",
 					"chat-session-row-active",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-chat-session-row-active-line-height",
 				"value": "1.5",
@@ -28020,7 +28137,7 @@
 				"path": [
 					"preset",
 					"chat-frame-shell",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chat-frame-shell-background-color",
 				"value": "var(--surface-chrome)",
@@ -28032,7 +28149,7 @@
 				"path": [
 					"preset",
 					"chat-frame-shell",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-chat-frame-shell-border-radius",
 				"value": "0.875rem",
@@ -28044,7 +28161,7 @@
 				"path": [
 					"preset",
 					"chat-frame-shell",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chat-frame-shell-box-shadow",
 				"value": "0 0.25rem 1rem 0 oklch(0 0 0 / 0.45), 0 0 0.5rem 0 var(--accent-teal-glow), inset 0 0.0625rem 0 0 oklch(1 0 0 / 0.06)",
@@ -28068,7 +28185,8 @@
 				"path": [
 					"preset",
 					"chat-frame-shell",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chat-frame-shell-border-color",
 				"value": "var(--accent-teal-main)",
@@ -28080,7 +28198,8 @@
 				"path": [
 					"preset",
 					"chat-frame-shell",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-chat-frame-shell-border-width",
 				"value": "0.0625rem",
@@ -28092,7 +28211,7 @@
 				"path": [
 					"preset",
 					"chat-frame-shell",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-chat-frame-shell-backdrop-filter",
 				"value": "none",
@@ -28128,7 +28247,8 @@
 				"path": [
 					"preset",
 					"chat-frame-shell",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-chat-frame-shell-transition-duration",
 				"value": "150ms",
@@ -28140,7 +28260,8 @@
 				"path": [
 					"preset",
 					"chat-frame-shell",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-chat-frame-shell-transition-timing-function",
 				"value": "cubic-bezier(0, 0, 0.2, 1)",
@@ -28164,7 +28285,8 @@
 				"path": [
 					"preset",
 					"chat-frame-shell",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-chat-frame-shell-font-family",
 				"value": [
@@ -28180,7 +28302,8 @@
 				"path": [
 					"preset",
 					"chat-frame-shell",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-chat-frame-shell-font-size",
 				"value": "0.875rem",
@@ -28192,7 +28315,8 @@
 				"path": [
 					"preset",
 					"chat-frame-shell",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-chat-frame-shell-font-weight",
 				"value": "500",
@@ -28204,7 +28328,8 @@
 				"path": [
 					"preset",
 					"chat-frame-shell",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-chat-frame-shell-letter-spacing",
 				"value": "0em",
@@ -28216,7 +28341,8 @@
 				"path": [
 					"preset",
 					"chat-frame-shell",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-chat-frame-shell-line-height",
 				"value": "1.5",
@@ -28252,7 +28378,7 @@
 				"path": [
 					"preset",
 					"chrome-elevated",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chrome-elevated-background-color",
 				"value": "oklch(0.336 0.03 250)",
@@ -28264,7 +28390,7 @@
 				"path": [
 					"preset",
 					"chrome-elevated",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-chrome-elevated-border-radius",
 				"value": "0.5rem",
@@ -28276,7 +28402,7 @@
 				"path": [
 					"preset",
 					"chrome-elevated",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chrome-elevated-box-shadow",
 				"value": "0 0.25rem 1rem 0 oklch(0 0 0 / 0.5), 0 0.0625rem 0.125rem 0 oklch(0 0 0 / 0.25)",
@@ -28300,7 +28426,8 @@
 				"path": [
 					"preset",
 					"chrome-elevated",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chrome-elevated-border-color",
 				"value": "oklch(0.6 0.02 250 / 0.4)",
@@ -28312,7 +28439,8 @@
 				"path": [
 					"preset",
 					"chrome-elevated",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-chrome-elevated-border-width",
 				"value": "0.0625rem",
@@ -28324,7 +28452,7 @@
 				"path": [
 					"preset",
 					"chrome-elevated",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-chrome-elevated-backdrop-filter",
 				"value": "none",
@@ -28360,7 +28488,8 @@
 				"path": [
 					"preset",
 					"chrome-elevated",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-chrome-elevated-transition-duration",
 				"value": "200ms",
@@ -28372,7 +28501,8 @@
 				"path": [
 					"preset",
 					"chrome-elevated",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-chrome-elevated-transition-timing-function",
 				"value": "cubic-bezier(0.4, 0, 0.2, 1)",
@@ -28396,7 +28526,8 @@
 				"path": [
 					"preset",
 					"chrome-elevated",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-chrome-elevated-font-family",
 				"value": [
@@ -28412,7 +28543,8 @@
 				"path": [
 					"preset",
 					"chrome-elevated",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-chrome-elevated-font-size",
 				"value": "0.875rem",
@@ -28424,7 +28556,8 @@
 				"path": [
 					"preset",
 					"chrome-elevated",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-chrome-elevated-font-weight",
 				"value": "600",
@@ -28436,7 +28569,8 @@
 				"path": [
 					"preset",
 					"chrome-elevated",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-chrome-elevated-letter-spacing",
 				"value": "0.02em",
@@ -28448,7 +28582,8 @@
 				"path": [
 					"preset",
 					"chrome-elevated",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-chrome-elevated-line-height",
 				"value": "1.5",
@@ -28484,7 +28619,7 @@
 				"path": [
 					"preset",
 					"chrome-elevated-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chrome-elevated-hover-background-color",
 				"value": "oklch(0.355 0.03 250)",
@@ -28508,7 +28643,7 @@
 				"path": [
 					"preset",
 					"chrome-elevated-hover",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chrome-elevated-hover-box-shadow",
 				"value": "0 0.375rem 1.25rem 0 oklch(0 0 0 / 0.55), 0 0.0625rem 0.25rem 0 oklch(0 0 0 / 0.28)",
@@ -28520,7 +28655,8 @@
 				"path": [
 					"preset",
 					"chrome-elevated-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chrome-elevated-hover-border-color",
 				"value": "oklch(0.65 0.025 250 / 0.5)",
@@ -28532,7 +28668,7 @@
 				"path": [
 					"preset",
 					"chrome-elevated-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chrome-elevated-active-background-color",
 				"value": "oklch(0.317 0.03 250)",
@@ -28556,7 +28692,7 @@
 				"path": [
 					"preset",
 					"chrome-elevated-active",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chrome-elevated-active-box-shadow",
 				"value": "0 0.125rem 0.5rem 0 oklch(0 0 0 / 0.45)",
@@ -28568,7 +28704,7 @@
 				"path": [
 					"preset",
 					"chrome-elevated-disabled",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chrome-elevated-disabled-background-color",
 				"value": "oklch(0.285 0.03 250)",
@@ -28604,7 +28740,8 @@
 				"path": [
 					"preset",
 					"chrome-elevated-disabled",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chrome-elevated-disabled-border-color",
 				"value": "oklch(0.45 0.005 250 / 0.2)",
@@ -28628,7 +28765,7 @@
 				"path": [
 					"preset",
 					"chrome-deep",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chrome-deep-background-color",
 				"value": "oklch(0.24 0.03 260)",
@@ -28640,7 +28777,7 @@
 				"path": [
 					"preset",
 					"chrome-deep",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-chrome-deep-border-radius",
 				"value": "0.5rem",
@@ -28652,7 +28789,7 @@
 				"path": [
 					"preset",
 					"chrome-deep",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chrome-deep-box-shadow",
 				"value": "0 0.375rem 1.25rem 0 oklch(0 0 0 / 0.6), inset 0 -0.0625rem 0 0 oklch(0.5 0.01 260 / 0.1)",
@@ -28676,7 +28813,8 @@
 				"path": [
 					"preset",
 					"chrome-deep",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chrome-deep-border-color",
 				"value": "oklch(0.45 0.01 260 / 0.3)",
@@ -28688,7 +28826,8 @@
 				"path": [
 					"preset",
 					"chrome-deep",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-chrome-deep-border-width",
 				"value": "0.0625rem",
@@ -28700,7 +28839,7 @@
 				"path": [
 					"preset",
 					"chrome-deep",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-chrome-deep-backdrop-filter",
 				"value": "none",
@@ -28736,7 +28875,8 @@
 				"path": [
 					"preset",
 					"chrome-deep",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-chrome-deep-transition-duration",
 				"value": "180ms",
@@ -28748,7 +28888,8 @@
 				"path": [
 					"preset",
 					"chrome-deep",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-chrome-deep-transition-timing-function",
 				"value": "cubic-bezier(0.4, 0, 0.2, 1)",
@@ -28772,7 +28913,8 @@
 				"path": [
 					"preset",
 					"chrome-deep",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-chrome-deep-font-family",
 				"value": [
@@ -28788,7 +28930,8 @@
 				"path": [
 					"preset",
 					"chrome-deep",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-chrome-deep-font-size",
 				"value": "0.875rem",
@@ -28800,7 +28943,8 @@
 				"path": [
 					"preset",
 					"chrome-deep",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-chrome-deep-font-weight",
 				"value": "500",
@@ -28812,7 +28956,8 @@
 				"path": [
 					"preset",
 					"chrome-deep",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-chrome-deep-letter-spacing",
 				"value": "0.01em",
@@ -28824,7 +28969,8 @@
 				"path": [
 					"preset",
 					"chrome-deep",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-chrome-deep-line-height",
 				"value": "1.5",
@@ -28860,7 +29006,7 @@
 				"path": [
 					"preset",
 					"chrome-deep-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chrome-deep-hover-background-color",
 				"value": "oklch(0.259 0.03 260)",
@@ -28872,7 +29018,7 @@
 				"path": [
 					"preset",
 					"chrome-deep-hover",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chrome-deep-hover-box-shadow",
 				"value": "0 0.5rem 1.5rem 0 oklch(0 0 0 / 0.65), inset 0 -0.0625rem 0 0 oklch(0.55 0.012 260 / 0.15)",
@@ -28884,7 +29030,8 @@
 				"path": [
 					"preset",
 					"chrome-deep-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chrome-deep-hover-border-color",
 				"value": "oklch(0.5 0.012 260 / 0.4)",
@@ -28896,7 +29043,7 @@
 				"path": [
 					"preset",
 					"chrome-deep-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chrome-deep-active-background-color",
 				"value": "oklch(0.221 0.03 260)",
@@ -28908,7 +29055,7 @@
 				"path": [
 					"preset",
 					"chrome-deep-active",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chrome-deep-active-box-shadow",
 				"value": "0 0.125rem 0.5rem 0 oklch(0 0 0 / 0.5)",
@@ -28920,7 +29067,7 @@
 				"path": [
 					"preset",
 					"chrome-deep-disabled",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chrome-deep-disabled-background-color",
 				"value": "oklch(0.221 0.03 260)",
@@ -28956,7 +29103,8 @@
 				"path": [
 					"preset",
 					"chrome-deep-disabled",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chrome-deep-disabled-border-color",
 				"value": "oklch(0.35 0.005 260 / 0.15)",
@@ -28968,7 +29116,7 @@
 				"path": [
 					"preset",
 					"chrome-minimal",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chrome-minimal-background-color",
 				"value": "oklch(0.304 0.03 250)",
@@ -28980,7 +29128,7 @@
 				"path": [
 					"preset",
 					"chrome-minimal",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-chrome-minimal-border-radius",
 				"value": "0.375rem",
@@ -28992,7 +29140,7 @@
 				"path": [
 					"preset",
 					"chrome-minimal",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chrome-minimal-box-shadow",
 				"value": "0 0.0625rem 0.25rem 0 oklch(0 0 0 / 0.3)",
@@ -29016,7 +29164,8 @@
 				"path": [
 					"preset",
 					"chrome-minimal",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chrome-minimal-border-color",
 				"value": "oklch(0.5 0.005 250 / 0.2)",
@@ -29028,7 +29177,8 @@
 				"path": [
 					"preset",
 					"chrome-minimal",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-chrome-minimal-border-width",
 				"value": "0.0625rem",
@@ -29040,7 +29190,7 @@
 				"path": [
 					"preset",
 					"chrome-minimal",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-chrome-minimal-backdrop-filter",
 				"value": "none",
@@ -29076,7 +29226,8 @@
 				"path": [
 					"preset",
 					"chrome-minimal",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-chrome-minimal-transition-duration",
 				"value": "150ms",
@@ -29088,7 +29239,8 @@
 				"path": [
 					"preset",
 					"chrome-minimal",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-chrome-minimal-transition-timing-function",
 				"value": "ease-out",
@@ -29112,7 +29264,8 @@
 				"path": [
 					"preset",
 					"chrome-minimal",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-chrome-minimal-font-family",
 				"value": [
@@ -29128,7 +29281,8 @@
 				"path": [
 					"preset",
 					"chrome-minimal",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-chrome-minimal-font-size",
 				"value": "0.875rem",
@@ -29140,7 +29294,8 @@
 				"path": [
 					"preset",
 					"chrome-minimal",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-chrome-minimal-font-weight",
 				"value": "400",
@@ -29152,7 +29307,8 @@
 				"path": [
 					"preset",
 					"chrome-minimal",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-chrome-minimal-letter-spacing",
 				"value": "0.01em",
@@ -29164,7 +29320,8 @@
 				"path": [
 					"preset",
 					"chrome-minimal",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-chrome-minimal-line-height",
 				"value": "1.5",
@@ -29200,7 +29357,7 @@
 				"path": [
 					"preset",
 					"chrome-minimal-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chrome-minimal-hover-background-color",
 				"value": "oklch(0.323 0.03 250)",
@@ -29212,7 +29369,7 @@
 				"path": [
 					"preset",
 					"chrome-minimal-hover",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chrome-minimal-hover-box-shadow",
 				"value": "0 0.125rem 0.375rem 0 oklch(0 0 0 / 0.35)",
@@ -29224,7 +29381,8 @@
 				"path": [
 					"preset",
 					"chrome-minimal-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chrome-minimal-hover-border-color",
 				"value": "oklch(0.55 0.007 250 / 0.28)",
@@ -29236,7 +29394,7 @@
 				"path": [
 					"preset",
 					"chrome-minimal-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chrome-minimal-active-background-color",
 				"value": "oklch(0.285 0.03 250)",
@@ -29248,7 +29406,7 @@
 				"path": [
 					"preset",
 					"chrome-minimal-active",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chrome-minimal-active-box-shadow",
 				"value": "0 0.0625rem 0.125rem 0 oklch(0 0 0 / 0.25)",
@@ -29260,7 +29418,7 @@
 				"path": [
 					"preset",
 					"chrome-minimal-disabled",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chrome-minimal-disabled-background-color",
 				"value": "oklch(0.272 0.03 250)",
@@ -29296,7 +29454,8 @@
 				"path": [
 					"preset",
 					"chrome-minimal-disabled",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chrome-minimal-disabled-border-color",
 				"value": "oklch(0.4 0.003 250 / 0.12)",
@@ -29308,7 +29467,7 @@
 				"path": [
 					"preset",
 					"chrome-solid",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chrome-solid-background-color",
 				"value": "oklch(0.323 0.03 255)",
@@ -29320,7 +29479,7 @@
 				"path": [
 					"preset",
 					"chrome-solid",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-chrome-solid-border-radius",
 				"value": "0.375rem",
@@ -29332,7 +29491,7 @@
 				"path": [
 					"preset",
 					"chrome-solid",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chrome-solid-box-shadow",
 				"value": "0 0.25rem 0.75rem 0 oklch(0 0 0 / 0.5), 0 0.0625rem 0.25rem 0 oklch(0 0 0 / 0.3)",
@@ -29356,7 +29515,8 @@
 				"path": [
 					"preset",
 					"chrome-solid",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chrome-solid-border-color",
 				"value": "oklch(0.5 0.015 255 / 0.35)",
@@ -29368,7 +29528,8 @@
 				"path": [
 					"preset",
 					"chrome-solid",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-chrome-solid-border-width",
 				"value": "0.125rem",
@@ -29380,7 +29541,7 @@
 				"path": [
 					"preset",
 					"chrome-solid",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-chrome-solid-backdrop-filter",
 				"value": "none",
@@ -29416,7 +29577,8 @@
 				"path": [
 					"preset",
 					"chrome-solid",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-chrome-solid-transition-duration",
 				"value": "150ms",
@@ -29428,7 +29590,8 @@
 				"path": [
 					"preset",
 					"chrome-solid",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-chrome-solid-transition-timing-function",
 				"value": "cubic-bezier(0, 0, 0.2, 1)",
@@ -29452,7 +29615,8 @@
 				"path": [
 					"preset",
 					"chrome-solid",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-chrome-solid-font-family",
 				"value": [
@@ -29468,7 +29632,8 @@
 				"path": [
 					"preset",
 					"chrome-solid",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-chrome-solid-font-size",
 				"value": "0.875rem",
@@ -29480,7 +29645,8 @@
 				"path": [
 					"preset",
 					"chrome-solid",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-chrome-solid-font-weight",
 				"value": "600",
@@ -29492,7 +29658,8 @@
 				"path": [
 					"preset",
 					"chrome-solid",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-chrome-solid-letter-spacing",
 				"value": "0.02em",
@@ -29504,7 +29671,8 @@
 				"path": [
 					"preset",
 					"chrome-solid",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-chrome-solid-line-height",
 				"value": "1.5",
@@ -29540,7 +29708,7 @@
 				"path": [
 					"preset",
 					"chrome-solid-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chrome-solid-hover-background-color",
 				"value": "oklch(0.343 0.03 255)",
@@ -29552,7 +29720,7 @@
 				"path": [
 					"preset",
 					"chrome-solid-hover",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chrome-solid-hover-box-shadow",
 				"value": "0 0.375rem 1rem 0 oklch(0 0 0 / 0.55), 0 0.0625rem 0.375rem 0 oklch(0 0 0 / 0.32)",
@@ -29564,7 +29732,8 @@
 				"path": [
 					"preset",
 					"chrome-solid-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chrome-solid-hover-border-color",
 				"value": "oklch(0.55 0.018 255 / 0.45)",
@@ -29576,7 +29745,7 @@
 				"path": [
 					"preset",
 					"chrome-solid-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chrome-solid-active-background-color",
 				"value": "oklch(0.304 0.03 255)",
@@ -29588,7 +29757,7 @@
 				"path": [
 					"preset",
 					"chrome-solid-active",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chrome-solid-active-box-shadow",
 				"value": "0 0.0625rem 0.25rem 0 oklch(0 0 0 / 0.4)",
@@ -29600,7 +29769,7 @@
 				"path": [
 					"preset",
 					"chrome-solid-disabled",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chrome-solid-disabled-background-color",
 				"value": "oklch(0.272 0.03 255)",
@@ -29636,7 +29805,8 @@
 				"path": [
 					"preset",
 					"chrome-solid-disabled",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chrome-solid-disabled-border-color",
 				"value": "oklch(0.4 0.005 255 / 0.18)",
@@ -29648,7 +29818,7 @@
 				"path": [
 					"preset",
 					"chrome-glow",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chrome-glow-background-color",
 				"value": "oklch(0.272 0.03 250)",
@@ -29660,7 +29830,7 @@
 				"path": [
 					"preset",
 					"chrome-glow",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-chrome-glow-border-radius",
 				"value": "0.5rem",
@@ -29672,7 +29842,7 @@
 				"path": [
 					"preset",
 					"chrome-glow",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chrome-glow-box-shadow",
 				"value": "0 0.25rem 1rem 0 oklch(0 0 0 / 0.45), 0 0 0.75rem 0 oklch(0.7 0.12 240 / 0.2), 0 0 2rem 0 oklch(0.7 0.12 240 / 0.08)",
@@ -29696,7 +29866,8 @@
 				"path": [
 					"preset",
 					"chrome-glow",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chrome-glow-border-color",
 				"value": "oklch(0.7 0.12 240 / 0.35)",
@@ -29708,7 +29879,8 @@
 				"path": [
 					"preset",
 					"chrome-glow",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-chrome-glow-border-width",
 				"value": "0.0625rem",
@@ -29720,7 +29892,7 @@
 				"path": [
 					"preset",
 					"chrome-glow",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-chrome-glow-backdrop-filter",
 				"value": "none",
@@ -29756,7 +29928,8 @@
 				"path": [
 					"preset",
 					"chrome-glow",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-chrome-glow-transition-duration",
 				"value": "250ms",
@@ -29768,7 +29941,8 @@
 				"path": [
 					"preset",
 					"chrome-glow",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-chrome-glow-transition-timing-function",
 				"value": "cubic-bezier(0.4, 0, 0.2, 1)",
@@ -29792,7 +29966,8 @@
 				"path": [
 					"preset",
 					"chrome-glow",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-chrome-glow-font-family",
 				"value": [
@@ -29808,7 +29983,8 @@
 				"path": [
 					"preset",
 					"chrome-glow",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-chrome-glow-font-size",
 				"value": "0.875rem",
@@ -29820,7 +29996,8 @@
 				"path": [
 					"preset",
 					"chrome-glow",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-chrome-glow-font-weight",
 				"value": "600",
@@ -29832,7 +30009,8 @@
 				"path": [
 					"preset",
 					"chrome-glow",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-chrome-glow-letter-spacing",
 				"value": "0.02em",
@@ -29844,7 +30022,8 @@
 				"path": [
 					"preset",
 					"chrome-glow",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-chrome-glow-line-height",
 				"value": "1.5",
@@ -29880,7 +30059,7 @@
 				"path": [
 					"preset",
 					"chrome-glow-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chrome-glow-hover-background-color",
 				"value": "oklch(0.285 0.03 250)",
@@ -29892,7 +30071,7 @@
 				"path": [
 					"preset",
 					"chrome-glow-hover",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chrome-glow-hover-box-shadow",
 				"value": "0 0.375rem 1.25rem 0 oklch(0 0 0 / 0.5), 0 0 1rem 0 oklch(0.7 0.12 240 / 0.28), 0 0 2.5rem 0 oklch(0.7 0.12 240 / 0.12)",
@@ -29904,7 +30083,8 @@
 				"path": [
 					"preset",
 					"chrome-glow-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chrome-glow-hover-border-color",
 				"value": "oklch(0.75 0.14 240 / 0.45)",
@@ -29916,7 +30096,7 @@
 				"path": [
 					"preset",
 					"chrome-glow-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chrome-glow-active-background-color",
 				"value": "oklch(0.253 0.03 250)",
@@ -29928,7 +30108,7 @@
 				"path": [
 					"preset",
 					"chrome-glow-active",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chrome-glow-active-box-shadow",
 				"value": "0 0.125rem 0.5rem 0 oklch(0 0 0 / 0.4), 0 0 0.5rem 0 oklch(0.7 0.12 240 / 0.12)",
@@ -29940,7 +30120,7 @@
 				"path": [
 					"preset",
 					"chrome-glow-disabled",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chrome-glow-disabled-background-color",
 				"value": "oklch(0.247 0.03 250)",
@@ -29976,7 +30156,8 @@
 				"path": [
 					"preset",
 					"chrome-glow-disabled",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chrome-glow-disabled-border-color",
 				"value": "oklch(0.5 0.03 240 / 0.15)",
@@ -30000,7 +30181,7 @@
 				"path": [
 					"preset",
 					"chrome-muted",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chrome-muted-background-color",
 				"value": "oklch(0.272 0.03 250)",
@@ -30012,7 +30193,7 @@
 				"path": [
 					"preset",
 					"chrome-muted",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-chrome-muted-border-radius",
 				"value": "0.375rem",
@@ -30024,7 +30205,7 @@
 				"path": [
 					"preset",
 					"chrome-muted",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-chrome-muted-box-shadow",
 				"value": "0 0.0625rem 0.25rem 0 oklch(0 0 0 / 0.3)",
@@ -30048,7 +30229,8 @@
 				"path": [
 					"preset",
 					"chrome-muted",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chrome-muted-border-color",
 				"value": "oklch(0.4 0.003 250 / 0.2)",
@@ -30060,7 +30242,8 @@
 				"path": [
 					"preset",
 					"chrome-muted",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-chrome-muted-border-width",
 				"value": "0.0625rem",
@@ -30072,7 +30255,7 @@
 				"path": [
 					"preset",
 					"chrome-muted",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-chrome-muted-backdrop-filter",
 				"value": "none",
@@ -30108,7 +30291,8 @@
 				"path": [
 					"preset",
 					"chrome-muted",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-chrome-muted-transition-duration",
 				"value": "100ms",
@@ -30120,7 +30304,8 @@
 				"path": [
 					"preset",
 					"chrome-muted",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-chrome-muted-transition-timing-function",
 				"value": "ease-out",
@@ -30144,7 +30329,8 @@
 				"path": [
 					"preset",
 					"chrome-muted",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-chrome-muted-font-family",
 				"value": [
@@ -30160,7 +30346,8 @@
 				"path": [
 					"preset",
 					"chrome-muted",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-chrome-muted-font-size",
 				"value": "0.875rem",
@@ -30172,7 +30359,8 @@
 				"path": [
 					"preset",
 					"chrome-muted",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-chrome-muted-font-weight",
 				"value": "400",
@@ -30184,7 +30372,8 @@
 				"path": [
 					"preset",
 					"chrome-muted",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-chrome-muted-letter-spacing",
 				"value": "0.01em",
@@ -30196,7 +30385,8 @@
 				"path": [
 					"preset",
 					"chrome-muted",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-chrome-muted-line-height",
 				"value": "1.5",
@@ -30232,7 +30422,7 @@
 				"path": [
 					"preset",
 					"chrome-muted-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chrome-muted-hover-background-color",
 				"value": "oklch(0.285 0.03 250)",
@@ -30256,7 +30446,8 @@
 				"path": [
 					"preset",
 					"chrome-muted-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-chrome-muted-hover-border-color",
 				"value": "oklch(0.45 0.005 250 / 0.28)",
@@ -30268,7 +30459,7 @@
 				"path": [
 					"preset",
 					"chrome-muted-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chrome-muted-active-background-color",
 				"value": "oklch(0.259 0.03 250)",
@@ -30292,7 +30483,7 @@
 				"path": [
 					"preset",
 					"chrome-muted-disabled",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-chrome-muted-disabled-background-color",
 				"value": "oklch(0.253 0.03 250)",
@@ -30328,7 +30519,7 @@
 				"path": [
 					"preset",
 					"flat-elevated",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-flat-elevated-background-color",
 				"value": "oklch(0.368 0.04 220)",
@@ -30340,7 +30531,7 @@
 				"path": [
 					"preset",
 					"flat-elevated",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-flat-elevated-border-radius",
 				"value": "0.5rem",
@@ -30352,7 +30543,7 @@
 				"path": [
 					"preset",
 					"flat-elevated",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-flat-elevated-box-shadow",
 				"value": "none",
@@ -30376,7 +30567,8 @@
 				"path": [
 					"preset",
 					"flat-elevated",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-flat-elevated-border-color",
 				"value": "transparent",
@@ -30388,7 +30580,8 @@
 				"path": [
 					"preset",
 					"flat-elevated",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-flat-elevated-border-width",
 				"value": "0",
@@ -30400,7 +30593,7 @@
 				"path": [
 					"preset",
 					"flat-elevated",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-flat-elevated-backdrop-filter",
 				"value": "none",
@@ -30436,7 +30629,8 @@
 				"path": [
 					"preset",
 					"flat-elevated",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-flat-elevated-transition-duration",
 				"value": "120ms",
@@ -30448,7 +30642,8 @@
 				"path": [
 					"preset",
 					"flat-elevated",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-flat-elevated-transition-timing-function",
 				"value": "ease-out",
@@ -30472,7 +30667,8 @@
 				"path": [
 					"preset",
 					"flat-elevated",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-flat-elevated-font-family",
 				"value": [
@@ -30488,7 +30684,8 @@
 				"path": [
 					"preset",
 					"flat-elevated",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-flat-elevated-font-size",
 				"value": "0.875rem",
@@ -30500,7 +30697,8 @@
 				"path": [
 					"preset",
 					"flat-elevated",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-flat-elevated-font-weight",
 				"value": "500",
@@ -30512,7 +30710,8 @@
 				"path": [
 					"preset",
 					"flat-elevated",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-flat-elevated-letter-spacing",
 				"value": "0em",
@@ -30524,7 +30723,8 @@
 				"path": [
 					"preset",
 					"flat-elevated",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-flat-elevated-line-height",
 				"value": "1.5",
@@ -30560,7 +30760,7 @@
 				"path": [
 					"preset",
 					"flat-elevated-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-flat-elevated-hover-background-color",
 				"value": "oklch(0.387 0.045 220)",
@@ -30572,7 +30772,7 @@
 				"path": [
 					"preset",
 					"flat-elevated-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-flat-elevated-active-background-color",
 				"value": "oklch(0.349 0.035 220)",
@@ -30584,7 +30784,7 @@
 				"path": [
 					"preset",
 					"flat-elevated-disabled",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-flat-elevated-disabled-background-color",
 				"value": "oklch(0.304 0.03 220)",
@@ -30620,7 +30820,7 @@
 				"path": [
 					"preset",
 					"flat-deep",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-flat-deep-background-color",
 				"value": "oklch(0.24 0.03 240)",
@@ -30632,7 +30832,7 @@
 				"path": [
 					"preset",
 					"flat-deep",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-flat-deep-border-radius",
 				"value": "0.375rem",
@@ -30644,7 +30844,7 @@
 				"path": [
 					"preset",
 					"flat-deep",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-flat-deep-box-shadow",
 				"value": "none",
@@ -30668,7 +30868,8 @@
 				"path": [
 					"preset",
 					"flat-deep",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-flat-deep-border-color",
 				"value": "transparent",
@@ -30680,7 +30881,8 @@
 				"path": [
 					"preset",
 					"flat-deep",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-flat-deep-border-width",
 				"value": "0",
@@ -30692,7 +30894,7 @@
 				"path": [
 					"preset",
 					"flat-deep",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-flat-deep-backdrop-filter",
 				"value": "none",
@@ -30728,7 +30930,8 @@
 				"path": [
 					"preset",
 					"flat-deep",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-flat-deep-transition-duration",
 				"value": "100ms",
@@ -30740,7 +30943,8 @@
 				"path": [
 					"preset",
 					"flat-deep",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-flat-deep-transition-timing-function",
 				"value": "ease-out",
@@ -30764,7 +30968,8 @@
 				"path": [
 					"preset",
 					"flat-deep",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-flat-deep-font-family",
 				"value": [
@@ -30780,7 +30985,8 @@
 				"path": [
 					"preset",
 					"flat-deep",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-flat-deep-font-size",
 				"value": "0.875rem",
@@ -30792,7 +30998,8 @@
 				"path": [
 					"preset",
 					"flat-deep",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-flat-deep-font-weight",
 				"value": "400",
@@ -30804,7 +31011,8 @@
 				"path": [
 					"preset",
 					"flat-deep",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-flat-deep-letter-spacing",
 				"value": "0em",
@@ -30816,7 +31024,8 @@
 				"path": [
 					"preset",
 					"flat-deep",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-flat-deep-line-height",
 				"value": "1.6",
@@ -30852,7 +31061,7 @@
 				"path": [
 					"preset",
 					"flat-deep-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-flat-deep-hover-background-color",
 				"value": "oklch(0.259 0.03 240)",
@@ -30864,7 +31073,7 @@
 				"path": [
 					"preset",
 					"flat-deep-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-flat-deep-active-background-color",
 				"value": "oklch(0.221 0.03 240)",
@@ -30876,7 +31085,7 @@
 				"path": [
 					"preset",
 					"flat-deep-disabled",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-flat-deep-disabled-background-color",
 				"value": "oklch(0.221 0.03 240)",
@@ -30912,7 +31121,7 @@
 				"path": [
 					"preset",
 					"flat-minimal",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-flat-minimal-background-color",
 				"value": "transparent",
@@ -30924,7 +31133,7 @@
 				"path": [
 					"preset",
 					"flat-minimal",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-flat-minimal-border-radius",
 				"value": "0.25rem",
@@ -30936,7 +31145,7 @@
 				"path": [
 					"preset",
 					"flat-minimal",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-flat-minimal-box-shadow",
 				"value": "none",
@@ -30960,7 +31169,8 @@
 				"path": [
 					"preset",
 					"flat-minimal",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-flat-minimal-border-color",
 				"value": "transparent",
@@ -30972,7 +31182,8 @@
 				"path": [
 					"preset",
 					"flat-minimal",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-flat-minimal-border-width",
 				"value": "0",
@@ -30984,7 +31195,7 @@
 				"path": [
 					"preset",
 					"flat-minimal",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-flat-minimal-backdrop-filter",
 				"value": "none",
@@ -31020,7 +31231,8 @@
 				"path": [
 					"preset",
 					"flat-minimal",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-flat-minimal-transition-duration",
 				"value": "100ms",
@@ -31032,7 +31244,8 @@
 				"path": [
 					"preset",
 					"flat-minimal",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-flat-minimal-transition-timing-function",
 				"value": "ease-out",
@@ -31056,7 +31269,8 @@
 				"path": [
 					"preset",
 					"flat-minimal",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-flat-minimal-font-family",
 				"value": [
@@ -31072,7 +31286,8 @@
 				"path": [
 					"preset",
 					"flat-minimal",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-flat-minimal-font-size",
 				"value": "0.875rem",
@@ -31084,7 +31299,8 @@
 				"path": [
 					"preset",
 					"flat-minimal",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-flat-minimal-font-weight",
 				"value": "400",
@@ -31096,7 +31312,8 @@
 				"path": [
 					"preset",
 					"flat-minimal",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-flat-minimal-letter-spacing",
 				"value": "0em",
@@ -31108,7 +31325,8 @@
 				"path": [
 					"preset",
 					"flat-minimal",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-flat-minimal-line-height",
 				"value": "1.5",
@@ -31144,7 +31362,7 @@
 				"path": [
 					"preset",
 					"flat-minimal-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-flat-minimal-hover-background-color",
 				"value": "oklch(0.336 0.03 220 / 0.08)",
@@ -31156,7 +31374,7 @@
 				"path": [
 					"preset",
 					"flat-minimal-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-flat-minimal-active-background-color",
 				"value": "oklch(0.304 0.03 220 / 0.12)",
@@ -31192,7 +31410,7 @@
 				"path": [
 					"preset",
 					"flat-solid",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-flat-solid-background-color",
 				"value": "oklch(0.304 0.03 220)",
@@ -31204,7 +31422,7 @@
 				"path": [
 					"preset",
 					"flat-solid",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-flat-solid-border-radius",
 				"value": "0.5rem",
@@ -31216,7 +31434,7 @@
 				"path": [
 					"preset",
 					"flat-solid",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-flat-solid-box-shadow",
 				"value": "none",
@@ -31240,7 +31458,8 @@
 				"path": [
 					"preset",
 					"flat-solid",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-flat-solid-border-color",
 				"value": "oklch(0.4 0.02 220 / 0.3)",
@@ -31252,7 +31471,8 @@
 				"path": [
 					"preset",
 					"flat-solid",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-flat-solid-border-width",
 				"value": "0.0625rem",
@@ -31264,7 +31484,7 @@
 				"path": [
 					"preset",
 					"flat-solid",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-flat-solid-backdrop-filter",
 				"value": "none",
@@ -31300,7 +31520,8 @@
 				"path": [
 					"preset",
 					"flat-solid",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-flat-solid-transition-duration",
 				"value": "120ms",
@@ -31312,7 +31533,8 @@
 				"path": [
 					"preset",
 					"flat-solid",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-flat-solid-transition-timing-function",
 				"value": "ease-out",
@@ -31336,7 +31558,8 @@
 				"path": [
 					"preset",
 					"flat-solid",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-flat-solid-font-family",
 				"value": [
@@ -31352,7 +31575,8 @@
 				"path": [
 					"preset",
 					"flat-solid",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-flat-solid-font-size",
 				"value": "0.875rem",
@@ -31364,7 +31588,8 @@
 				"path": [
 					"preset",
 					"flat-solid",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-flat-solid-font-weight",
 				"value": "500",
@@ -31376,7 +31601,8 @@
 				"path": [
 					"preset",
 					"flat-solid",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-flat-solid-letter-spacing",
 				"value": "0em",
@@ -31388,7 +31614,8 @@
 				"path": [
 					"preset",
 					"flat-solid",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-flat-solid-line-height",
 				"value": "1.5",
@@ -31424,7 +31651,7 @@
 				"path": [
 					"preset",
 					"flat-solid-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-flat-solid-hover-background-color",
 				"value": "oklch(0.323 0.033 220)",
@@ -31436,7 +31663,8 @@
 				"path": [
 					"preset",
 					"flat-solid-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-flat-solid-hover-border-color",
 				"value": "oklch(0.45 0.025 220 / 0.38)",
@@ -31448,7 +31676,7 @@
 				"path": [
 					"preset",
 					"flat-solid-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-flat-solid-active-background-color",
 				"value": "oklch(0.285 0.03 220)",
@@ -31460,7 +31688,7 @@
 				"path": [
 					"preset",
 					"flat-solid-disabled",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-flat-solid-disabled-background-color",
 				"value": "oklch(0.259 0.03 220)",
@@ -31496,7 +31724,8 @@
 				"path": [
 					"preset",
 					"flat-solid-disabled",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-flat-solid-disabled-border-color",
 				"value": "oklch(0.3 0.005 220 / 0.15)",
@@ -31508,7 +31737,7 @@
 				"path": [
 					"preset",
 					"flat-glow",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-flat-glow-background-color",
 				"value": "oklch(0.304 0.06 180)",
@@ -31520,7 +31749,7 @@
 				"path": [
 					"preset",
 					"flat-glow",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-flat-glow-border-radius",
 				"value": "0.5rem",
@@ -31532,7 +31761,7 @@
 				"path": [
 					"preset",
 					"flat-glow",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-flat-glow-box-shadow",
 				"value": "none",
@@ -31556,7 +31785,8 @@
 				"path": [
 					"preset",
 					"flat-glow",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-flat-glow-border-color",
 				"value": "transparent",
@@ -31568,7 +31798,8 @@
 				"path": [
 					"preset",
 					"flat-glow",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-flat-glow-border-width",
 				"value": "0",
@@ -31580,7 +31811,7 @@
 				"path": [
 					"preset",
 					"flat-glow",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-flat-glow-backdrop-filter",
 				"value": "none",
@@ -31616,7 +31847,8 @@
 				"path": [
 					"preset",
 					"flat-glow",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-flat-glow-transition-duration",
 				"value": "150ms",
@@ -31628,7 +31860,8 @@
 				"path": [
 					"preset",
 					"flat-glow",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-flat-glow-transition-timing-function",
 				"value": "ease-out",
@@ -31652,7 +31885,8 @@
 				"path": [
 					"preset",
 					"flat-glow",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-flat-glow-font-family",
 				"value": [
@@ -31668,7 +31902,8 @@
 				"path": [
 					"preset",
 					"flat-glow",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-flat-glow-font-size",
 				"value": "0.875rem",
@@ -31680,7 +31915,8 @@
 				"path": [
 					"preset",
 					"flat-glow",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-flat-glow-font-weight",
 				"value": "500",
@@ -31692,7 +31928,8 @@
 				"path": [
 					"preset",
 					"flat-glow",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-flat-glow-letter-spacing",
 				"value": "0em",
@@ -31704,7 +31941,8 @@
 				"path": [
 					"preset",
 					"flat-glow",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-flat-glow-line-height",
 				"value": "1.5",
@@ -31740,7 +31978,7 @@
 				"path": [
 					"preset",
 					"flat-glow-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-flat-glow-hover-background-color",
 				"value": "oklch(0.323 0.065 180)",
@@ -31752,7 +31990,7 @@
 				"path": [
 					"preset",
 					"flat-glow-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-flat-glow-active-background-color",
 				"value": "oklch(0.285 0.055 180)",
@@ -31764,7 +32002,7 @@
 				"path": [
 					"preset",
 					"flat-glow-disabled",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-flat-glow-disabled-background-color",
 				"value": "oklch(0.259 0.03 180)",
@@ -31800,7 +32038,7 @@
 				"path": [
 					"preset",
 					"flat-muted",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-flat-muted-background-color",
 				"value": "oklch(0.259 0.03 220)",
@@ -31812,7 +32050,7 @@
 				"path": [
 					"preset",
 					"flat-muted",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-flat-muted-border-radius",
 				"value": "0.25rem",
@@ -31824,7 +32062,7 @@
 				"path": [
 					"preset",
 					"flat-muted",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-flat-muted-box-shadow",
 				"value": "none",
@@ -31848,7 +32086,8 @@
 				"path": [
 					"preset",
 					"flat-muted",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-flat-muted-border-color",
 				"value": "transparent",
@@ -31860,7 +32099,8 @@
 				"path": [
 					"preset",
 					"flat-muted",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-flat-muted-border-width",
 				"value": "0",
@@ -31872,7 +32112,7 @@
 				"path": [
 					"preset",
 					"flat-muted",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-flat-muted-backdrop-filter",
 				"value": "none",
@@ -31908,7 +32148,8 @@
 				"path": [
 					"preset",
 					"flat-muted",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-flat-muted-transition-duration",
 				"value": "80ms",
@@ -31920,7 +32161,8 @@
 				"path": [
 					"preset",
 					"flat-muted",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-flat-muted-transition-timing-function",
 				"value": "ease-out",
@@ -31944,7 +32186,8 @@
 				"path": [
 					"preset",
 					"flat-muted",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-flat-muted-font-family",
 				"value": [
@@ -31960,7 +32203,8 @@
 				"path": [
 					"preset",
 					"flat-muted",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-flat-muted-font-size",
 				"value": "0.875rem",
@@ -31972,7 +32216,8 @@
 				"path": [
 					"preset",
 					"flat-muted",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-flat-muted-font-weight",
 				"value": "400",
@@ -31984,7 +32229,8 @@
 				"path": [
 					"preset",
 					"flat-muted",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-flat-muted-letter-spacing",
 				"value": "0em",
@@ -31996,7 +32242,8 @@
 				"path": [
 					"preset",
 					"flat-muted",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-flat-muted-line-height",
 				"value": "1.5",
@@ -32032,7 +32279,7 @@
 				"path": [
 					"preset",
 					"flat-muted-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-flat-muted-hover-background-color",
 				"value": "oklch(0.272 0.03 220)",
@@ -32056,7 +32303,7 @@
 				"path": [
 					"preset",
 					"flat-muted-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-flat-muted-active-background-color",
 				"value": "oklch(0.247 0.03 220)",
@@ -32080,7 +32327,7 @@
 				"path": [
 					"preset",
 					"flat-muted-disabled",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-flat-muted-disabled-background-color",
 				"value": "oklch(0.24 0.03 220)",
@@ -32116,7 +32363,7 @@
 				"path": [
 					"preset",
 					"glass-elevated",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-glass-elevated-background-color",
 				"value": "oklch(0.304 0.03 220 / 0.4)",
@@ -32128,7 +32375,7 @@
 				"path": [
 					"preset",
 					"glass-elevated",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-glass-elevated-border-radius",
 				"value": "1rem",
@@ -32140,7 +32387,7 @@
 				"path": [
 					"preset",
 					"glass-elevated",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-glass-elevated-box-shadow",
 				"value": "0 0.5rem 2rem -0.25rem oklch(0 0 0 / 0.4), 0 0.125rem 0.375rem 0 oklch(0 0 0 / 0.2)",
@@ -32164,7 +32411,8 @@
 				"path": [
 					"preset",
 					"glass-elevated",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-glass-elevated-border-color",
 				"value": "oklch(0.8 0.08 180 / 0.2)",
@@ -32176,7 +32424,8 @@
 				"path": [
 					"preset",
 					"glass-elevated",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-glass-elevated-border-width",
 				"value": "0.0625rem",
@@ -32188,7 +32437,7 @@
 				"path": [
 					"preset",
 					"glass-elevated",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-glass-elevated-backdrop-filter",
 				"value": "blur(1rem)",
@@ -32224,7 +32473,8 @@
 				"path": [
 					"preset",
 					"glass-elevated",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-glass-elevated-transition-duration",
 				"value": "200ms",
@@ -32236,7 +32486,8 @@
 				"path": [
 					"preset",
 					"glass-elevated",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-glass-elevated-transition-timing-function",
 				"value": "cubic-bezier(0.4, 0, 0.2, 1)",
@@ -32260,7 +32511,8 @@
 				"path": [
 					"preset",
 					"glass-elevated",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-glass-elevated-font-family",
 				"value": [
@@ -32276,7 +32528,8 @@
 				"path": [
 					"preset",
 					"glass-elevated",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-glass-elevated-font-size",
 				"value": "0.875rem",
@@ -32288,7 +32541,8 @@
 				"path": [
 					"preset",
 					"glass-elevated",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-glass-elevated-font-weight",
 				"value": "500",
@@ -32300,7 +32554,8 @@
 				"path": [
 					"preset",
 					"glass-elevated",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-glass-elevated-letter-spacing",
 				"value": "0em",
@@ -32312,7 +32567,8 @@
 				"path": [
 					"preset",
 					"glass-elevated",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-glass-elevated-line-height",
 				"value": "1.5",
@@ -32348,7 +32604,7 @@
 				"path": [
 					"preset",
 					"glass-elevated-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-glass-elevated-hover-background-color",
 				"value": "oklch(0.323 0.03 220 / 0.45)",
@@ -32360,7 +32616,7 @@
 				"path": [
 					"preset",
 					"glass-elevated-hover",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-glass-elevated-hover-box-shadow",
 				"value": "0 0.625rem 2.5rem -0.125rem oklch(0 0 0 / 0.45), 0 0.125rem 0.5rem 0 oklch(0 0 0 / 0.22)",
@@ -32372,7 +32628,8 @@
 				"path": [
 					"preset",
 					"glass-elevated-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-glass-elevated-hover-border-color",
 				"value": "oklch(0.85 0.1 180 / 0.3)",
@@ -32384,7 +32641,7 @@
 				"path": [
 					"preset",
 					"glass-elevated-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-glass-elevated-active-background-color",
 				"value": "oklch(0.285 0.03 220 / 0.5)",
@@ -32396,7 +32653,7 @@
 				"path": [
 					"preset",
 					"glass-elevated-active",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-glass-elevated-active-box-shadow",
 				"value": "0 0.25rem 1rem -0.25rem oklch(0 0 0 / 0.35)",
@@ -32408,7 +32665,7 @@
 				"path": [
 					"preset",
 					"glass-elevated-disabled",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-glass-elevated-disabled-background-color",
 				"value": "oklch(0.272 0.03 220 / 0.2)",
@@ -32432,7 +32689,8 @@
 				"path": [
 					"preset",
 					"glass-elevated-disabled",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-glass-elevated-disabled-border-color",
 				"value": "oklch(0.5 0.02 220 / 0.1)",
@@ -32456,7 +32714,7 @@
 				"path": [
 					"preset",
 					"glass-deep",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-glass-deep-background-color",
 				"value": "oklch(0.221 0.03 220 / 0.6)",
@@ -32468,7 +32726,7 @@
 				"path": [
 					"preset",
 					"glass-deep",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-glass-deep-border-radius",
 				"value": "0.75rem",
@@ -32480,7 +32738,7 @@
 				"path": [
 					"preset",
 					"glass-deep",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-glass-deep-box-shadow",
 				"value": "0 0.25rem 1rem 0 oklch(0 0 0 / 0.5), inset 0 0.0625rem 0.125rem 0 oklch(1 0 0 / 0.04)",
@@ -32504,7 +32762,8 @@
 				"path": [
 					"preset",
 					"glass-deep",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-glass-deep-border-color",
 				"value": "oklch(0.5 0.06 200 / 0.15)",
@@ -32516,7 +32775,8 @@
 				"path": [
 					"preset",
 					"glass-deep",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-glass-deep-border-width",
 				"value": "0.0625rem",
@@ -32528,7 +32788,7 @@
 				"path": [
 					"preset",
 					"glass-deep",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-glass-deep-backdrop-filter",
 				"value": "blur(1.5rem)",
@@ -32564,7 +32824,8 @@
 				"path": [
 					"preset",
 					"glass-deep",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-glass-deep-transition-duration",
 				"value": "200ms",
@@ -32576,7 +32837,8 @@
 				"path": [
 					"preset",
 					"glass-deep",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-glass-deep-transition-timing-function",
 				"value": "cubic-bezier(0.4, 0, 0.2, 1)",
@@ -32600,7 +32862,8 @@
 				"path": [
 					"preset",
 					"glass-deep",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-glass-deep-font-family",
 				"value": [
@@ -32616,7 +32879,8 @@
 				"path": [
 					"preset",
 					"glass-deep",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-glass-deep-font-size",
 				"value": "0.875rem",
@@ -32628,7 +32892,8 @@
 				"path": [
 					"preset",
 					"glass-deep",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-glass-deep-font-weight",
 				"value": "400",
@@ -32640,7 +32905,8 @@
 				"path": [
 					"preset",
 					"glass-deep",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-glass-deep-letter-spacing",
 				"value": "0em",
@@ -32652,7 +32918,8 @@
 				"path": [
 					"preset",
 					"glass-deep",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-glass-deep-line-height",
 				"value": "1.5",
@@ -32688,7 +32955,7 @@
 				"path": [
 					"preset",
 					"glass-deep-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-glass-deep-hover-background-color",
 				"value": "oklch(0.24 0.03 220 / 0.65)",
@@ -32700,7 +32967,7 @@
 				"path": [
 					"preset",
 					"glass-deep-hover",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-glass-deep-hover-box-shadow",
 				"value": "0 0.375rem 1.25rem 0 oklch(0 0 0 / 0.55), inset 0 0.0625rem 0.125rem 0 oklch(1 0 0 / 0.06)",
@@ -32712,7 +32979,8 @@
 				"path": [
 					"preset",
 					"glass-deep-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-glass-deep-hover-border-color",
 				"value": "oklch(0.55 0.07 200 / 0.22)",
@@ -32724,7 +32992,7 @@
 				"path": [
 					"preset",
 					"glass-deep-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-glass-deep-active-background-color",
 				"value": "oklch(0.208 0.03 220 / 0.7)",
@@ -32736,7 +33004,7 @@
 				"path": [
 					"preset",
 					"glass-deep-active",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-glass-deep-active-box-shadow",
 				"value": "0 0.125rem 0.5rem 0 oklch(0 0 0 / 0.45)",
@@ -32748,7 +33016,7 @@
 				"path": [
 					"preset",
 					"glass-deep-disabled",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-glass-deep-disabled-background-color",
 				"value": "oklch(0.221 0.03 220 / 0.3)",
@@ -32772,7 +33040,8 @@
 				"path": [
 					"preset",
 					"glass-deep-disabled",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-glass-deep-disabled-border-color",
 				"value": "oklch(0.4 0.01 220 / 0.08)",
@@ -32784,7 +33053,7 @@
 				"path": [
 					"preset",
 					"glass-minimal",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-glass-minimal-background-color",
 				"value": "oklch(0.336 0.03 220 / 0.15)",
@@ -32796,7 +33065,7 @@
 				"path": [
 					"preset",
 					"glass-minimal",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-glass-minimal-border-radius",
 				"value": "0.5rem",
@@ -32808,7 +33077,7 @@
 				"path": [
 					"preset",
 					"glass-minimal",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-glass-minimal-box-shadow",
 				"value": "none",
@@ -32832,7 +33101,8 @@
 				"path": [
 					"preset",
 					"glass-minimal",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-glass-minimal-border-color",
 				"value": "oklch(1 0 0 / 0.08)",
@@ -32844,7 +33114,8 @@
 				"path": [
 					"preset",
 					"glass-minimal",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-glass-minimal-border-width",
 				"value": "0.0625rem",
@@ -32856,7 +33127,7 @@
 				"path": [
 					"preset",
 					"glass-minimal",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-glass-minimal-backdrop-filter",
 				"value": "blur(0.5rem)",
@@ -32892,7 +33163,8 @@
 				"path": [
 					"preset",
 					"glass-minimal",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-glass-minimal-transition-duration",
 				"value": "150ms",
@@ -32904,7 +33176,8 @@
 				"path": [
 					"preset",
 					"glass-minimal",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-glass-minimal-transition-timing-function",
 				"value": "ease-out",
@@ -32928,7 +33201,8 @@
 				"path": [
 					"preset",
 					"glass-minimal",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-glass-minimal-font-family",
 				"value": [
@@ -32944,7 +33218,8 @@
 				"path": [
 					"preset",
 					"glass-minimal",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-glass-minimal-font-size",
 				"value": "0.875rem",
@@ -32956,7 +33231,8 @@
 				"path": [
 					"preset",
 					"glass-minimal",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-glass-minimal-font-weight",
 				"value": "400",
@@ -32968,7 +33244,8 @@
 				"path": [
 					"preset",
 					"glass-minimal",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-glass-minimal-letter-spacing",
 				"value": "0em",
@@ -32980,7 +33257,8 @@
 				"path": [
 					"preset",
 					"glass-minimal",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-glass-minimal-line-height",
 				"value": "1.5",
@@ -33016,7 +33294,7 @@
 				"path": [
 					"preset",
 					"glass-minimal-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-glass-minimal-hover-background-color",
 				"value": "oklch(0.355 0.03 220 / 0.2)",
@@ -33028,7 +33306,8 @@
 				"path": [
 					"preset",
 					"glass-minimal-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-glass-minimal-hover-border-color",
 				"value": "oklch(1 0 0 / 0.14)",
@@ -33040,7 +33319,7 @@
 				"path": [
 					"preset",
 					"glass-minimal-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-glass-minimal-active-background-color",
 				"value": "oklch(0.317 0.03 220 / 0.22)",
@@ -33052,7 +33331,7 @@
 				"path": [
 					"preset",
 					"glass-minimal-disabled",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-glass-minimal-disabled-background-color",
 				"value": "oklch(0.304 0.03 220 / 0.08)",
@@ -33088,7 +33367,7 @@
 				"path": [
 					"preset",
 					"glass-solid",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-glass-solid-background-color",
 				"value": "oklch(0.259 0.03 220 / 0.85)",
@@ -33100,7 +33379,7 @@
 				"path": [
 					"preset",
 					"glass-solid",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-glass-solid-border-radius",
 				"value": "0.75rem",
@@ -33112,7 +33391,7 @@
 				"path": [
 					"preset",
 					"glass-solid",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-glass-solid-box-shadow",
 				"value": "0 0.25rem 0.75rem 0 oklch(0 0 0 / 0.35)",
@@ -33136,7 +33415,8 @@
 				"path": [
 					"preset",
 					"glass-solid",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-glass-solid-border-color",
 				"value": "oklch(0.6 0.05 200 / 0.2)",
@@ -33148,7 +33428,8 @@
 				"path": [
 					"preset",
 					"glass-solid",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-glass-solid-border-width",
 				"value": "0.0625rem",
@@ -33160,7 +33441,7 @@
 				"path": [
 					"preset",
 					"glass-solid",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-glass-solid-backdrop-filter",
 				"value": "blur(2rem)",
@@ -33196,7 +33477,8 @@
 				"path": [
 					"preset",
 					"glass-solid",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-glass-solid-transition-duration",
 				"value": "180ms",
@@ -33208,7 +33490,8 @@
 				"path": [
 					"preset",
 					"glass-solid",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-glass-solid-transition-timing-function",
 				"value": "cubic-bezier(0.4, 0, 0.2, 1)",
@@ -33232,7 +33515,8 @@
 				"path": [
 					"preset",
 					"glass-solid",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-glass-solid-font-family",
 				"value": [
@@ -33248,7 +33532,8 @@
 				"path": [
 					"preset",
 					"glass-solid",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-glass-solid-font-size",
 				"value": "0.875rem",
@@ -33260,7 +33545,8 @@
 				"path": [
 					"preset",
 					"glass-solid",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-glass-solid-font-weight",
 				"value": "500",
@@ -33272,7 +33558,8 @@
 				"path": [
 					"preset",
 					"glass-solid",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-glass-solid-letter-spacing",
 				"value": "0em",
@@ -33284,7 +33571,8 @@
 				"path": [
 					"preset",
 					"glass-solid",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-glass-solid-line-height",
 				"value": "1.5",
@@ -33320,7 +33608,7 @@
 				"path": [
 					"preset",
 					"glass-solid-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-glass-solid-hover-background-color",
 				"value": "oklch(0.272 0.03 220 / 0.88)",
@@ -33332,7 +33620,7 @@
 				"path": [
 					"preset",
 					"glass-solid-hover",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-glass-solid-hover-box-shadow",
 				"value": "0 0.375rem 1rem 0 oklch(0 0 0 / 0.4)",
@@ -33344,7 +33632,8 @@
 				"path": [
 					"preset",
 					"glass-solid-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-glass-solid-hover-border-color",
 				"value": "oklch(0.65 0.06 200 / 0.28)",
@@ -33356,7 +33645,7 @@
 				"path": [
 					"preset",
 					"glass-solid-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-glass-solid-active-background-color",
 				"value": "oklch(0.247 0.03 220 / 0.9)",
@@ -33368,7 +33657,7 @@
 				"path": [
 					"preset",
 					"glass-solid-active",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-glass-solid-active-box-shadow",
 				"value": "0 0.125rem 0.375rem 0 oklch(0 0 0 / 0.3)",
@@ -33380,7 +33669,7 @@
 				"path": [
 					"preset",
 					"glass-solid-disabled",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-glass-solid-disabled-background-color",
 				"value": "oklch(0.24 0.03 220 / 0.5)",
@@ -33404,7 +33693,8 @@
 				"path": [
 					"preset",
 					"glass-solid-disabled",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-glass-solid-disabled-border-color",
 				"value": "oklch(0.4 0.01 220 / 0.1)",
@@ -33416,7 +33706,7 @@
 				"path": [
 					"preset",
 					"glass-glow",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-glass-glow-background-color",
 				"value": "oklch(0.259 0.04 190 / 0.35)",
@@ -33428,7 +33718,7 @@
 				"path": [
 					"preset",
 					"glass-glow",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-glass-glow-border-radius",
 				"value": "0.75rem",
@@ -33440,7 +33730,7 @@
 				"path": [
 					"preset",
 					"glass-glow",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-glass-glow-box-shadow",
 				"value": "0 0.25rem 1rem 0 oklch(0 0 0 / 0.4), 0 0 1rem 0 oklch(0.7 0.15 180 / 0.15), 0 0 2.5rem 0 oklch(0.7 0.15 180 / 0.08)",
@@ -33464,7 +33754,8 @@
 				"path": [
 					"preset",
 					"glass-glow",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-glass-glow-border-color",
 				"value": "oklch(0.7 0.15 180 / 0.3)",
@@ -33476,7 +33767,8 @@
 				"path": [
 					"preset",
 					"glass-glow",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-glass-glow-border-width",
 				"value": "0.0625rem",
@@ -33488,7 +33780,7 @@
 				"path": [
 					"preset",
 					"glass-glow",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-glass-glow-backdrop-filter",
 				"value": "blur(1rem)",
@@ -33524,7 +33816,8 @@
 				"path": [
 					"preset",
 					"glass-glow",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-glass-glow-transition-duration",
 				"value": "250ms",
@@ -33536,7 +33829,8 @@
 				"path": [
 					"preset",
 					"glass-glow",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-glass-glow-transition-timing-function",
 				"value": "cubic-bezier(0.4, 0, 0.2, 1)",
@@ -33560,7 +33854,8 @@
 				"path": [
 					"preset",
 					"glass-glow",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-glass-glow-font-family",
 				"value": [
@@ -33576,7 +33871,8 @@
 				"path": [
 					"preset",
 					"glass-glow",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-glass-glow-font-size",
 				"value": "0.875rem",
@@ -33588,7 +33884,8 @@
 				"path": [
 					"preset",
 					"glass-glow",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-glass-glow-font-weight",
 				"value": "500",
@@ -33600,7 +33897,8 @@
 				"path": [
 					"preset",
 					"glass-glow",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-glass-glow-letter-spacing",
 				"value": "0em",
@@ -33612,7 +33910,8 @@
 				"path": [
 					"preset",
 					"glass-glow",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-glass-glow-line-height",
 				"value": "1.5",
@@ -33648,7 +33947,7 @@
 				"path": [
 					"preset",
 					"glass-glow-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-glass-glow-hover-background-color",
 				"value": "oklch(0.272 0.05 190 / 0.4)",
@@ -33660,7 +33959,7 @@
 				"path": [
 					"preset",
 					"glass-glow-hover",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-glass-glow-hover-box-shadow",
 				"value": "0 0.375rem 1.25rem 0 oklch(0 0 0 / 0.45), 0 0 1.25rem 0 oklch(0.7 0.15 180 / 0.22), 0 0 3rem 0 oklch(0.7 0.15 180 / 0.12)",
@@ -33672,7 +33971,8 @@
 				"path": [
 					"preset",
 					"glass-glow-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-glass-glow-hover-border-color",
 				"value": "oklch(0.75 0.18 180 / 0.4)",
@@ -33684,7 +33984,7 @@
 				"path": [
 					"preset",
 					"glass-glow-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-glass-glow-active-background-color",
 				"value": "oklch(0.24 0.035 190 / 0.45)",
@@ -33696,7 +33996,7 @@
 				"path": [
 					"preset",
 					"glass-glow-active",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-glass-glow-active-box-shadow",
 				"value": "0 0.125rem 0.5rem 0 oklch(0 0 0 / 0.35), 0 0 0.75rem 0 oklch(0.7 0.15 180 / 0.1)",
@@ -33708,7 +34008,7 @@
 				"path": [
 					"preset",
 					"glass-glow-disabled",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-glass-glow-disabled-background-color",
 				"value": "oklch(0.24 0.03 190 / 0.2)",
@@ -33732,7 +34032,8 @@
 				"path": [
 					"preset",
 					"glass-glow-disabled",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-glass-glow-disabled-border-color",
 				"value": "oklch(0.5 0.03 180 / 0.1)",
@@ -33756,7 +34057,7 @@
 				"path": [
 					"preset",
 					"glass-muted",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-glass-muted-background-color",
 				"value": "oklch(0.272 0.03 220 / 0.2)",
@@ -33768,7 +34069,7 @@
 				"path": [
 					"preset",
 					"glass-muted",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-glass-muted-border-radius",
 				"value": "0.5rem",
@@ -33780,7 +34081,7 @@
 				"path": [
 					"preset",
 					"glass-muted",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-glass-muted-box-shadow",
 				"value": "none",
@@ -33804,7 +34105,8 @@
 				"path": [
 					"preset",
 					"glass-muted",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-glass-muted-border-color",
 				"value": "oklch(0.5 0.005 220 / 0.1)",
@@ -33816,7 +34118,8 @@
 				"path": [
 					"preset",
 					"glass-muted",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-glass-muted-border-width",
 				"value": "0.0625rem",
@@ -33828,7 +34131,7 @@
 				"path": [
 					"preset",
 					"glass-muted",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-glass-muted-backdrop-filter",
 				"value": "blur(0.375rem)",
@@ -33864,7 +34167,8 @@
 				"path": [
 					"preset",
 					"glass-muted",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-glass-muted-transition-duration",
 				"value": "100ms",
@@ -33876,7 +34180,8 @@
 				"path": [
 					"preset",
 					"glass-muted",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-glass-muted-transition-timing-function",
 				"value": "ease-out",
@@ -33900,7 +34205,8 @@
 				"path": [
 					"preset",
 					"glass-muted",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-glass-muted-font-family",
 				"value": [
@@ -33916,7 +34222,8 @@
 				"path": [
 					"preset",
 					"glass-muted",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-glass-muted-font-size",
 				"value": "0.875rem",
@@ -33928,7 +34235,8 @@
 				"path": [
 					"preset",
 					"glass-muted",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-glass-muted-font-weight",
 				"value": "400",
@@ -33940,7 +34248,8 @@
 				"path": [
 					"preset",
 					"glass-muted",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-glass-muted-letter-spacing",
 				"value": "0em",
@@ -33952,7 +34261,8 @@
 				"path": [
 					"preset",
 					"glass-muted",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-glass-muted-line-height",
 				"value": "1.5",
@@ -33988,7 +34298,7 @@
 				"path": [
 					"preset",
 					"glass-muted-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-glass-muted-hover-background-color",
 				"value": "oklch(0.285 0.03 220 / 0.25)",
@@ -34012,7 +34322,8 @@
 				"path": [
 					"preset",
 					"glass-muted-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-glass-muted-hover-border-color",
 				"value": "oklch(0.55 0.008 220 / 0.15)",
@@ -34024,7 +34335,7 @@
 				"path": [
 					"preset",
 					"glass-muted-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-glass-muted-active-background-color",
 				"value": "oklch(0.259 0.03 220 / 0.25)",
@@ -34048,7 +34359,7 @@
 				"path": [
 					"preset",
 					"glass-muted-disabled",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-glass-muted-disabled-background-color",
 				"value": "oklch(0.259 0.03 220 / 0.1)",
@@ -34084,7 +34395,7 @@
 				"path": [
 					"preset",
 					"neuro-elevated",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-neuro-elevated-background-color",
 				"value": "oklch(0.259 0.03 240)",
@@ -34096,7 +34407,7 @@
 				"path": [
 					"preset",
 					"neuro-elevated",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-neuro-elevated-border-radius",
 				"value": "0.75rem",
@@ -34108,7 +34419,7 @@
 				"path": [
 					"preset",
 					"neuro-elevated",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-neuro-elevated-box-shadow",
 				"value": "0 0.25rem 1rem 0 oklch(0 0 0 / 0.5), 0 0.125rem 0.25rem 0 oklch(0 0 0 / 0.3), inset 0 -0.0625rem 0 0 oklch(1 0 0 / 0.06), inset 0 0.125rem 0.5rem 0 oklch(0 0 0 / 0.4)",
@@ -34132,7 +34443,8 @@
 				"path": [
 					"preset",
 					"neuro-elevated",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-neuro-elevated-border-color",
 				"value": "oklch(0.55 0.1 180 / 0.2)",
@@ -34144,7 +34456,8 @@
 				"path": [
 					"preset",
 					"neuro-elevated",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-neuro-elevated-border-width",
 				"value": "0.0625rem",
@@ -34156,7 +34469,7 @@
 				"path": [
 					"preset",
 					"neuro-elevated",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-neuro-elevated-backdrop-filter",
 				"value": "none",
@@ -34192,7 +34505,8 @@
 				"path": [
 					"preset",
 					"neuro-elevated",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-neuro-elevated-transition-duration",
 				"value": "150ms",
@@ -34204,7 +34518,8 @@
 				"path": [
 					"preset",
 					"neuro-elevated",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-neuro-elevated-transition-timing-function",
 				"value": "cubic-bezier(0, 0, 0.2, 1)",
@@ -34228,7 +34543,8 @@
 				"path": [
 					"preset",
 					"neuro-elevated",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-neuro-elevated-font-family",
 				"value": [
@@ -34244,7 +34560,8 @@
 				"path": [
 					"preset",
 					"neuro-elevated",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-neuro-elevated-font-size",
 				"value": "0.875rem",
@@ -34256,7 +34573,8 @@
 				"path": [
 					"preset",
 					"neuro-elevated",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-neuro-elevated-font-weight",
 				"value": "500",
@@ -34268,7 +34586,8 @@
 				"path": [
 					"preset",
 					"neuro-elevated",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-neuro-elevated-letter-spacing",
 				"value": "0em",
@@ -34280,7 +34599,8 @@
 				"path": [
 					"preset",
 					"neuro-elevated",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-neuro-elevated-line-height",
 				"value": "1.5",
@@ -34316,7 +34636,7 @@
 				"path": [
 					"preset",
 					"neuro-elevated-hover",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-neuro-elevated-hover-box-shadow",
 				"value": "0 0.375rem 1.25rem 0 oklch(0 0 0 / 0.55), 0 0 0.5rem 0 oklch(0.7 0.15 180 / 0.1), inset 0 -0.0625rem 0 0 oklch(1 0 0 / 0.08)",
@@ -34328,7 +34648,8 @@
 				"path": [
 					"preset",
 					"neuro-elevated-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-neuro-elevated-hover-border-color",
 				"value": "oklch(0.6 0.12 180 / 0.3)",
@@ -34340,7 +34661,7 @@
 				"path": [
 					"preset",
 					"neuro-elevated-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-neuro-elevated-active-background-color",
 				"value": "oklch(0.247 0.03 240)",
@@ -34352,7 +34673,7 @@
 				"path": [
 					"preset",
 					"neuro-elevated-active",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-neuro-elevated-active-box-shadow",
 				"value": "0 0.0625rem 0.25rem 0 oklch(0 0 0 / 0.4), inset 0 0.1875rem 0.75rem 0 oklch(0 0 0 / 0.5)",
@@ -34388,7 +34709,7 @@
 				"path": [
 					"preset",
 					"neuro-deep",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-neuro-deep-background-color",
 				"value": "oklch(0.221 0.03 240)",
@@ -34400,7 +34721,7 @@
 				"path": [
 					"preset",
 					"neuro-deep",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-neuro-deep-border-radius",
 				"value": "0.75rem",
@@ -34412,7 +34733,7 @@
 				"path": [
 					"preset",
 					"neuro-deep",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-neuro-deep-box-shadow",
 				"value": "inset 0 0.25rem 1.5rem 0 oklch(0 0 0 / 0.6), inset 0 -0.125rem 0.5rem 0 oklch(0 0 0 / 0.4), inset 0 -0.0625rem 0 0 oklch(1 0 0 / 0.04)",
@@ -34436,7 +34757,8 @@
 				"path": [
 					"preset",
 					"neuro-deep",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-neuro-deep-border-color",
 				"value": "oklch(0.3 0.02 240 / 0.3)",
@@ -34448,7 +34770,8 @@
 				"path": [
 					"preset",
 					"neuro-deep",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-neuro-deep-border-width",
 				"value": "0.0625rem",
@@ -34460,7 +34783,7 @@
 				"path": [
 					"preset",
 					"neuro-deep",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-neuro-deep-backdrop-filter",
 				"value": "none",
@@ -34496,7 +34819,8 @@
 				"path": [
 					"preset",
 					"neuro-deep",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-neuro-deep-transition-duration",
 				"value": "150ms",
@@ -34508,7 +34832,8 @@
 				"path": [
 					"preset",
 					"neuro-deep",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-neuro-deep-transition-timing-function",
 				"value": "cubic-bezier(0, 0, 0.2, 1)",
@@ -34532,7 +34857,8 @@
 				"path": [
 					"preset",
 					"neuro-deep",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-neuro-deep-font-family",
 				"value": [
@@ -34548,7 +34874,8 @@
 				"path": [
 					"preset",
 					"neuro-deep",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-neuro-deep-font-size",
 				"value": "0.875rem",
@@ -34560,7 +34887,8 @@
 				"path": [
 					"preset",
 					"neuro-deep",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-neuro-deep-font-weight",
 				"value": "400",
@@ -34572,7 +34900,8 @@
 				"path": [
 					"preset",
 					"neuro-deep",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-neuro-deep-letter-spacing",
 				"value": "0em",
@@ -34584,7 +34913,8 @@
 				"path": [
 					"preset",
 					"neuro-deep",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-neuro-deep-line-height",
 				"value": "1.5",
@@ -34620,7 +34950,7 @@
 				"path": [
 					"preset",
 					"neuro-deep-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-neuro-deep-hover-background-color",
 				"value": "oklch(0.234 0.03 240)",
@@ -34632,7 +34962,7 @@
 				"path": [
 					"preset",
 					"neuro-deep-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-neuro-deep-active-background-color",
 				"value": "oklch(0.208 0.03 240)",
@@ -34668,7 +34998,7 @@
 				"path": [
 					"preset",
 					"neuro-minimal",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-neuro-minimal-background-color",
 				"value": "oklch(0.247 0.03 240)",
@@ -34680,7 +35010,7 @@
 				"path": [
 					"preset",
 					"neuro-minimal",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-neuro-minimal-border-radius",
 				"value": "0.5rem",
@@ -34692,7 +35022,7 @@
 				"path": [
 					"preset",
 					"neuro-minimal",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-neuro-minimal-box-shadow",
 				"value": "0 0.0625rem 0.25rem 0 oklch(0 0 0 / 0.3), inset 0 -0.0625rem 0 0 oklch(1 0 0 / 0.04)",
@@ -34716,7 +35046,8 @@
 				"path": [
 					"preset",
 					"neuro-minimal",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-neuro-minimal-border-color",
 				"value": "oklch(0.4 0.01 240 / 0.15)",
@@ -34728,7 +35059,8 @@
 				"path": [
 					"preset",
 					"neuro-minimal",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-neuro-minimal-border-width",
 				"value": "0.0625rem",
@@ -34740,7 +35072,7 @@
 				"path": [
 					"preset",
 					"neuro-minimal",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-neuro-minimal-backdrop-filter",
 				"value": "none",
@@ -34776,7 +35108,8 @@
 				"path": [
 					"preset",
 					"neuro-minimal",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-neuro-minimal-transition-duration",
 				"value": "120ms",
@@ -34788,7 +35121,8 @@
 				"path": [
 					"preset",
 					"neuro-minimal",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-neuro-minimal-transition-timing-function",
 				"value": "ease-out",
@@ -34812,7 +35146,8 @@
 				"path": [
 					"preset",
 					"neuro-minimal",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-neuro-minimal-font-family",
 				"value": [
@@ -34828,7 +35163,8 @@
 				"path": [
 					"preset",
 					"neuro-minimal",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-neuro-minimal-font-size",
 				"value": "0.875rem",
@@ -34840,7 +35176,8 @@
 				"path": [
 					"preset",
 					"neuro-minimal",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-neuro-minimal-font-weight",
 				"value": "400",
@@ -34852,7 +35189,8 @@
 				"path": [
 					"preset",
 					"neuro-minimal",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-neuro-minimal-letter-spacing",
 				"value": "0em",
@@ -34864,7 +35202,8 @@
 				"path": [
 					"preset",
 					"neuro-minimal",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-neuro-minimal-line-height",
 				"value": "1.5",
@@ -34900,7 +35239,7 @@
 				"path": [
 					"preset",
 					"neuro-minimal-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-neuro-minimal-hover-background-color",
 				"value": "oklch(0.259 0.03 240)",
@@ -34912,7 +35251,7 @@
 				"path": [
 					"preset",
 					"neuro-minimal-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-neuro-minimal-active-background-color",
 				"value": "oklch(0.234 0.03 240)",
@@ -34948,7 +35287,7 @@
 				"path": [
 					"preset",
 					"neuro-solid",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-neuro-solid-background-color",
 				"value": "oklch(0.272 0.03 240)",
@@ -34960,7 +35299,7 @@
 				"path": [
 					"preset",
 					"neuro-solid",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-neuro-solid-border-radius",
 				"value": "0.75rem",
@@ -34972,7 +35311,7 @@
 				"path": [
 					"preset",
 					"neuro-solid",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-neuro-solid-box-shadow",
 				"value": "0 0.375rem 1.25rem 0 oklch(0 0 0 / 0.55), 0 0.125rem 0.375rem 0 oklch(0 0 0 / 0.35), inset 0 -0.0625rem 0 0 oklch(1 0 0 / 0.08), inset 0 0.1875rem 0.625rem 0 oklch(0 0 0 / 0.3)",
@@ -34996,7 +35335,8 @@
 				"path": [
 					"preset",
 					"neuro-solid",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-neuro-solid-border-color",
 				"value": "oklch(0.5 0.06 180 / 0.25)",
@@ -35008,7 +35348,8 @@
 				"path": [
 					"preset",
 					"neuro-solid",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-neuro-solid-border-width",
 				"value": "0.0625rem",
@@ -35020,7 +35361,7 @@
 				"path": [
 					"preset",
 					"neuro-solid",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-neuro-solid-backdrop-filter",
 				"value": "none",
@@ -35056,7 +35397,8 @@
 				"path": [
 					"preset",
 					"neuro-solid",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-neuro-solid-transition-duration",
 				"value": "150ms",
@@ -35068,7 +35410,8 @@
 				"path": [
 					"preset",
 					"neuro-solid",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-neuro-solid-transition-timing-function",
 				"value": "cubic-bezier(0, 0, 0.2, 1)",
@@ -35092,7 +35435,8 @@
 				"path": [
 					"preset",
 					"neuro-solid",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-neuro-solid-font-family",
 				"value": [
@@ -35108,7 +35452,8 @@
 				"path": [
 					"preset",
 					"neuro-solid",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-neuro-solid-font-size",
 				"value": "0.875rem",
@@ -35120,7 +35465,8 @@
 				"path": [
 					"preset",
 					"neuro-solid",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-neuro-solid-font-weight",
 				"value": "500",
@@ -35132,7 +35478,8 @@
 				"path": [
 					"preset",
 					"neuro-solid",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-neuro-solid-letter-spacing",
 				"value": "0.01em",
@@ -35144,7 +35491,8 @@
 				"path": [
 					"preset",
 					"neuro-solid",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-neuro-solid-line-height",
 				"value": "1.5",
@@ -35180,7 +35528,7 @@
 				"path": [
 					"preset",
 					"neuro-solid-hover",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-neuro-solid-hover-box-shadow",
 				"value": "0 0.5rem 1.5rem 0 oklch(0 0 0 / 0.6), inset 0 -0.0625rem 0 0 oklch(1 0 0 / 0.1)",
@@ -35192,7 +35540,7 @@
 				"path": [
 					"preset",
 					"neuro-solid-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-neuro-solid-active-background-color",
 				"value": "oklch(0.259 0.03 240)",
@@ -35228,7 +35576,7 @@
 				"path": [
 					"preset",
 					"neuro-glow",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-neuro-glow-background-color",
 				"value": "oklch(0.247 0.03 220)",
@@ -35240,7 +35588,7 @@
 				"path": [
 					"preset",
 					"neuro-glow",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-neuro-glow-border-radius",
 				"value": "0.75rem",
@@ -35252,7 +35600,7 @@
 				"path": [
 					"preset",
 					"neuro-glow",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-neuro-glow-box-shadow",
 				"value": "0 0.25rem 1rem 0 oklch(0 0 0 / 0.45), 0 0 0.75rem 0 oklch(0.7 0.15 180 / 0.2), 0 0 1.5rem 0 oklch(0.7 0.15 180 / 0.1), inset 0 -0.0625rem 0 0 oklch(0.7 0.12 180 / 0.15), inset 0 0.125rem 0.5rem 0 oklch(0 0 0 / 0.35)",
@@ -35276,7 +35624,8 @@
 				"path": [
 					"preset",
 					"neuro-glow",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-neuro-glow-border-color",
 				"value": "oklch(0.7 0.15 180 / 0.35)",
@@ -35288,7 +35637,8 @@
 				"path": [
 					"preset",
 					"neuro-glow",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-neuro-glow-border-width",
 				"value": "0.0625rem",
@@ -35300,7 +35650,7 @@
 				"path": [
 					"preset",
 					"neuro-glow",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-neuro-glow-backdrop-filter",
 				"value": "none",
@@ -35336,7 +35686,8 @@
 				"path": [
 					"preset",
 					"neuro-glow",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-neuro-glow-transition-duration",
 				"value": "200ms",
@@ -35348,7 +35699,8 @@
 				"path": [
 					"preset",
 					"neuro-glow",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-neuro-glow-transition-timing-function",
 				"value": "cubic-bezier(0.4, 0, 0.2, 1)",
@@ -35372,7 +35724,8 @@
 				"path": [
 					"preset",
 					"neuro-glow",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-neuro-glow-font-family",
 				"value": [
@@ -35388,7 +35741,8 @@
 				"path": [
 					"preset",
 					"neuro-glow",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-neuro-glow-font-size",
 				"value": "0.875rem",
@@ -35400,7 +35754,8 @@
 				"path": [
 					"preset",
 					"neuro-glow",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-neuro-glow-font-weight",
 				"value": "500",
@@ -35412,7 +35767,8 @@
 				"path": [
 					"preset",
 					"neuro-glow",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-neuro-glow-letter-spacing",
 				"value": "0em",
@@ -35424,7 +35780,8 @@
 				"path": [
 					"preset",
 					"neuro-glow",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-neuro-glow-line-height",
 				"value": "1.5",
@@ -35460,7 +35817,7 @@
 				"path": [
 					"preset",
 					"neuro-glow-hover",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-neuro-glow-hover-box-shadow",
 				"value": "0 0.25rem 1rem 0 oklch(0 0 0 / 0.4), 0 0 1rem 0.125rem oklch(0.7 0.15 180 / 0.3), 0 0 2rem 0 oklch(0.7 0.15 180 / 0.15)",
@@ -35472,7 +35829,8 @@
 				"path": [
 					"preset",
 					"neuro-glow-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-neuro-glow-hover-border-color",
 				"value": "oklch(0.75 0.18 180 / 0.5)",
@@ -35484,7 +35842,7 @@
 				"path": [
 					"preset",
 					"neuro-glow-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-neuro-glow-active-background-color",
 				"value": "oklch(0.234 0.03 220)",
@@ -35496,7 +35854,8 @@
 				"path": [
 					"preset",
 					"neuro-glow-active",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-neuro-glow-active-border-color",
 				"value": "oklch(0.8 0.2 180 / 0.6)",
@@ -35544,7 +35903,7 @@
 				"path": [
 					"preset",
 					"neuro-muted",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-neuro-muted-background-color",
 				"value": "oklch(0.234 0.03 240)",
@@ -35556,7 +35915,7 @@
 				"path": [
 					"preset",
 					"neuro-muted",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-neuro-muted-border-radius",
 				"value": "0.5rem",
@@ -35568,7 +35927,7 @@
 				"path": [
 					"preset",
 					"neuro-muted",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-neuro-muted-box-shadow",
 				"value": "0 0.0625rem 0.375rem 0 oklch(0 0 0 / 0.25), inset 0 -0.0625rem 0 0 oklch(1 0 0 / 0.03)",
@@ -35592,7 +35951,8 @@
 				"path": [
 					"preset",
 					"neuro-muted",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-neuro-muted-border-color",
 				"value": "oklch(0.35 0.005 240 / 0.2)",
@@ -35604,7 +35964,8 @@
 				"path": [
 					"preset",
 					"neuro-muted",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-neuro-muted-border-width",
 				"value": "0.0625rem",
@@ -35616,7 +35977,7 @@
 				"path": [
 					"preset",
 					"neuro-muted",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-neuro-muted-backdrop-filter",
 				"value": "none",
@@ -35652,7 +36013,8 @@
 				"path": [
 					"preset",
 					"neuro-muted",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-neuro-muted-transition-duration",
 				"value": "100ms",
@@ -35664,7 +36026,8 @@
 				"path": [
 					"preset",
 					"neuro-muted",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-neuro-muted-transition-timing-function",
 				"value": "ease-out",
@@ -35688,7 +36051,8 @@
 				"path": [
 					"preset",
 					"neuro-muted",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-neuro-muted-font-family",
 				"value": [
@@ -35704,7 +36068,8 @@
 				"path": [
 					"preset",
 					"neuro-muted",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-neuro-muted-font-size",
 				"value": "0.875rem",
@@ -35716,7 +36081,8 @@
 				"path": [
 					"preset",
 					"neuro-muted",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-neuro-muted-font-weight",
 				"value": "400",
@@ -35728,7 +36094,8 @@
 				"path": [
 					"preset",
 					"neuro-muted",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-neuro-muted-letter-spacing",
 				"value": "0em",
@@ -35740,7 +36107,8 @@
 				"path": [
 					"preset",
 					"neuro-muted",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-neuro-muted-line-height",
 				"value": "1.5",
@@ -35776,7 +36144,7 @@
 				"path": [
 					"preset",
 					"neuro-muted-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-neuro-muted-hover-background-color",
 				"value": "oklch(0.247 0.03 240)",
@@ -35824,7 +36192,7 @@
 				"path": [
 					"preset",
 					"retro-elevated",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-retro-elevated-background-color",
 				"value": "oklch(0.304 0.08 280)",
@@ -35836,7 +36204,7 @@
 				"path": [
 					"preset",
 					"retro-elevated",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-retro-elevated-border-radius",
 				"value": "0.125rem",
@@ -35848,7 +36216,7 @@
 				"path": [
 					"preset",
 					"retro-elevated",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-retro-elevated-box-shadow",
 				"value": "0.25rem 0.25rem 0 0 oklch(0 0 0 / 0.8), 0 0 1rem 0 oklch(0.65 0.2 300 / 0.15)",
@@ -35872,7 +36240,8 @@
 				"path": [
 					"preset",
 					"retro-elevated",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-retro-elevated-border-color",
 				"value": "oklch(0.75 0.18 300)",
@@ -35884,7 +36253,8 @@
 				"path": [
 					"preset",
 					"retro-elevated",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-retro-elevated-border-width",
 				"value": "0.1875rem",
@@ -35896,7 +36266,7 @@
 				"path": [
 					"preset",
 					"retro-elevated",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-retro-elevated-backdrop-filter",
 				"value": "none",
@@ -35932,7 +36302,8 @@
 				"path": [
 					"preset",
 					"retro-elevated",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-retro-elevated-transition-duration",
 				"value": "50ms",
@@ -35944,7 +36315,8 @@
 				"path": [
 					"preset",
 					"retro-elevated",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-retro-elevated-transition-timing-function",
 				"value": "steps(3, end)",
@@ -35968,7 +36340,8 @@
 				"path": [
 					"preset",
 					"retro-elevated",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-retro-elevated-font-family",
 				"value": [
@@ -35984,7 +36357,8 @@
 				"path": [
 					"preset",
 					"retro-elevated",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-retro-elevated-font-size",
 				"value": "0.875rem",
@@ -35996,7 +36370,8 @@
 				"path": [
 					"preset",
 					"retro-elevated",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-retro-elevated-font-weight",
 				"value": "700",
@@ -36008,7 +36383,8 @@
 				"path": [
 					"preset",
 					"retro-elevated",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-retro-elevated-letter-spacing",
 				"value": "0.05em",
@@ -36020,7 +36396,8 @@
 				"path": [
 					"preset",
 					"retro-elevated",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-retro-elevated-line-height",
 				"value": "1.4",
@@ -36056,7 +36433,7 @@
 				"path": [
 					"preset",
 					"retro-elevated-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-retro-elevated-hover-background-color",
 				"value": "oklch(0.336 0.1 280)",
@@ -36068,7 +36445,7 @@
 				"path": [
 					"preset",
 					"retro-elevated-hover",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-retro-elevated-hover-box-shadow",
 				"value": "0.1875rem 0.1875rem 0 0 oklch(0 0 0 / 0.9), 0 0 1.25rem 0 oklch(0.65 0.2 300 / 0.25)",
@@ -36080,7 +36457,8 @@
 				"path": [
 					"preset",
 					"retro-elevated-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-retro-elevated-hover-border-color",
 				"value": "oklch(0.85 0.2 300)",
@@ -36092,7 +36470,7 @@
 				"path": [
 					"preset",
 					"retro-elevated-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-retro-elevated-active-background-color",
 				"value": "oklch(0.272 0.06 280)",
@@ -36104,7 +36482,7 @@
 				"path": [
 					"preset",
 					"retro-elevated-active",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-retro-elevated-active-box-shadow",
 				"value": "0.0625rem 0.0625rem 0 0 oklch(0 0 0 / 0.9)",
@@ -36152,7 +36530,7 @@
 				"path": [
 					"preset",
 					"retro-deep",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-retro-deep-background-color",
 				"value": "oklch(0.196 0.03 150)",
@@ -36164,7 +36542,7 @@
 				"path": [
 					"preset",
 					"retro-deep",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-retro-deep-border-radius",
 				"value": "0",
@@ -36176,7 +36554,7 @@
 				"path": [
 					"preset",
 					"retro-deep",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-retro-deep-box-shadow",
 				"value": "inset 0.125rem 0.125rem 0 0 oklch(0 0 0 / 0.9), inset -0.0625rem -0.0625rem 0 0 oklch(0.3 0.05 150 / 0.3)",
@@ -36200,7 +36578,8 @@
 				"path": [
 					"preset",
 					"retro-deep",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-retro-deep-border-color",
 				"value": "oklch(0.6 0.2 150)",
@@ -36212,7 +36591,8 @@
 				"path": [
 					"preset",
 					"retro-deep",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-retro-deep-border-width",
 				"value": "0.125rem",
@@ -36224,7 +36604,7 @@
 				"path": [
 					"preset",
 					"retro-deep",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-retro-deep-backdrop-filter",
 				"value": "none",
@@ -36260,7 +36640,8 @@
 				"path": [
 					"preset",
 					"retro-deep",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-retro-deep-transition-duration",
 				"value": "0ms",
@@ -36272,7 +36653,8 @@
 				"path": [
 					"preset",
 					"retro-deep",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-retro-deep-transition-timing-function",
 				"value": "steps(1, end)",
@@ -36296,7 +36678,8 @@
 				"path": [
 					"preset",
 					"retro-deep",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-retro-deep-font-family",
 				"value": [
@@ -36312,7 +36695,8 @@
 				"path": [
 					"preset",
 					"retro-deep",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-retro-deep-font-size",
 				"value": "0.8125rem",
@@ -36324,7 +36708,8 @@
 				"path": [
 					"preset",
 					"retro-deep",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-retro-deep-font-weight",
 				"value": "400",
@@ -36336,7 +36721,8 @@
 				"path": [
 					"preset",
 					"retro-deep",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-retro-deep-letter-spacing",
 				"value": "0.08em",
@@ -36348,7 +36734,8 @@
 				"path": [
 					"preset",
 					"retro-deep",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-retro-deep-line-height",
 				"value": "1.6",
@@ -36396,7 +36783,8 @@
 				"path": [
 					"preset",
 					"retro-deep-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-retro-deep-hover-border-color",
 				"value": "oklch(0.7 0.25 150)",
@@ -36408,7 +36796,7 @@
 				"path": [
 					"preset",
 					"retro-deep-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-retro-deep-active-background-color",
 				"value": "oklch(0.183 0.03 150)",
@@ -36456,7 +36844,7 @@
 				"path": [
 					"preset",
 					"retro-minimal",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-retro-minimal-background-color",
 				"value": "oklch(0.272 0.03 260)",
@@ -36468,7 +36856,7 @@
 				"path": [
 					"preset",
 					"retro-minimal",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-retro-minimal-border-radius",
 				"value": "0.125rem",
@@ -36480,7 +36868,7 @@
 				"path": [
 					"preset",
 					"retro-minimal",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-retro-minimal-box-shadow",
 				"value": "none",
@@ -36504,7 +36892,8 @@
 				"path": [
 					"preset",
 					"retro-minimal",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-retro-minimal-border-color",
 				"value": "oklch(0.6 0.1 260)",
@@ -36516,7 +36905,8 @@
 				"path": [
 					"preset",
 					"retro-minimal",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-retro-minimal-border-width",
 				"value": "0.125rem",
@@ -36528,7 +36918,7 @@
 				"path": [
 					"preset",
 					"retro-minimal",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-retro-minimal-backdrop-filter",
 				"value": "none",
@@ -36564,7 +36954,8 @@
 				"path": [
 					"preset",
 					"retro-minimal",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-retro-minimal-transition-duration",
 				"value": "0ms",
@@ -36576,7 +36967,8 @@
 				"path": [
 					"preset",
 					"retro-minimal",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-retro-minimal-transition-timing-function",
 				"value": "steps(1, end)",
@@ -36600,7 +36992,8 @@
 				"path": [
 					"preset",
 					"retro-minimal",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-retro-minimal-font-family",
 				"value": [
@@ -36616,7 +37009,8 @@
 				"path": [
 					"preset",
 					"retro-minimal",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-retro-minimal-font-size",
 				"value": "0.875rem",
@@ -36628,7 +37022,8 @@
 				"path": [
 					"preset",
 					"retro-minimal",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-retro-minimal-font-weight",
 				"value": "500",
@@ -36640,7 +37035,8 @@
 				"path": [
 					"preset",
 					"retro-minimal",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-retro-minimal-letter-spacing",
 				"value": "0.03em",
@@ -36652,7 +37048,8 @@
 				"path": [
 					"preset",
 					"retro-minimal",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-retro-minimal-line-height",
 				"value": "1.5",
@@ -36688,7 +37085,7 @@
 				"path": [
 					"preset",
 					"retro-minimal-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-retro-minimal-hover-background-color",
 				"value": "oklch(0.304 0.04 260)",
@@ -36700,7 +37097,8 @@
 				"path": [
 					"preset",
 					"retro-minimal-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-retro-minimal-hover-border-color",
 				"value": "oklch(0.7 0.12 260)",
@@ -36712,7 +37110,7 @@
 				"path": [
 					"preset",
 					"retro-minimal-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-retro-minimal-active-background-color",
 				"value": "oklch(0.24 0.03 260)",
@@ -36748,7 +37146,7 @@
 				"path": [
 					"preset",
 					"retro-solid",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-retro-solid-background-color",
 				"value": "oklch(0.55 0.2 160)",
@@ -36760,7 +37158,7 @@
 				"path": [
 					"preset",
 					"retro-solid",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-retro-solid-border-radius",
 				"value": "0.125rem",
@@ -36772,7 +37170,7 @@
 				"path": [
 					"preset",
 					"retro-solid",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-retro-solid-box-shadow",
 				"value": "0.25rem 0.25rem 0 0 oklch(0.1 0.05 160)",
@@ -36796,7 +37194,8 @@
 				"path": [
 					"preset",
 					"retro-solid",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-retro-solid-border-color",
 				"value": "oklch(0.35 0.15 160)",
@@ -36808,7 +37207,8 @@
 				"path": [
 					"preset",
 					"retro-solid",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-retro-solid-border-width",
 				"value": "0.1875rem",
@@ -36820,7 +37220,7 @@
 				"path": [
 					"preset",
 					"retro-solid",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-retro-solid-backdrop-filter",
 				"value": "none",
@@ -36856,7 +37256,8 @@
 				"path": [
 					"preset",
 					"retro-solid",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-retro-solid-transition-duration",
 				"value": "50ms",
@@ -36868,7 +37269,8 @@
 				"path": [
 					"preset",
 					"retro-solid",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-retro-solid-transition-timing-function",
 				"value": "steps(2, end)",
@@ -36892,7 +37294,8 @@
 				"path": [
 					"preset",
 					"retro-solid",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-retro-solid-font-family",
 				"value": [
@@ -36908,7 +37311,8 @@
 				"path": [
 					"preset",
 					"retro-solid",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-retro-solid-font-size",
 				"value": "0.875rem",
@@ -36920,7 +37324,8 @@
 				"path": [
 					"preset",
 					"retro-solid",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-retro-solid-font-weight",
 				"value": "700",
@@ -36932,7 +37337,8 @@
 				"path": [
 					"preset",
 					"retro-solid",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-retro-solid-letter-spacing",
 				"value": "0.04em",
@@ -36944,7 +37350,8 @@
 				"path": [
 					"preset",
 					"retro-solid",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-retro-solid-line-height",
 				"value": "1.4",
@@ -36980,7 +37387,7 @@
 				"path": [
 					"preset",
 					"retro-solid-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-retro-solid-hover-background-color",
 				"value": "oklch(0.6 0.22 160)",
@@ -36992,7 +37399,7 @@
 				"path": [
 					"preset",
 					"retro-solid-hover",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-retro-solid-hover-box-shadow",
 				"value": "0.1875rem 0.1875rem 0 0 oklch(0.1 0.05 160)",
@@ -37004,7 +37411,7 @@
 				"path": [
 					"preset",
 					"retro-solid-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-retro-solid-active-background-color",
 				"value": "oklch(0.45 0.18 160)",
@@ -37016,7 +37423,7 @@
 				"path": [
 					"preset",
 					"retro-solid-active",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-retro-solid-active-box-shadow",
 				"value": "0.0625rem 0.0625rem 0 0 oklch(0.1 0.05 160)",
@@ -37028,7 +37435,7 @@
 				"path": [
 					"preset",
 					"retro-solid-disabled",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-retro-solid-disabled-background-color",
 				"value": "oklch(0.336 0.05 160)",
@@ -37052,7 +37459,7 @@
 				"path": [
 					"preset",
 					"retro-glow",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-retro-glow-background-color",
 				"value": "oklch(0.183 0.03 280)",
@@ -37064,7 +37471,7 @@
 				"path": [
 					"preset",
 					"retro-glow",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-retro-glow-border-radius",
 				"value": "0",
@@ -37076,7 +37483,7 @@
 				"path": [
 					"preset",
 					"retro-glow",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-retro-glow-box-shadow",
 				"value": "0.1875rem 0.1875rem 0 0 oklch(0 0 0 / 0.9), 0 0 0.5rem 0 oklch(0.75 0.25 330 / 0.4), 0 0 1.5rem 0 oklch(0.75 0.25 330 / 0.15)",
@@ -37100,7 +37507,8 @@
 				"path": [
 					"preset",
 					"retro-glow",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-retro-glow-border-color",
 				"value": "oklch(0.75 0.25 330)",
@@ -37112,7 +37520,8 @@
 				"path": [
 					"preset",
 					"retro-glow",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-retro-glow-border-width",
 				"value": "0.125rem",
@@ -37124,7 +37533,7 @@
 				"path": [
 					"preset",
 					"retro-glow",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-retro-glow-backdrop-filter",
 				"value": "none",
@@ -37160,7 +37569,8 @@
 				"path": [
 					"preset",
 					"retro-glow",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-retro-glow-transition-duration",
 				"value": "50ms",
@@ -37172,7 +37582,8 @@
 				"path": [
 					"preset",
 					"retro-glow",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-retro-glow-transition-timing-function",
 				"value": "steps(4, end)",
@@ -37196,7 +37607,8 @@
 				"path": [
 					"preset",
 					"retro-glow",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-retro-glow-font-family",
 				"value": [
@@ -37212,7 +37624,8 @@
 				"path": [
 					"preset",
 					"retro-glow",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-retro-glow-font-size",
 				"value": "0.875rem",
@@ -37224,7 +37637,8 @@
 				"path": [
 					"preset",
 					"retro-glow",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-retro-glow-font-weight",
 				"value": "700",
@@ -37236,7 +37650,8 @@
 				"path": [
 					"preset",
 					"retro-glow",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-retro-glow-letter-spacing",
 				"value": "0.06em",
@@ -37248,7 +37663,8 @@
 				"path": [
 					"preset",
 					"retro-glow",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-retro-glow-line-height",
 				"value": "1.4",
@@ -37296,7 +37712,7 @@
 				"path": [
 					"preset",
 					"retro-glow-hover",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-retro-glow-hover-box-shadow",
 				"value": "0.1875rem 0.1875rem 0 0 oklch(0 0 0 / 0.9), 0 0 0.75rem 0.0625rem oklch(0.8 0.28 330 / 0.5), 0 0 2rem 0 oklch(0.8 0.28 330 / 0.2)",
@@ -37308,7 +37724,8 @@
 				"path": [
 					"preset",
 					"retro-glow-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-retro-glow-hover-border-color",
 				"value": "oklch(0.85 0.28 330)",
@@ -37320,7 +37737,7 @@
 				"path": [
 					"preset",
 					"retro-glow-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-retro-glow-active-background-color",
 				"value": "oklch(0.208 0.03 330)",
@@ -37368,7 +37785,7 @@
 				"path": [
 					"preset",
 					"retro-muted",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-retro-muted-background-color",
 				"value": "oklch(0.24 0.03 200)",
@@ -37380,7 +37797,7 @@
 				"path": [
 					"preset",
 					"retro-muted",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-retro-muted-border-radius",
 				"value": "0.125rem",
@@ -37392,7 +37809,7 @@
 				"path": [
 					"preset",
 					"retro-muted",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-retro-muted-box-shadow",
 				"value": "0.125rem 0.125rem 0 0 oklch(0 0 0 / 0.5)",
@@ -37416,7 +37833,8 @@
 				"path": [
 					"preset",
 					"retro-muted",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-retro-muted-border-color",
 				"value": "oklch(0.4 0.02 200 / 0.5)",
@@ -37428,7 +37846,8 @@
 				"path": [
 					"preset",
 					"retro-muted",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-retro-muted-border-width",
 				"value": "0.125rem",
@@ -37440,7 +37859,7 @@
 				"path": [
 					"preset",
 					"retro-muted",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-retro-muted-backdrop-filter",
 				"value": "none",
@@ -37476,7 +37895,8 @@
 				"path": [
 					"preset",
 					"retro-muted",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-retro-muted-transition-duration",
 				"value": "0ms",
@@ -37488,7 +37908,8 @@
 				"path": [
 					"preset",
 					"retro-muted",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-retro-muted-transition-timing-function",
 				"value": "steps(1, end)",
@@ -37512,7 +37933,8 @@
 				"path": [
 					"preset",
 					"retro-muted",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-retro-muted-font-family",
 				"value": [
@@ -37528,7 +37950,8 @@
 				"path": [
 					"preset",
 					"retro-muted",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-retro-muted-font-size",
 				"value": "0.8125rem",
@@ -37540,7 +37963,8 @@
 				"path": [
 					"preset",
 					"retro-muted",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-retro-muted-font-weight",
 				"value": "400",
@@ -37552,7 +37976,8 @@
 				"path": [
 					"preset",
 					"retro-muted",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-retro-muted-letter-spacing",
 				"value": "0.04em",
@@ -37564,7 +37989,8 @@
 				"path": [
 					"preset",
 					"retro-muted",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-retro-muted-line-height",
 				"value": "1.5",
@@ -37648,7 +38074,7 @@
 				"path": [
 					"preset",
 					"stark-elevated",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-stark-elevated-background-color",
 				"value": "oklch(0.208 0.03 250)",
@@ -37660,7 +38086,7 @@
 				"path": [
 					"preset",
 					"stark-elevated",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-stark-elevated-border-radius",
 				"value": "0.375rem",
@@ -37672,7 +38098,7 @@
 				"path": [
 					"preset",
 					"stark-elevated",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-stark-elevated-box-shadow",
 				"value": "0 0.5rem 2rem -0.125rem oklch(0 0 0 / 0.6), 0 0.125rem 0.5rem 0 oklch(0 0 0 / 0.35)",
@@ -37696,7 +38122,8 @@
 				"path": [
 					"preset",
 					"stark-elevated",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-stark-elevated-border-color",
 				"value": "oklch(0.85 0.02 250)",
@@ -37708,7 +38135,8 @@
 				"path": [
 					"preset",
 					"stark-elevated",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-stark-elevated-border-width",
 				"value": "0.125rem",
@@ -37720,7 +38148,7 @@
 				"path": [
 					"preset",
 					"stark-elevated",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-stark-elevated-backdrop-filter",
 				"value": "none",
@@ -37756,7 +38184,8 @@
 				"path": [
 					"preset",
 					"stark-elevated",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-stark-elevated-transition-duration",
 				"value": "100ms",
@@ -37768,7 +38197,8 @@
 				"path": [
 					"preset",
 					"stark-elevated",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-stark-elevated-transition-timing-function",
 				"value": "cubic-bezier(0, 0, 0.2, 1)",
@@ -37792,7 +38222,8 @@
 				"path": [
 					"preset",
 					"stark-elevated",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-stark-elevated-font-family",
 				"value": [
@@ -37808,7 +38239,8 @@
 				"path": [
 					"preset",
 					"stark-elevated",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-stark-elevated-font-size",
 				"value": "0.875rem",
@@ -37820,7 +38252,8 @@
 				"path": [
 					"preset",
 					"stark-elevated",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-stark-elevated-font-weight",
 				"value": "700",
@@ -37832,7 +38265,8 @@
 				"path": [
 					"preset",
 					"stark-elevated",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-stark-elevated-letter-spacing",
 				"value": "0.02em",
@@ -37844,7 +38278,8 @@
 				"path": [
 					"preset",
 					"stark-elevated",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-stark-elevated-line-height",
 				"value": "1.4",
@@ -37880,7 +38315,7 @@
 				"path": [
 					"preset",
 					"stark-elevated-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-stark-elevated-hover-background-color",
 				"value": "oklch(0.228 0.03 250)",
@@ -37892,7 +38327,7 @@
 				"path": [
 					"preset",
 					"stark-elevated-hover",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-stark-elevated-hover-box-shadow",
 				"value": "0 0.625rem 2.5rem 0 oklch(0 0 0 / 0.65), 0 0.125rem 0.625rem 0 oklch(0 0 0 / 0.38)",
@@ -37904,7 +38339,8 @@
 				"path": [
 					"preset",
 					"stark-elevated-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-stark-elevated-hover-border-color",
 				"value": "oklch(0.9 0.025 250)",
@@ -37916,7 +38352,7 @@
 				"path": [
 					"preset",
 					"stark-elevated-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-stark-elevated-active-background-color",
 				"value": "oklch(0.196 0.03 250)",
@@ -37928,7 +38364,7 @@
 				"path": [
 					"preset",
 					"stark-elevated-active",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-stark-elevated-active-box-shadow",
 				"value": "0 0.125rem 0.5rem 0 oklch(0 0 0 / 0.5)",
@@ -37940,7 +38376,8 @@
 				"path": [
 					"preset",
 					"stark-elevated-active",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-stark-elevated-active-border-color",
 				"value": "oklch(0.8 0.018 250)",
@@ -37952,7 +38389,7 @@
 				"path": [
 					"preset",
 					"stark-elevated-disabled",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-stark-elevated-disabled-background-color",
 				"value": "oklch(0.196 0.03 250)",
@@ -37988,7 +38425,8 @@
 				"path": [
 					"preset",
 					"stark-elevated-disabled",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-stark-elevated-disabled-border-color",
 				"value": "oklch(0.45 0.005 250)",
@@ -38000,7 +38438,7 @@
 				"path": [
 					"preset",
 					"stark-deep",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-stark-deep-background-color",
 				"value": "oklch(0.183 0.03 260)",
@@ -38012,7 +38450,7 @@
 				"path": [
 					"preset",
 					"stark-deep",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-stark-deep-border-radius",
 				"value": "0.25rem",
@@ -38024,7 +38462,7 @@
 				"path": [
 					"preset",
 					"stark-deep",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-stark-deep-box-shadow",
 				"value": "0 0.375rem 1.5rem 0 oklch(0 0 0 / 0.7), 0 0.125rem 0.375rem 0 oklch(0 0 0 / 0.4)",
@@ -38048,7 +38486,8 @@
 				"path": [
 					"preset",
 					"stark-deep",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-stark-deep-border-color",
 				"value": "oklch(0.75 0.1 180)",
@@ -38060,7 +38499,8 @@
 				"path": [
 					"preset",
 					"stark-deep",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-stark-deep-border-width",
 				"value": "0.125rem",
@@ -38072,7 +38512,7 @@
 				"path": [
 					"preset",
 					"stark-deep",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-stark-deep-backdrop-filter",
 				"value": "none",
@@ -38108,7 +38548,8 @@
 				"path": [
 					"preset",
 					"stark-deep",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-stark-deep-transition-duration",
 				"value": "100ms",
@@ -38120,7 +38561,8 @@
 				"path": [
 					"preset",
 					"stark-deep",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-stark-deep-transition-timing-function",
 				"value": "cubic-bezier(0, 0, 0.2, 1)",
@@ -38144,7 +38586,8 @@
 				"path": [
 					"preset",
 					"stark-deep",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-stark-deep-font-family",
 				"value": [
@@ -38160,7 +38603,8 @@
 				"path": [
 					"preset",
 					"stark-deep",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-stark-deep-font-size",
 				"value": "0.875rem",
@@ -38172,7 +38616,8 @@
 				"path": [
 					"preset",
 					"stark-deep",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-stark-deep-font-weight",
 				"value": "600",
@@ -38184,7 +38629,8 @@
 				"path": [
 					"preset",
 					"stark-deep",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-stark-deep-letter-spacing",
 				"value": "0.01em",
@@ -38196,7 +38642,8 @@
 				"path": [
 					"preset",
 					"stark-deep",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-stark-deep-line-height",
 				"value": "1.4",
@@ -38232,7 +38679,7 @@
 				"path": [
 					"preset",
 					"stark-deep-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-stark-deep-hover-background-color",
 				"value": "oklch(0.202 0.03 260)",
@@ -38244,7 +38691,7 @@
 				"path": [
 					"preset",
 					"stark-deep-hover",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-stark-deep-hover-box-shadow",
 				"value": "0 0.5rem 1.75rem 0 oklch(0 0 0 / 0.75), 0 0.125rem 0.5rem 0 oklch(0 0 0 / 0.45)",
@@ -38256,7 +38703,8 @@
 				"path": [
 					"preset",
 					"stark-deep-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-stark-deep-hover-border-color",
 				"value": "oklch(0.8 0.12 180)",
@@ -38268,7 +38716,7 @@
 				"path": [
 					"preset",
 					"stark-deep-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-stark-deep-active-background-color",
 				"value": "oklch(0.17 0.03 260)",
@@ -38280,7 +38728,7 @@
 				"path": [
 					"preset",
 					"stark-deep-active",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-stark-deep-active-box-shadow",
 				"value": "0 0.0625rem 0.375rem 0 oklch(0 0 0 / 0.6)",
@@ -38292,7 +38740,8 @@
 				"path": [
 					"preset",
 					"stark-deep-active",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-stark-deep-active-border-color",
 				"value": "oklch(0.7 0.09 180)",
@@ -38304,7 +38753,7 @@
 				"path": [
 					"preset",
 					"stark-deep-disabled",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-stark-deep-disabled-background-color",
 				"value": "oklch(0.176 0.03 260)",
@@ -38340,7 +38789,8 @@
 				"path": [
 					"preset",
 					"stark-deep-disabled",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-stark-deep-disabled-border-color",
 				"value": "oklch(0.4 0.02 180)",
@@ -38352,7 +38802,7 @@
 				"path": [
 					"preset",
 					"stark-minimal",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-stark-minimal-background-color",
 				"value": "oklch(0.208 0.03 250)",
@@ -38364,7 +38814,7 @@
 				"path": [
 					"preset",
 					"stark-minimal",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-stark-minimal-border-radius",
 				"value": "0.25rem",
@@ -38376,7 +38826,7 @@
 				"path": [
 					"preset",
 					"stark-minimal",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-stark-minimal-box-shadow",
 				"value": "0 0.0625rem 0.375rem 0 oklch(0 0 0 / 0.35)",
@@ -38400,7 +38850,8 @@
 				"path": [
 					"preset",
 					"stark-minimal",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-stark-minimal-border-color",
 				"value": "oklch(0.7 0.01 250 / 0.5)",
@@ -38412,7 +38863,8 @@
 				"path": [
 					"preset",
 					"stark-minimal",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-stark-minimal-border-width",
 				"value": "0.0625rem",
@@ -38424,7 +38876,7 @@
 				"path": [
 					"preset",
 					"stark-minimal",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-stark-minimal-backdrop-filter",
 				"value": "none",
@@ -38460,7 +38912,8 @@
 				"path": [
 					"preset",
 					"stark-minimal",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-stark-minimal-transition-duration",
 				"value": "80ms",
@@ -38472,7 +38925,8 @@
 				"path": [
 					"preset",
 					"stark-minimal",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-stark-minimal-transition-timing-function",
 				"value": "ease-out",
@@ -38496,7 +38950,8 @@
 				"path": [
 					"preset",
 					"stark-minimal",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-stark-minimal-font-family",
 				"value": [
@@ -38512,7 +38967,8 @@
 				"path": [
 					"preset",
 					"stark-minimal",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-stark-minimal-font-size",
 				"value": "0.875rem",
@@ -38524,7 +38980,8 @@
 				"path": [
 					"preset",
 					"stark-minimal",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-stark-minimal-font-weight",
 				"value": "500",
@@ -38536,7 +38993,8 @@
 				"path": [
 					"preset",
 					"stark-minimal",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-stark-minimal-letter-spacing",
 				"value": "0.01em",
@@ -38548,7 +39006,8 @@
 				"path": [
 					"preset",
 					"stark-minimal",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-stark-minimal-line-height",
 				"value": "1.5",
@@ -38584,7 +39043,7 @@
 				"path": [
 					"preset",
 					"stark-minimal-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-stark-minimal-hover-background-color",
 				"value": "oklch(0.228 0.03 250)",
@@ -38596,7 +39055,8 @@
 				"path": [
 					"preset",
 					"stark-minimal-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-stark-minimal-hover-border-color",
 				"value": "oklch(0.78 0.015 250 / 0.6)",
@@ -38608,7 +39068,7 @@
 				"path": [
 					"preset",
 					"stark-minimal-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-stark-minimal-active-background-color",
 				"value": "oklch(0.196 0.03 250)",
@@ -38620,7 +39080,8 @@
 				"path": [
 					"preset",
 					"stark-minimal-active",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-stark-minimal-active-border-color",
 				"value": "oklch(0.65 0.008 250 / 0.45)",
@@ -38632,7 +39093,7 @@
 				"path": [
 					"preset",
 					"stark-minimal-disabled",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-stark-minimal-disabled-background-color",
 				"value": "oklch(0.196 0.03 250)",
@@ -38668,7 +39129,8 @@
 				"path": [
 					"preset",
 					"stark-minimal-disabled",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-stark-minimal-disabled-border-color",
 				"value": "oklch(0.4 0.004 250 / 0.2)",
@@ -38680,7 +39142,7 @@
 				"path": [
 					"preset",
 					"stark-solid",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-stark-solid-background-color",
 				"value": "oklch(0.234 0.03 260)",
@@ -38692,7 +39154,7 @@
 				"path": [
 					"preset",
 					"stark-solid",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-stark-solid-border-radius",
 				"value": "0.25rem",
@@ -38704,7 +39166,7 @@
 				"path": [
 					"preset",
 					"stark-solid",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-stark-solid-box-shadow",
 				"value": "0 0.375rem 1.25rem 0 oklch(0 0 0 / 0.55), 0 0.125rem 0.375rem 0 oklch(0 0 0 / 0.35)",
@@ -38728,7 +39190,8 @@
 				"path": [
 					"preset",
 					"stark-solid",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-stark-solid-border-color",
 				"value": "oklch(0.8 0.015 260)",
@@ -38740,7 +39203,8 @@
 				"path": [
 					"preset",
 					"stark-solid",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-stark-solid-border-width",
 				"value": "0.1875rem",
@@ -38752,7 +39216,7 @@
 				"path": [
 					"preset",
 					"stark-solid",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-stark-solid-backdrop-filter",
 				"value": "none",
@@ -38788,7 +39252,8 @@
 				"path": [
 					"preset",
 					"stark-solid",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-stark-solid-transition-duration",
 				"value": "100ms",
@@ -38800,7 +39265,8 @@
 				"path": [
 					"preset",
 					"stark-solid",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-stark-solid-transition-timing-function",
 				"value": "cubic-bezier(0, 0, 0.2, 1)",
@@ -38824,7 +39290,8 @@
 				"path": [
 					"preset",
 					"stark-solid",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-stark-solid-font-family",
 				"value": [
@@ -38840,7 +39307,8 @@
 				"path": [
 					"preset",
 					"stark-solid",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-stark-solid-font-size",
 				"value": "0.875rem",
@@ -38852,7 +39320,8 @@
 				"path": [
 					"preset",
 					"stark-solid",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-stark-solid-font-weight",
 				"value": "700",
@@ -38864,7 +39333,8 @@
 				"path": [
 					"preset",
 					"stark-solid",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-stark-solid-letter-spacing",
 				"value": "0.03em",
@@ -38876,7 +39346,8 @@
 				"path": [
 					"preset",
 					"stark-solid",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-stark-solid-line-height",
 				"value": "1.4",
@@ -38912,7 +39383,7 @@
 				"path": [
 					"preset",
 					"stark-solid-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-stark-solid-hover-background-color",
 				"value": "oklch(0.253 0.03 260)",
@@ -38924,7 +39395,7 @@
 				"path": [
 					"preset",
 					"stark-solid-hover",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-stark-solid-hover-box-shadow",
 				"value": "0 0.5rem 1.5rem 0 oklch(0 0 0 / 0.6), 0 0.125rem 0.5rem 0 oklch(0 0 0 / 0.38)",
@@ -38936,7 +39407,8 @@
 				"path": [
 					"preset",
 					"stark-solid-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-stark-solid-hover-border-color",
 				"value": "oklch(0.85 0.018 260)",
@@ -38948,7 +39420,7 @@
 				"path": [
 					"preset",
 					"stark-solid-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-stark-solid-active-background-color",
 				"value": "oklch(0.215 0.03 260)",
@@ -38960,7 +39432,7 @@
 				"path": [
 					"preset",
 					"stark-solid-active",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-stark-solid-active-box-shadow",
 				"value": "0 0.0625rem 0.375rem 0 oklch(0 0 0 / 0.45)",
@@ -38972,7 +39444,8 @@
 				"path": [
 					"preset",
 					"stark-solid-active",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-stark-solid-active-border-color",
 				"value": "oklch(0.75 0.012 260)",
@@ -38984,7 +39457,7 @@
 				"path": [
 					"preset",
 					"stark-solid-disabled",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-stark-solid-disabled-background-color",
 				"value": "oklch(0.208 0.03 260)",
@@ -39020,7 +39493,8 @@
 				"path": [
 					"preset",
 					"stark-solid-disabled",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-stark-solid-disabled-border-color",
 				"value": "oklch(0.45 0.005 260)",
@@ -39032,7 +39506,7 @@
 				"path": [
 					"preset",
 					"stark-glow",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-stark-glow-background-color",
 				"value": "oklch(0.221 0.03 25)",
@@ -39044,7 +39518,7 @@
 				"path": [
 					"preset",
 					"stark-glow",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-stark-glow-border-radius",
 				"value": "0.375rem",
@@ -39056,7 +39530,7 @@
 				"path": [
 					"preset",
 					"stark-glow",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-stark-glow-box-shadow",
 				"value": "0 0.25rem 1rem 0 oklch(0 0 0 / 0.5), 0 0 0.75rem 0 oklch(0.65 0.22 25 / 0.25), 0 0 2rem 0 oklch(0.65 0.22 25 / 0.1)",
@@ -39080,7 +39554,8 @@
 				"path": [
 					"preset",
 					"stark-glow",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-stark-glow-border-color",
 				"value": "oklch(0.65 0.22 25 / 0.6)",
@@ -39092,7 +39567,8 @@
 				"path": [
 					"preset",
 					"stark-glow",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-stark-glow-border-width",
 				"value": "0.125rem",
@@ -39104,7 +39580,7 @@
 				"path": [
 					"preset",
 					"stark-glow",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-stark-glow-backdrop-filter",
 				"value": "none",
@@ -39140,7 +39616,8 @@
 				"path": [
 					"preset",
 					"stark-glow",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-stark-glow-transition-duration",
 				"value": "120ms",
@@ -39152,7 +39629,8 @@
 				"path": [
 					"preset",
 					"stark-glow",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-stark-glow-transition-timing-function",
 				"value": "cubic-bezier(0, 0, 0.2, 1)",
@@ -39176,7 +39654,8 @@
 				"path": [
 					"preset",
 					"stark-glow",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-stark-glow-font-family",
 				"value": [
@@ -39192,7 +39671,8 @@
 				"path": [
 					"preset",
 					"stark-glow",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-stark-glow-font-size",
 				"value": "0.875rem",
@@ -39204,7 +39684,8 @@
 				"path": [
 					"preset",
 					"stark-glow",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-stark-glow-font-weight",
 				"value": "600",
@@ -39216,7 +39697,8 @@
 				"path": [
 					"preset",
 					"stark-glow",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-stark-glow-letter-spacing",
 				"value": "0.01em",
@@ -39228,7 +39710,8 @@
 				"path": [
 					"preset",
 					"stark-glow",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-stark-glow-line-height",
 				"value": "1.4",
@@ -39264,7 +39747,7 @@
 				"path": [
 					"preset",
 					"stark-glow-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-stark-glow-hover-background-color",
 				"value": "oklch(0.24 0.035 25)",
@@ -39276,7 +39759,7 @@
 				"path": [
 					"preset",
 					"stark-glow-hover",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-stark-glow-hover-box-shadow",
 				"value": "0 0.375rem 1.25rem 0 oklch(0 0 0 / 0.55), 0 0 1rem 0 oklch(0.65 0.22 25 / 0.35), 0 0 2.5rem 0 oklch(0.65 0.22 25 / 0.15)",
@@ -39288,7 +39771,8 @@
 				"path": [
 					"preset",
 					"stark-glow-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-stark-glow-hover-border-color",
 				"value": "oklch(0.7 0.25 25 / 0.7)",
@@ -39300,7 +39784,7 @@
 				"path": [
 					"preset",
 					"stark-glow-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-stark-glow-active-background-color",
 				"value": "oklch(0.208 0.03 25)",
@@ -39312,7 +39796,7 @@
 				"path": [
 					"preset",
 					"stark-glow-active",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-stark-glow-active-box-shadow",
 				"value": "0 0.125rem 0.5rem 0 oklch(0 0 0 / 0.45), 0 0 0.5rem 0 oklch(0.65 0.22 25 / 0.15)",
@@ -39324,7 +39808,8 @@
 				"path": [
 					"preset",
 					"stark-glow-active",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-stark-glow-active-border-color",
 				"value": "oklch(0.6 0.2 25 / 0.5)",
@@ -39336,7 +39821,7 @@
 				"path": [
 					"preset",
 					"stark-glow-disabled",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-stark-glow-disabled-background-color",
 				"value": "oklch(0.196 0.03 25)",
@@ -39372,7 +39857,8 @@
 				"path": [
 					"preset",
 					"stark-glow-disabled",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-stark-glow-disabled-border-color",
 				"value": "oklch(0.4 0.05 25 / 0.25)",
@@ -39396,7 +39882,7 @@
 				"path": [
 					"preset",
 					"stark-muted",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-stark-muted-background-color",
 				"value": "oklch(0.208 0.03 250)",
@@ -39408,7 +39894,7 @@
 				"path": [
 					"preset",
 					"stark-muted",
-					"border-radius"
+					"borderRadius"
 				],
 				"cssVar": "--preset-stark-muted-border-radius",
 				"value": "0.25rem",
@@ -39420,7 +39906,7 @@
 				"path": [
 					"preset",
 					"stark-muted",
-					"box-shadow"
+					"shadow"
 				],
 				"cssVar": "--preset-stark-muted-box-shadow",
 				"value": "0 0.0625rem 0.25rem 0 oklch(0 0 0 / 0.25)",
@@ -39444,7 +39930,8 @@
 				"path": [
 					"preset",
 					"stark-muted",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-stark-muted-border-color",
 				"value": "oklch(0.5 0.005 250 / 0.25)",
@@ -39456,7 +39943,8 @@
 				"path": [
 					"preset",
 					"stark-muted",
-					"border-width"
+					"border",
+					"width"
 				],
 				"cssVar": "--preset-stark-muted-border-width",
 				"value": "0.0625rem",
@@ -39468,7 +39956,7 @@
 				"path": [
 					"preset",
 					"stark-muted",
-					"backdrop-filter"
+					"backgroundBlur"
 				],
 				"cssVar": "--preset-stark-muted-backdrop-filter",
 				"value": "none",
@@ -39504,7 +39992,8 @@
 				"path": [
 					"preset",
 					"stark-muted",
-					"transition-duration"
+					"transition",
+					"duration"
 				],
 				"cssVar": "--preset-stark-muted-transition-duration",
 				"value": "80ms",
@@ -39516,7 +40005,8 @@
 				"path": [
 					"preset",
 					"stark-muted",
-					"transition-timing-function"
+					"transition",
+					"timingFunction"
 				],
 				"cssVar": "--preset-stark-muted-transition-timing-function",
 				"value": "ease-out",
@@ -39540,7 +40030,8 @@
 				"path": [
 					"preset",
 					"stark-muted",
-					"font-family"
+					"typography",
+					"fontFamily"
 				],
 				"cssVar": "--preset-stark-muted-font-family",
 				"value": [
@@ -39556,7 +40047,8 @@
 				"path": [
 					"preset",
 					"stark-muted",
-					"font-size"
+					"typography",
+					"fontSize"
 				],
 				"cssVar": "--preset-stark-muted-font-size",
 				"value": "0.875rem",
@@ -39568,7 +40060,8 @@
 				"path": [
 					"preset",
 					"stark-muted",
-					"font-weight"
+					"typography",
+					"fontWeight"
 				],
 				"cssVar": "--preset-stark-muted-font-weight",
 				"value": "400",
@@ -39580,7 +40073,8 @@
 				"path": [
 					"preset",
 					"stark-muted",
-					"letter-spacing"
+					"typography",
+					"letterSpacing"
 				],
 				"cssVar": "--preset-stark-muted-letter-spacing",
 				"value": "0.01em",
@@ -39592,7 +40086,8 @@
 				"path": [
 					"preset",
 					"stark-muted",
-					"line-height"
+					"typography",
+					"lineHeight"
 				],
 				"cssVar": "--preset-stark-muted-line-height",
 				"value": "1.5",
@@ -39628,7 +40123,7 @@
 				"path": [
 					"preset",
 					"stark-muted-hover",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-stark-muted-hover-background-color",
 				"value": "oklch(0.221 0.03 250)",
@@ -39652,7 +40147,8 @@
 				"path": [
 					"preset",
 					"stark-muted-hover",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-stark-muted-hover-border-color",
 				"value": "oklch(0.55 0.008 250 / 0.35)",
@@ -39664,7 +40160,7 @@
 				"path": [
 					"preset",
 					"stark-muted-active",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-stark-muted-active-background-color",
 				"value": "oklch(0.196 0.03 250)",
@@ -39688,7 +40184,7 @@
 				"path": [
 					"preset",
 					"stark-muted-disabled",
-					"background-color"
+					"backgroundColor"
 				],
 				"cssVar": "--preset-stark-muted-disabled-background-color",
 				"value": "oklch(0.196 0.03 250)",
@@ -39724,7 +40220,8 @@
 				"path": [
 					"preset",
 					"stark-muted-disabled",
-					"border-color"
+					"border",
+					"color"
 				],
 				"cssVar": "--preset-stark-muted-disabled-border-color",
 				"value": "oklch(0.35 0.003 250 / 0.12)",

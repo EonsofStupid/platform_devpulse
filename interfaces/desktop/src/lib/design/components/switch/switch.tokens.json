@@ -6,44 +6,125 @@
 			"com.coldlight": {
 				"slot": "root",
 				"accepts": ["surface"],
-				"defaults": { "variant": "elevated" }
+				"defaults": {
+					"variant": "elevated"
+				}
 			}
 		},
 		"base": {
-			"border-style": { "$value": "solid", "$type": "strokeStyle" },
-			"border-width": { "$value": "0.125rem", "$type": "dimension" },
-			"border-radius": { "$value": "{radius.full}", "$type": "dimension" },
-			"cursor": { "$value": "pointer" }
+			"border": {
+				"style": {
+					"$value": "solid",
+					"$type": "strokeStyle"
+				},
+				"width": {
+					"$value": "0.125rem",
+					"$type": "dimension"
+				}
+			},
+			"borderRadius": {
+				"$value": "{radius.full}",
+				"$type": "dimension"
+			},
+			"cursor": {
+				"$value": "pointer"
+			}
 		},
 		"variant": {
-			"elevated": { "$extensions": { "com.coldlight": { "role": "elevated" } } },
-			"deep": { "$extensions": { "com.coldlight": { "role": "deep" } } },
-			"minimal": { "$extensions": { "com.coldlight": { "role": "minimal" } } },
-			"solid": { "$extensions": { "com.coldlight": { "role": "solid" } } },
-			"glow": { "$extensions": { "com.coldlight": { "role": "glow" } } },
-			"muted": { "$extensions": { "com.coldlight": { "role": "muted" } } }
+			"elevated": {
+				"$extensions": {
+					"com.coldlight": {
+						"role": "elevated"
+					}
+				}
+			},
+			"deep": {
+				"$extensions": {
+					"com.coldlight": {
+						"role": "deep"
+					}
+				}
+			},
+			"minimal": {
+				"$extensions": {
+					"com.coldlight": {
+						"role": "minimal"
+					}
+				}
+			},
+			"solid": {
+				"$extensions": {
+					"com.coldlight": {
+						"role": "solid"
+					}
+				}
+			},
+			"glow": {
+				"$extensions": {
+					"com.coldlight": {
+						"role": "glow"
+					}
+				}
+			},
+			"muted": {
+				"$extensions": {
+					"com.coldlight": {
+						"role": "muted"
+					}
+				}
+			}
 		},
 		"state": {
 			"checked": {
-				"background-color": { "$value": "{primary.main}", "$type": "color" },
-				"border-color": { "$value": "{primary.main}", "$type": "color" },
-				"gradient": { "$value": "none" }
+				"backgroundColor": {
+					"$value": "{primary.main}",
+					"$type": "color"
+				},
+				"border": {
+					"color": {
+						"$value": "{primary.main}",
+						"$type": "color"
+					}
+				},
+				"gradient": {
+					"$value": "none"
+				}
 			},
 			"focus-visible": {
-				"outline-style": { "$value": "solid", "$type": "strokeStyle" },
-				"outline-width": { "$value": "2px", "$type": "dimension" },
-				"outline-offset": { "$value": "2px", "$type": "dimension" }
+				"outline-style": {
+					"$value": "solid",
+					"$type": "strokeStyle"
+				},
+				"outline-width": {
+					"$value": "2px",
+					"$type": "dimension"
+				},
+				"outline-offset": {
+					"$value": "2px",
+					"$type": "dimension"
+				}
 			},
 			"disabled": {
-				"opacity": { "$value": 0.5, "$type": "number" },
-				"pointer-events": { "$value": "none" }
+				"opacity": {
+					"$value": 0.5,
+					"$type": "number"
+				},
+				"pointer-events": {
+					"$value": "none"
+				}
 			}
 		},
 		"part": {
 			"thumb": {
 				"$description": "Near the text colour, which stands clear of both tracks in each theme.",
-				"background-color": { "$value": "{text.primary}", "$type": "color" },
-				"border-radius": { "$value": "{radius.full}", "$type": "dimension" }
+				"backgroundColor": {
+					"$value": "{text.primary}",
+					"$type": "color"
+				},
+				"borderRadius": {
+					"$value": "{radius.full}",
+					"$type": "dimension"
+				}
 			}
 		}
 	}

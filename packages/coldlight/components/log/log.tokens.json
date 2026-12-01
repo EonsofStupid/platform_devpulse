@@ -6,44 +6,137 @@
 			"com.coldlight": {
 				"slot": "root",
 				"accepts": ["surface", "text", "frame"],
-				"defaults": { "variant": "elevated" }
+				"defaults": {
+					"variant": "elevated"
+				}
 			}
 		},
 		"base": {
-			"border-style": { "$value": "solid", "$type": "strokeStyle" },
-			"border-width": { "$value": "{borderWidth.hairline}", "$type": "dimension" },
-			"border-radius": { "$value": "{radius.md}", "$type": "dimension" },
-			"font-family": { "$value": "{font.mono}", "$type": "fontFamily" },
-			"font-size": { "$value": "{font-size.sm}", "$type": "dimension" },
-			"line-height": { "$value": 1.6, "$type": "number" }
+			"border": {
+				"style": {
+					"$value": "solid",
+					"$type": "strokeStyle"
+				},
+				"width": {
+					"$value": "{borderWidth.hairline}",
+					"$type": "dimension"
+				}
+			},
+			"borderRadius": {
+				"$value": "{radius.md}",
+				"$type": "dimension"
+			},
+			"typography": {
+				"fontFamily": {
+					"$value": "{font.mono}",
+					"$type": "fontFamily"
+				},
+				"fontSize": {
+					"$value": "{font-size.sm}",
+					"$type": "dimension"
+				},
+				"lineHeight": {
+					"$value": 1.6,
+					"$type": "number"
+				}
+			}
 		},
 		"variant": {
-			"elevated": { "$extensions": { "com.coldlight": { "role": "elevated" } } },
-			"deep": { "$extensions": { "com.coldlight": { "role": "deep" } } },
-			"minimal": { "$extensions": { "com.coldlight": { "role": "minimal" } } },
-			"solid": { "$extensions": { "com.coldlight": { "role": "solid" } } },
-			"glow": { "$extensions": { "com.coldlight": { "role": "glow" } } },
-			"muted": { "$extensions": { "com.coldlight": { "role": "muted" } } }
+			"elevated": {
+				"$extensions": {
+					"com.coldlight": {
+						"role": "elevated"
+					}
+				}
+			},
+			"deep": {
+				"$extensions": {
+					"com.coldlight": {
+						"role": "deep"
+					}
+				}
+			},
+			"minimal": {
+				"$extensions": {
+					"com.coldlight": {
+						"role": "minimal"
+					}
+				}
+			},
+			"solid": {
+				"$extensions": {
+					"com.coldlight": {
+						"role": "solid"
+					}
+				}
+			},
+			"glow": {
+				"$extensions": {
+					"com.coldlight": {
+						"role": "glow"
+					}
+				}
+			},
+			"muted": {
+				"$extensions": {
+					"com.coldlight": {
+						"role": "muted"
+					}
+				}
+			}
 		},
 		"part": {
 			"line": {
 				"$description": "A hairline between entries.",
-				"border-bottom": { "$value": "{borderWidth.hairline} solid {border.subtle}" }
+				"border-bottom": {
+					"$value": "{borderWidth.hairline} solid {border.subtle}"
+				}
 			},
 			"time": {
-				"color": { "$value": "{text.muted}", "$type": "color" }
+				"color": {
+					"$value": "{text.muted}",
+					"$type": "color"
+				}
 			},
 			"source": {
-				"color": { "$value": "{text.secondary}", "$type": "color" }
+				"color": {
+					"$value": "{text.secondary}",
+					"$type": "color"
+				}
 			},
 			"level": {
 				"$description": "A level's tone: error, warning and info are ColdLight's signal colours; debug and trace are muted.",
-				"font-weight": { "$value": 600, "$type": "fontWeight" },
+				"typography": {
+					"fontWeight": {
+						"$value": 600,
+						"$type": "fontWeight"
+					}
+				},
 				"tone": {
-					"error": { "color": { "$value": "{signal.error}", "$type": "color" } },
-					"warning": { "color": { "$value": "{signal.warning}", "$type": "color" } },
-					"info": { "color": { "$value": "{signal.info}", "$type": "color" } },
-					"muted": { "color": { "$value": "{text.muted}", "$type": "color" } }
+					"error": {
+						"color": {
+							"$value": "{signal.error}",
+							"$type": "color"
+						}
+					},
+					"warning": {
+						"color": {
+							"$value": "{signal.warning}",
+							"$type": "color"
+						}
+					},
+					"info": {
+						"color": {
+							"$value": "{signal.info}",
+							"$type": "color"
+						}
+					},
+					"muted": {
+						"color": {
+							"$value": "{text.muted}",
+							"$type": "color"
+						}
+					}
 				}
 			}
 		}

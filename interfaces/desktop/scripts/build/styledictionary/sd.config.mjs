@@ -27,7 +27,7 @@ import {
 import { readdirSync, existsSync } from 'node:fs';
 import { dirname, basename } from 'node:path';
 import { discoverFeatureTokens } from './feature-tokens.mjs';
-import { kindCss, kindTokenFilter, readKindFile } from './kind-css.mjs';
+import { cssPropertyOf, kindCss, kindTokenFilter, readKindFile } from './kind-css.mjs';
 import { resolveExtends } from './preprocess-extends.mjs';
 import { readFamilies, scopeOf, surfaceScopesCss } from './surface-scopes.mjs';
 
@@ -56,6 +56,7 @@ const clTransforms = {
 	dtcgDurationFlatten: 'coldlight/dtcg-duration-flatten',
 	dtcgCubicBezierFlatten: 'coldlight/dtcg-cubic-bezier-flatten',
 	fluidDimensionToClamp: 'coldlight/fluid-dimension-to-clamp',
+	nameAxis: 'coldlight/name-axis',
 };
 
 /** DevPulse ColdLight extension key (new DTCG tree) */
@@ -607,13 +608,32 @@ StyleDictionary.registerTransform({
 	},
 });
 
+/**
+ * Names in kebab case, with a preset's axis path written as the CSS property
+ * it sets (`preset.glass-deep.border.color` → `preset-glass-deep-border-color`,
+ * `….shadow` → `…-box-shadow`): axis names in the sources, CSS names in the
+ * output (plan 0006 M1). The emitted `--preset-*` names are what the family
+ * scopes and the inline chain read.
+ */
+const kebabName = StyleDictionary.hooks.transforms[transforms.nameKebab].transform;
+/** A token's path with a preset's axis path written as its CSS property. */
+const cssPath = (token) =>
+	token.path[0] === 'preset' && token.path.length > 2
+		? [...token.path.slice(0, 2), cssPropertyOf(token.path.slice(2), token.path.join('.'))]
+		: token.path;
+StyleDictionary.registerTransform({
+	name: clTransforms.nameAxis,
+	type: transformTypes.name,
+	transform: (token, config, options) => kebabName({ ...token, path: cssPath(token) }, config, options),
+});
+
 // ═══════════════════════════════════════════════════════════════
 // TRANSFORM STACKS
 // ═══════════════════════════════════════════════════════════════
 
 const CSS_TRANSFORMS = [
 	transforms.attributeCti,
-	transforms.nameKebab,
+	clTransforms.nameAxis,
 	// DTCG 2025.10 normalizers run BEFORE built-ins so downstream
 	// transforms (colorOklch, dimensionToCss) see flat strings.
 	clTransforms.fluidDimensionToClamp,
@@ -632,7 +652,7 @@ const CSS_TRANSFORMS = [
 
 const TYPE_TRANSFORMS = [
 	transforms.attributeCti,
-	transforms.nameKebab,
+	clTransforms.nameAxis,
 ];
 
 // ═══════════════════════════════════════════════════════════════
@@ -761,7 +781,7 @@ StyleDictionary.registerFormat({
 				.join('');
 
 			const leafNames = [
-				...new Set(tokens.map((t) => t.path.slice(1).join('-'))),
+				...new Set(tokens.map((t) => cssPath(t).slice(1).join('-'))),
 			];
 			const tokenItems = leafNames.map((v) => `\t"${v}"`).join(',\n');
 			const inlineTokens = `export const ${pascal}Tokens = [${leafNames.map((v) => `"${v}"`).join(', ')}] as const;`;

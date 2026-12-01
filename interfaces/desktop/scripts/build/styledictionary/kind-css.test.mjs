@@ -26,10 +26,10 @@ const dictionary = (tokens) => ({ allTokens: tokens, unfilteredAllTokens: tokens
 
 test('each property becomes --<kind>-<property>, read once on the kind', () => {
 	const css = kindCss(
-		dictionary([token('chip.base.border-style', 'solid'), token('chip.variant.bold.background-color', 'red')]),
+		dictionary([token('chip.base.border.style', 'solid'), token('chip.variant.bold.backgroundColor', 'red')]),
 		'chip',
 		{ accepts: ['surface', 'frame'] },
-		{ base: { 'border-style': { $value: 'solid' } }, variant: { bold: { 'background-color': { $value: 'red' } } } },
+		{ base: { border: { style: { $value: 'solid' } } }, variant: { bold: { backgroundColor: { $value: 'red' } } } },
 	);
 	assert.match(css, /\[data-kind="chip"\] \{\n\t--chip-border-style: solid;\n\tborder-style: var\(--chip-border-style\);\n\tbackground-color: var\(--chip-background-color\);\n\}/);
 	assert.match(css, /\[data-kind="chip"\]\[data-variant="bold"\] \{\n\t--chip-background-color: red;\n\}/);
@@ -38,20 +38,20 @@ test('each property becomes --<kind>-<property>, read once on the kind', () => {
 test('a variant keeps what it inherits only within the accepted concerns; its own tokens always apply', () => {
 	const css = kindCss(
 		dictionary([
-			token('chip.variant.glass.background-color', 'blue'),
-			token('chip.variant.glass.backdrop-filter', 'blur(1rem)'),
+			token('chip.variant.glass.backgroundColor', 'blue'),
+			token('chip.variant.glass.backgroundBlur', 'blur(1rem)'),
 			token('chip.variant.glass.background-alpha', '1'),
 			token('chip.variant.glass.opacity', '1'),
-			token('chip.variant.glass.height', '2rem'),
+			token('chip.variant.glass.typography.fontSize', '2rem'),
 		]),
 		'chip',
 		{ accepts: ['surface'] },
-		// Only `height` is the file's own; the rest came through `$extends`.
-		{ variant: { glass: { $extends: '{preset.glass-deep}', height: { $value: '2rem' } } } },
+		// Only the font size is the file's own; the rest came through `$extends`.
+		{ variant: { glass: { $extends: '{preset.glass-deep}', typography: { fontSize: { $value: '2rem' } } } } },
 	);
 	assert.match(css, /--chip-background-color: blue;/);
 	assert.match(css, /--chip-opacity: 1;/, 'motion is universal');
-	assert.match(css, /--chip-height: 2rem;/, 'own tokens apply outside the concerns');
+	assert.match(css, /--chip-font-size: 2rem;/, 'own tokens apply outside the concerns');
 	assert.doesNotMatch(css, /backdrop-filter/, 'overlay is not accepted');
 	assert.doesNotMatch(css, /background-alpha/, 'no concern takes it');
 });
@@ -99,9 +99,13 @@ test('a property only states set is read only in those states', () => {
 	assert.match(css, /:is\(:disabled, \[data-disabled\], \[aria-disabled="true"\]\) \{\n\t--chip-opacity: 0\.5;\n\}/, 'opacity is read on the kind already');
 });
 
-test('a token at the wrong depth or an unknown reference throws', () => {
+test('a token at the wrong depth, off the axes or with an unknown reference throws', () => {
 	const group = { variant: { 'background-color': { $value: 'red' } } };
-	assert.throws(() => kindCss(dictionary([token('chip.variant.background-color', 'red')]), 'chip', {}, group), /a variant token sits at/);
+	assert.throws(() => kindCss(dictionary([token('chip.variant.background-color', 'red')]), 'chip', {}, group), /has no property/);
+	assert.throws(
+		() => kindCss(dictionary([token('chip.base.background-color', 'red')]), 'chip', {}, { base: { 'background-color': { $value: 'red' } } }),
+		/"background-color" is not one of the 11 axes/,
+	);
 	assert.throws(
 		() => kindCss(dictionary([token('chip.base.color', 'x', '{nope.gone}')]), 'chip', {}, { base: { color: { $value: '{nope.gone}' } } }),
 		/unknown reference \{nope\.gone\}/,
@@ -111,18 +115,18 @@ test('a token at the wrong depth or an unknown reference throws', () => {
 
 test('a variant naming a role reads the family scope, except what the kind declares itself', () => {
 	const group = {
-		base: { 'border-radius': { $value: '0.375rem' } },
-		size: { md: { 'font-size': { $value: '0.875rem' } } },
+		base: { borderRadius: { $value: '0.375rem' } },
+		size: { md: { typography: { fontSize: { $value: '0.875rem' } } } },
 		variant: {
 			deep: { $extensions: { 'com.coldlight': { role: 'deep' } }, color: { $value: 'white' } },
-			plain: { 'background-color': { $value: 'red' } },
+			plain: { backgroundColor: { $value: 'red' } },
 		},
 	};
 	const tokens = [
-		token('chip.base.border-radius', '0.375rem'),
-		token('chip.size.md.font-size', '0.875rem'),
+		token('chip.base.borderRadius', '0.375rem'),
+		token('chip.size.md.typography.fontSize', '0.875rem'),
 		token('chip.variant.deep.color', 'white'),
-		token('chip.variant.plain.background-color', 'red'),
+		token('chip.variant.plain.backgroundColor', 'red'),
 	];
 	const scope = { roles: ['deep', 'glow'], axes: ['background-color', 'border-radius', 'color', 'font-size', 'backdrop-filter', 'opacity'] };
 	const css = kindCss(dictionary(tokens), 'chip', { accepts: ['surface', 'text', 'frame'] }, group, scope);
@@ -154,9 +158,9 @@ test('a slot scopes every rule to that part', () => {
 });
 
 test('a part section styles another part with its own custom properties', () => {
-	const group = { base: { color: { $value: 'red' } }, part: { overlay: { 'background-color': { $value: 'transparent' } } } };
+	const group = { base: { color: { $value: 'red' } }, part: { overlay: { backgroundColor: { $value: 'transparent' } } } };
 	const css = kindCss(
-		dictionary([token('sheet.base.color', 'red'), token('sheet.part.overlay.background-color', 'transparent')]),
+		dictionary([token('sheet.base.color', 'red'), token('sheet.part.overlay.backgroundColor', 'transparent')]),
 		'sheet',
 		{ slot: 'content' },
 		group,
@@ -198,13 +202,13 @@ test('a part takes tones: each sets the custom properties of that part under [da
 test('a part takes states: each sets the custom properties of that part under the state', () => {
 	const css = kindCss(
 		dictionary([
-			token('menu.part.item.background-color', 'transparent'),
-			token('menu.part.item.state.hover.background-color', 'blue'),
+			token('menu.part.item.backgroundColor', 'transparent'),
+			token('menu.part.item.state.hover.backgroundColor', 'blue'),
 			token('menu.part.item.state.disabled.opacity', '0.5'),
 		]),
 		'menu',
 		{ slot: 'content', accepts: ['surface'] },
-		{ part: { item: { 'background-color': { $value: 'transparent' }, state: { hover: {}, disabled: {} } } } },
+		{ part: { item: { backgroundColor: { $value: 'transparent' }, state: { hover: {}, disabled: {} } } } },
 	);
 	assert.match(css, /\[data-kind="menu"\]\[data-slot="item"\]:hover \{\n\t--menu-item-background-color: blue;\n\tbackground-color: var\(--menu-item-background-color\);\n\}/);
 	assert.match(css, /\[data-kind="menu"\]\[data-slot="item"\]:is\(:disabled, \[data-disabled\], \[aria-disabled="true"\]\) \{\n\t--menu-item-opacity: 0\.5;/);
@@ -218,7 +222,7 @@ test('a part token at any other depth throws', () => {
 	const group = { part: { level: { other: { hover: { color: { $value: 'red' } } } } } };
 	assert.throws(
 		() => kindCss(dictionary([token('log.part.level.other.hover.color', 'red')]), 'log', {}, group),
-		/a part token sits at <kind>\.part\.<slot>\.<property>, <kind>\.part\.<slot>\.tone\.<name>\.<property> or <kind>\.part\.<slot>\.state\.<state>\.<property>/,
+		/"other\.hover\.color" is nested too deep/,
 	);
 });
 
@@ -229,7 +233,7 @@ test('kind tokens are found by path, not by file', () => {
 	assert.equal(isKind(token('preset.button-primary.color', 'x')), false);
 });
 
-test('readKindFile reads the kind group and rejects unknown sections and states', () => {
+test('readKindFile reads the kind group and rejects unknown sections, states, keys off the axes, misplaced box and out-of-order sections', () => {
 	const dir = mkdtempSync(join(tmpdir(), 'kind-css-'));
 	const write = (name, json) => {
 		const path = join(dir, name);
@@ -243,8 +247,16 @@ test('readKindFile reads the kind group and rejects unknown sections and states'
 	assert.throws(() => readKindFile(write('state.json', { chip: { state: { hovered: {} } } }), 'chip'), /unknown state "hovered"/);
 	assert.throws(
 		() => readKindFile(write('part.json', { log: { part: { level: { tones: { error: {} } } } } }), 'log'),
-		/part "level": unknown group "tones" \(a part holds properties, "tone" and "state"\)/,
+		/part\.level: unknown group "tones" \(a composite axis or box\)/,
 	);
+	assert.throws(() => readKindFile(write('axis.json', { chip: { base: { 'background-color': { $value: 'x' } } } }), 'chip'), /is not one of the 11 axes/);
+	assert.throws(
+		() => readKindFile(write('box.json', { chip: { variant: { a: { box: { height: { $value: '1rem' } } } } } }), 'chip'),
+		/variant\.a: box belongs in base, size or part/,
+	);
+	assert.throws(() => readKindFile(write('order.json', { chip: { size: {}, base: {} } }), 'chip'), /sections out of order/);
+	const axes = readKindFile(write('axes.json', { chip: { base: { border: { color: { $value: 'x' } }, box: { height: { $value: '1rem' } } } } }), 'chip');
+	assert.equal(axes.group.base.border.color.$value, 'x');
 });
 
 test('kindTypes writes the unions and defaults', () => {

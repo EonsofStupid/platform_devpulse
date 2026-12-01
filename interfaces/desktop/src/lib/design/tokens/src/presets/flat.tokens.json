@@ -1,27 +1,22 @@
 {
 	"$extensions": {
 		"com.coldlight": {
-			"semanticFamilies": [
-				"surface",
-				"elevation",
-				"frame",
-				"motion"
-			],
+			"semanticFamilies": ["surface", "elevation", "frame", "motion"],
 			"format": "coldlight-style-presets-v1",
 			"note": "Composite preset leaves — elevation uses DTCG shadow; surface uses color/dimension; keep render glue out of token values."
 		}
 	},
 	"preset": {
 		"flat-elevated": {
-			"background-color": {
+			"backgroundColor": {
 				"$value": "oklch(0.368 0.04 220)",
 				"$type": "color"
 			},
-			"border-radius": {
+			"borderRadius": {
 				"$value": "0.5rem",
 				"$type": "dimension"
 			},
-			"box-shadow": {
+			"shadow": {
 				"$value": "none",
 				"$type": "shadow"
 			},
@@ -29,15 +24,17 @@
 				"$value": "oklch(0.95 0.01 220)",
 				"$type": "color"
 			},
-			"border-color": {
-				"$value": "transparent",
-				"$type": "color"
+			"border": {
+				"color": {
+					"$value": "transparent",
+					"$type": "color"
+				},
+				"width": {
+					"$value": "0",
+					"$type": "dimension"
+				}
 			},
-			"border-width": {
-				"$value": "0",
-				"$type": "dimension"
-			},
-			"backdrop-filter": {
+			"backgroundBlur": {
 				"$value": "none",
 				"$type": "dimension"
 			},
@@ -49,37 +46,41 @@
 				"$value": "none",
 				"$type": "string"
 			},
-			"transition-duration": {
-				"$value": "120ms",
-				"$type": "duration"
-			},
-			"transition-timing-function": {
-				"$value": "ease-out",
-				"$type": "cubicBezier"
+			"transition": {
+				"duration": {
+					"$value": "120ms",
+					"$type": "duration"
+				},
+				"timingFunction": {
+					"$value": "ease-out",
+					"$type": "cubicBezier"
+				}
 			},
 			"gradient": {
 				"$value": "none",
 				"$type": "gradient"
 			},
-			"font-family": {
-				"$value": "{font.sans}",
-				"$type": "fontFamily"
-			},
-			"font-size": {
-				"$value": "0.875rem",
-				"$type": "dimension"
-			},
-			"font-weight": {
-				"$value": "500",
-				"$type": "fontWeight"
-			},
-			"letter-spacing": {
-				"$value": "0em",
-				"$type": "dimension"
-			},
-			"line-height": {
-				"$value": "1.5",
-				"$type": "number"
+			"typography": {
+				"fontFamily": {
+					"$value": "{font.sans}",
+					"$type": "fontFamily"
+				},
+				"fontSize": {
+					"$value": "0.875rem",
+					"$type": "dimension"
+				},
+				"fontWeight": {
+					"$value": "500",
+					"$type": "fontWeight"
+				},
+				"letterSpacing": {
+					"$value": "0em",
+					"$type": "dimension"
+				},
+				"lineHeight": {
+					"$value": "1.5",
+					"$type": "number"
+				}
 			},
 			"background-image": {
 				"$value": "none",
@@ -100,21 +101,21 @@
 		},
 		"flat-elevated-hover": {
 			"$description": "flat-elevated hover overrides",
-			"background-color": {
+			"backgroundColor": {
 				"$value": "oklch(0.387 0.045 220)",
 				"$type": "color"
 			}
 		},
 		"flat-elevated-active": {
 			"$description": "flat-elevated active overrides",
-			"background-color": {
+			"backgroundColor": {
 				"$value": "oklch(0.349 0.035 220)",
 				"$type": "color"
 			}
 		},
 		"flat-elevated-disabled": {
 			"$description": "flat-elevated disabled overrides",
-			"background-color": {
+			"backgroundColor": {
 				"$value": "oklch(0.304 0.03 220)",
 				"$type": "color"
 			},
@@ -128,15 +129,15 @@
 			}
 		},
 		"flat-deep": {
-			"background-color": {
+			"backgroundColor": {
 				"$value": "oklch(0.24 0.03 240)",
 				"$type": "color"
 			},
-			"border-radius": {
+			"borderRadius": {
 				"$value": "0.375rem",
 				"$type": "dimension"
 			},
-			"box-shadow": {
+			"shadow": {
 				"$value": "none",
 				"$type": "shadow"
 			},
@@ -144,15 +145,17 @@
 				"$value": "oklch(0.85 0.01 220)",
 				"$type": "color"
 			},
-			"border-color": {
-				"$value": "transparent",
-				"$type": "color"
+			"border": {
+				"color": {
+					"$value": "transparent",
+					"$type": "color"
+				},
+				"width": {
+					"$value": "0",
+					"$type": "dimension"
+				}
 			},
-			"border-width": {
-				"$value": "0",
-				"$type": "dimension"
-			},
-			"backdrop-filter": {
+			"backgroundBlur": {
 				"$value": "none",
 				"$type": "dimension"
 			},
@@ -164,37 +167,41 @@
 				"$value": "none",
 				"$type": "string"
 			},
-			"transition-duration": {
-				"$value": "100ms",
-				"$type": "duration"
-			},
-			"transition-timing-function": {
-				"$value": "ease-out",
-				"$type": "cubicBezier"
+			"transition": {
+				"duration": {
+					"$value": "100ms",
+					"$type": "duration"
+				},
+				"timingFunction": {
+					"$value": "ease-out",
+					"$type": "cubicBezier"
+				}
 			},
 			"gradient": {
 				"$value": "none",
 				"$type": "gradient"
 			},
-			"font-family": {
-				"$value": "{font.sans}",
-				"$type": "fontFamily"
-			},
-			"font-size": {
-				"$value": "0.875rem",
-				"$type": "dimension"
-			},
-			"font-weight": {
-				"$value": "400",
-				"$type": "fontWeight"
-			},
-			"letter-spacing": {
-				"$value": "0em",
-				"$type": "dimension"
-			},
-			"line-height": {
-				"$value": "1.6",
-				"$type": "number"
+			"typography": {
+				"fontFamily": {
+					"$value": "{font.sans}",
+					"$type": "fontFamily"
+				},
+				"fontSize": {
+					"$value": "0.875rem",
+					"$type": "dimension"
+				},
+				"fontWeight": {
+					"$value": "400",
+					"$type": "fontWeight"
+				},
+				"letterSpacing": {
+					"$value": "0em",
+					"$type": "dimension"
+				},
+				"lineHeight": {
+					"$value": "1.6",
+					"$type": "number"
+				}
 			},
 			"background-image": {
 				"$value": "none",
@@ -215,21 +222,21 @@
 		},
 		"flat-deep-hover": {
 			"$description": "flat-deep hover overrides",
-			"background-color": {
+			"backgroundColor": {
 				"$value": "oklch(0.259 0.03 240)",
 				"$type": "color"
 			}
 		},
 		"flat-deep-active": {
 			"$description": "flat-deep active overrides",
-			"background-color": {
+			"backgroundColor": {
 				"$value": "oklch(0.221 0.03 240)",
 				"$type": "color"
 			}
 		},
 		"flat-deep-disabled": {
 			"$description": "flat-deep disabled overrides",
-			"background-color": {
+			"backgroundColor": {
 				"$value": "oklch(0.221 0.03 240)",
 				"$type": "color"
 			},
@@ -243,15 +250,15 @@
 			}
 		},
 		"flat-minimal": {
-			"background-color": {
+			"backgroundColor": {
 				"$value": "transparent",
 				"$type": "color"
 			},
-			"border-radius": {
+			"borderRadius": {
 				"$value": "0.25rem",
 				"$type": "dimension"
 			},
-			"box-shadow": {
+			"shadow": {
 				"$value": "none",
 				"$type": "shadow"
 			},
@@ -259,15 +266,17 @@
 				"$value": "oklch(0.75 0.008 220)",
 				"$type": "color"
 			},
-			"border-color": {
-				"$value": "transparent",
-				"$type": "color"
+			"border": {
+				"color": {
+					"$value": "transparent",
+					"$type": "color"
+				},
+				"width": {
+					"$value": "0",
+					"$type": "dimension"
+				}
 			},
-			"border-width": {
-				"$value": "0",
-				"$type": "dimension"
-			},
-			"backdrop-filter": {
+			"backgroundBlur": {
 				"$value": "none",
 				"$type": "dimension"
 			},
@@ -279,37 +288,41 @@
 				"$value": "none",
 				"$type": "string"
 			},
-			"transition-duration": {
-				"$value": "100ms",
-				"$type": "duration"
-			},
-			"transition-timing-function": {
-				"$value": "ease-out",
-				"$type": "cubicBezier"
+			"transition": {
+				"duration": {
+					"$value": "100ms",
+					"$type": "duration"
+				},
+				"timingFunction": {
+					"$value": "ease-out",
+					"$type": "cubicBezier"
+				}
 			},
 			"gradient": {
 				"$value": "none",
 				"$type": "gradient"
 			},
-			"font-family": {
-				"$value": "{font.sans}",
-				"$type": "fontFamily"
-			},
-			"font-size": {
-				"$value": "0.875rem",
-				"$type": "dimension"
-			},
-			"font-weight": {
-				"$value": "400",
-				"$type": "fontWeight"
-			},
-			"letter-spacing": {
-				"$value": "0em",
-				"$type": "dimension"
-			},
-			"line-height": {
-				"$value": "1.5",
-				"$type": "number"
+			"typography": {
+				"fontFamily": {
+					"$value": "{font.sans}",
+					"$type": "fontFamily"
+				},
+				"fontSize": {
+					"$value": "0.875rem",
+					"$type": "dimension"
+				},
+				"fontWeight": {
+					"$value": "400",
+					"$type": "fontWeight"
+				},
+				"letterSpacing": {
+					"$value": "0em",
+					"$type": "dimension"
+				},
+				"lineHeight": {
+					"$value": "1.5",
+					"$type": "number"
+				}
 			},
 			"background-image": {
 				"$value": "none",
@@ -330,14 +343,14 @@
 		},
 		"flat-minimal-hover": {
 			"$description": "flat-minimal hover overrides",
-			"background-color": {
+			"backgroundColor": {
 				"$value": "oklch(0.336 0.03 220 / 0.08)",
 				"$type": "color"
 			}
 		},
 		"flat-minimal-active": {
 			"$description": "flat-minimal active overrides",
-			"background-color": {
+			"backgroundColor": {
 				"$value": "oklch(0.304 0.03 220 / 0.12)",
 				"$type": "color"
 			}
@@ -354,15 +367,15 @@
 			}
 		},
 		"flat-solid": {
-			"background-color": {
+			"backgroundColor": {
 				"$value": "oklch(0.304 0.03 220)",
 				"$type": "color"
 			},
-			"border-radius": {
+			"borderRadius": {
 				"$value": "0.5rem",
 				"$type": "dimension"
 			},
-			"box-shadow": {
+			"shadow": {
 				"$value": "none",
 				"$type": "shadow"
 			},
@@ -370,15 +383,17 @@
 				"$value": "oklch(0.9 0.01 220)",
 				"$type": "color"
 			},
-			"border-color": {
-				"$value": "oklch(0.4 0.02 220 / 0.3)",
-				"$type": "color"
+			"border": {
+				"color": {
+					"$value": "oklch(0.4 0.02 220 / 0.3)",
+					"$type": "color"
+				},
+				"width": {
+					"$value": "0.0625rem",
+					"$type": "dimension"
+				}
 			},
-			"border-width": {
-				"$value": "0.0625rem",
-				"$type": "dimension"
-			},
-			"backdrop-filter": {
+			"backgroundBlur": {
 				"$value": "none",
 				"$type": "dimension"
 			},
@@ -390,37 +405,41 @@
 				"$value": "none",
 				"$type": "string"
 			},
-			"transition-duration": {
-				"$value": "120ms",
-				"$type": "duration"
-			},
-			"transition-timing-function": {
-				"$value": "ease-out",
-				"$type": "cubicBezier"
+			"transition": {
+				"duration": {
+					"$value": "120ms",
+					"$type": "duration"
+				},
+				"timingFunction": {
+					"$value": "ease-out",
+					"$type": "cubicBezier"
+				}
 			},
 			"gradient": {
 				"$value": "none",
 				"$type": "gradient"
 			},
-			"font-family": {
-				"$value": "{font.sans}",
-				"$type": "fontFamily"
-			},
-			"font-size": {
-				"$value": "0.875rem",
-				"$type": "dimension"
-			},
-			"font-weight": {
-				"$value": "500",
-				"$type": "fontWeight"
-			},
-			"letter-spacing": {
-				"$value": "0em",
-				"$type": "dimension"
-			},
-			"line-height": {
-				"$value": "1.5",
-				"$type": "number"
+			"typography": {
+				"fontFamily": {
+					"$value": "{font.sans}",
+					"$type": "fontFamily"
+				},
+				"fontSize": {
+					"$value": "0.875rem",
+					"$type": "dimension"
+				},
+				"fontWeight": {
+					"$value": "500",
+					"$type": "fontWeight"
+				},
+				"letterSpacing": {
+					"$value": "0em",
+					"$type": "dimension"
+				},
+				"lineHeight": {
+					"$value": "1.5",
+					"$type": "number"
+				}
 			},
 			"background-image": {
 				"$value": "none",
@@ -441,25 +460,27 @@
 		},
 		"flat-solid-hover": {
 			"$description": "flat-solid hover overrides",
-			"background-color": {
+			"backgroundColor": {
 				"$value": "oklch(0.323 0.033 220)",
 				"$type": "color"
 			},
-			"border-color": {
-				"$value": "oklch(0.45 0.025 220 / 0.38)",
-				"$type": "color"
+			"border": {
+				"color": {
+					"$value": "oklch(0.45 0.025 220 / 0.38)",
+					"$type": "color"
+				}
 			}
 		},
 		"flat-solid-active": {
 			"$description": "flat-solid active overrides",
-			"background-color": {
+			"backgroundColor": {
 				"$value": "oklch(0.285 0.03 220)",
 				"$type": "color"
 			}
 		},
 		"flat-solid-disabled": {
 			"$description": "flat-solid disabled overrides",
-			"background-color": {
+			"backgroundColor": {
 				"$value": "oklch(0.259 0.03 220)",
 				"$type": "color"
 			},
@@ -471,21 +492,23 @@
 				"$value": "0.4",
 				"$type": "number"
 			},
-			"border-color": {
-				"$value": "oklch(0.3 0.005 220 / 0.15)",
-				"$type": "color"
+			"border": {
+				"color": {
+					"$value": "oklch(0.3 0.005 220 / 0.15)",
+					"$type": "color"
+				}
 			}
 		},
 		"flat-glow": {
-			"background-color": {
+			"backgroundColor": {
 				"$value": "oklch(0.304 0.06 180)",
 				"$type": "color"
 			},
-			"border-radius": {
+			"borderRadius": {
 				"$value": "0.5rem",
 				"$type": "dimension"
 			},
-			"box-shadow": {
+			"shadow": {
 				"$value": "none",
 				"$type": "shadow"
 			},
@@ -493,15 +516,17 @@
 				"$value": "oklch(0.92 0.04 180)",
 				"$type": "color"
 			},
-			"border-color": {
-				"$value": "transparent",
-				"$type": "color"
+			"border": {
+				"color": {
+					"$value": "transparent",
+					"$type": "color"
+				},
+				"width": {
+					"$value": "0",
+					"$type": "dimension"
+				}
 			},
-			"border-width": {
-				"$value": "0",
-				"$type": "dimension"
-			},
-			"backdrop-filter": {
+			"backgroundBlur": {
 				"$value": "none",
 				"$type": "dimension"
 			},
@@ -513,37 +538,41 @@
 				"$value": "none",
 				"$type": "string"
 			},
-			"transition-duration": {
-				"$value": "150ms",
-				"$type": "duration"
-			},
-			"transition-timing-function": {
-				"$value": "ease-out",
-				"$type": "cubicBezier"
+			"transition": {
+				"duration": {
+					"$value": "150ms",
+					"$type": "duration"
+				},
+				"timingFunction": {
+					"$value": "ease-out",
+					"$type": "cubicBezier"
+				}
 			},
 			"gradient": {
 				"$value": "none",
 				"$type": "gradient"
 			},
-			"font-family": {
-				"$value": "{font.sans}",
-				"$type": "fontFamily"
-			},
-			"font-size": {
-				"$value": "0.875rem",
-				"$type": "dimension"
-			},
-			"font-weight": {
-				"$value": "500",
-				"$type": "fontWeight"
-			},
-			"letter-spacing": {
-				"$value": "0em",
-				"$type": "dimension"
-			},
-			"line-height": {
-				"$value": "1.5",
-				"$type": "number"
+			"typography": {
+				"fontFamily": {
+					"$value": "{font.sans}",
+					"$type": "fontFamily"
+				},
+				"fontSize": {
+					"$value": "0.875rem",
+					"$type": "dimension"
+				},
+				"fontWeight": {
+					"$value": "500",
+					"$type": "fontWeight"
+				},
+				"letterSpacing": {
+					"$value": "0em",
+					"$type": "dimension"
+				},
+				"lineHeight": {
+					"$value": "1.5",
+					"$type": "number"
+				}
 			},
 			"background-image": {
 				"$value": "none",
@@ -564,21 +593,21 @@
 		},
 		"flat-glow-hover": {
 			"$description": "flat-glow hover overrides",
-			"background-color": {
+			"backgroundColor": {
 				"$value": "oklch(0.323 0.065 180)",
 				"$type": "color"
 			}
 		},
 		"flat-glow-active": {
 			"$description": "flat-glow active overrides",
-			"background-color": {
+			"backgroundColor": {
 				"$value": "oklch(0.285 0.055 180)",
 				"$type": "color"
 			}
 		},
 		"flat-glow-disabled": {
 			"$description": "flat-glow disabled overrides",
-			"background-color": {
+			"backgroundColor": {
 				"$value": "oklch(0.259 0.03 180)",
 				"$type": "color"
 			},
@@ -592,15 +621,15 @@
 			}
 		},
 		"flat-muted": {
-			"background-color": {
+			"backgroundColor": {
 				"$value": "oklch(0.259 0.03 220)",
 				"$type": "color"
 			},
-			"border-radius": {
+			"borderRadius": {
 				"$value": "0.25rem",
 				"$type": "dimension"
 			},
-			"box-shadow": {
+			"shadow": {
 				"$value": "none",
 				"$type": "shadow"
 			},
@@ -608,15 +637,17 @@
 				"$value": "oklch(0.68 0.005 220)",
 				"$type": "color"
 			},
-			"border-color": {
-				"$value": "transparent",
-				"$type": "color"
+			"border": {
+				"color": {
+					"$value": "transparent",
+					"$type": "color"
+				},
+				"width": {
+					"$value": "0",
+					"$type": "dimension"
+				}
 			},
-			"border-width": {
-				"$value": "0",
-				"$type": "dimension"
-			},
-			"backdrop-filter": {
+			"backgroundBlur": {
 				"$value": "none",
 				"$type": "dimension"
 			},
@@ -628,37 +659,41 @@
 				"$value": "none",
 				"$type": "string"
 			},
-			"transition-duration": {
-				"$value": "80ms",
-				"$type": "duration"
-			},
-			"transition-timing-function": {
-				"$value": "ease-out",
-				"$type": "cubicBezier"
+			"transition": {
+				"duration": {
+					"$value": "80ms",
+					"$type": "duration"
+				},
+				"timingFunction": {
+					"$value": "ease-out",
+					"$type": "cubicBezier"
+				}
 			},
 			"gradient": {
 				"$value": "none",
 				"$type": "gradient"
 			},
-			"font-family": {
-				"$value": "{font.sans}",
-				"$type": "fontFamily"
-			},
-			"font-size": {
-				"$value": "0.875rem",
-				"$type": "dimension"
-			},
-			"font-weight": {
-				"$value": "400",
-				"$type": "fontWeight"
-			},
-			"letter-spacing": {
-				"$value": "0em",
-				"$type": "dimension"
-			},
-			"line-height": {
-				"$value": "1.5",
-				"$type": "number"
+			"typography": {
+				"fontFamily": {
+					"$value": "{font.sans}",
+					"$type": "fontFamily"
+				},
+				"fontSize": {
+					"$value": "0.875rem",
+					"$type": "dimension"
+				},
+				"fontWeight": {
+					"$value": "400",
+					"$type": "fontWeight"
+				},
+				"letterSpacing": {
+					"$value": "0em",
+					"$type": "dimension"
+				},
+				"lineHeight": {
+					"$value": "1.5",
+					"$type": "number"
+				}
 			},
 			"background-image": {
 				"$value": "none",
@@ -679,7 +714,7 @@
 		},
 		"flat-muted-hover": {
 			"$description": "flat-muted hover overrides",
-			"background-color": {
+			"backgroundColor": {
 				"$value": "oklch(0.272 0.03 220)",
 				"$type": "color"
 			},
@@ -690,7 +725,7 @@
 		},
 		"flat-muted-active": {
 			"$description": "flat-muted active overrides",
-			"background-color": {
+			"backgroundColor": {
 				"$value": "oklch(0.247 0.03 220)",
 				"$type": "color"
 			},
@@ -701,7 +736,7 @@
 		},
 		"flat-muted-disabled": {
 			"$description": "flat-muted disabled overrides",
-			"background-color": {
+			"backgroundColor": {
 				"$value": "oklch(0.24 0.03 220)",
 				"$type": "color"
 			},

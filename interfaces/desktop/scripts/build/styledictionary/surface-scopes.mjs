@@ -16,7 +16,7 @@
 
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { CONCERN_AXES, MOTION_AXES } from './kind-css.mjs';
+import { CONCERN_AXES, cssPropertyOf, MOTION_AXES, propertiesIn } from './kind-css.mjs';
 
 const EXT = 'com.coldlight';
 const SOURCES = join(import.meta.dirname, '../../../src/lib/design/tokens/src/presets');
@@ -47,7 +47,7 @@ export function readFamilies(dir = SOURCES) {
 			if (!meta || !SURFACE_ROLES.includes(meta.variant)) continue;
 			roles[meta.variant] = id;
 			names.add(meta.family);
-			axesOf[id] = Object.keys(group).filter((k) => !k.startsWith('$') && ROLE_AXES.has(k));
+			axesOf[id] = propertiesIn(group, `${file}: preset ${id}`).filter((property) => ROLE_AXES.has(property));
 		}
 		if (names.size === 0) continue;
 		if (names.size > 1) throw new Error(`${file}: one family per file, found ${[...names].join(', ')}`);
@@ -85,10 +85,10 @@ export function surfaceScopesCss(dictionary, families, surfaceDefault) {
 		const decls = [];
 		for (const role of SURFACE_ROLES) {
 			const id = roles[role];
-			const axes = everything.filter((t) => t.path.length === 3 && t.path[0] === 'preset' && t.path[1] === id);
+			const axes = everything.filter((t) => t.path[0] === 'preset' && t.path[1] === id);
 			if (axes.length === 0) throw new Error(`${family}: preset ${id} has no tokens`);
 			for (const token of axes) {
-				const axis = token.path[2];
+				const axis = cssPropertyOf(token.path.slice(2), token.path.join('.'));
 				if (!ROLE_AXES.has(axis)) continue;
 				decls.push(`\t\t--surface-role-${role}-${axis}: var(--${nameByPath.get(token.path.join('.'))});`);
 			}

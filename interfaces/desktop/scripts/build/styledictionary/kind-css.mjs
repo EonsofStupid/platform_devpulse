@@ -24,12 +24,22 @@
  *                                        that part in a state (e.g. a menu item on hover); the same
  *                                        custom properties, set under the state's selector
  *
- * Token names are CSS property names; `gradient` means `background-image`.
+ * Token names are the 11 axes (ADR-001, plan 0006 M1): `<axis>`, or
+ * `<axis>.<sub-value>` for a composite axis changed in part (`border.color`,
+ * `typography.fontSize`), plus the component's own `box` (base, size and part
+ * only). `AXES` and `BOX` map each to the CSS property it writes; CSS names
+ * appear only in the output. `gradient` means `background-image`.
  * Each becomes the kind's custom property `--<kind>-<property>`, set by its
  * section's selector, and one rule on the kind reads them into the CSS
  * properties. Later sections win: base < variant < size < tone < state. A
  * value that references another token becomes `var(--that-token)`, so
  * semantic and theme layers keep flowing through.
+ *
+ * `PENDING` names the CSS-named keys still in the files that are not axes:
+ * focus outlines, cursor, pointer events, one-sided borders, physical
+ * padding/margin and overflow move to the cross-cutting rules, border sides,
+ * `box` and layout classes in plan 0006 A2b; the presets' `background-image` / `background-alpha` serve
+ * only the inline chain and retire with it (§0s.9). Any other key throws.
  *
  * A family role carries every preset axis. What a variant inherits from one
  * through `$extends` is filtered by the kind's `accepts` (render-base.css's
@@ -80,7 +90,130 @@ function interactiveRules(sel) {
 	];
 }
 
+/** The 11 axes (ADR-001): the CSS property each writes, or each sub-value's for a composite axis. */
+export const AXES = {
+	backgroundColor: 'background-color',
+	backgroundBlur: 'backdrop-filter',
+	shadow: 'box-shadow',
+	border: { color: 'border-color', width: 'border-width', style: 'border-style' },
+	animation: 'animation',
+	transition: { duration: 'transition-duration', delay: 'transition-delay', timingFunction: 'transition-timing-function' },
+	typography: {
+		fontFamily: 'font-family',
+		fontSize: 'font-size',
+		fontWeight: 'font-weight',
+		letterSpacing: 'letter-spacing',
+		lineHeight: 'line-height',
+	},
+	gradient: 'gradient',
+	color: 'color',
+	borderRadius: 'border-radius',
+	opacity: 'opacity',
+};
+
+/** A composite axis given whole (a full DTCG value, not one sub-value) writes its CSS shorthand. */
+export const SHORTHANDS = { border: 'border', transition: 'transition' };
+
+/** The component's own box (plan 0006 M3): not an axis; base, size and part only. */
+export const BOX = {
+	height: 'height',
+	minHeight: 'min-height',
+	minWidth: 'min-width',
+	paddingInline: 'padding-inline',
+	paddingBlock: 'padding-block',
+	gap: 'gap',
+	marginBlock: 'margin-block',
+	marginInlineStart: 'margin-inline-start',
+};
+
+/** CSS-named keys not yet moved to their home (see the file header). */
+export const PENDING = new Set([
+	'outline-style',
+	'outline-width',
+	'outline-color',
+	'outline-offset',
+	'cursor',
+	'pointer-events',
+	'border-top',
+	'border-bottom',
+	'border-left-width',
+	'border-left-color',
+	'padding',
+	'padding-bottom',
+	'margin',
+	'overflow',
+	'overflow-wrap',
+	'background-image',
+	'background-alpha',
+]);
+
+const BOX_SECTIONS = new Set(['base', 'size', 'part']);
+
+/**
+ * The CSS property a token's property path writes: `[axis]`, `[axis, sub-value]`,
+ * `['box', key]` or a `PENDING` key. Anything else throws.
+ * @param {string[]} prop the path below the section (and its name, part or state)
+ * @param {string} at where, for the error
+ */
+export function cssPropertyOf(prop, at) {
+	const [head, sub, ...rest] = prop;
+	const fail = (why) => {
+		throw new Error(`${at}: "${prop.join('.')}" ${why}`);
+	};
+	if (prop.length === 0) fail('has no property: a token sits under its section name, as <axis> or <axis>.<sub-value>');
+	if (rest.length > 0) fail('is nested too deep (an axis, or axis.sub-value)');
+	if (head === 'box') {
+		if (sub !== undefined && Object.hasOwn(BOX, sub)) return BOX[sub];
+		fail(`is not a box key (${Object.keys(BOX).join(', ')})`);
+	}
+	if (Object.hasOwn(AXES, head)) {
+		const axis = AXES[head];
+		if (typeof axis === 'string') {
+			if (sub === undefined) return axis;
+			fail(`is not an axis path (${head} has no sub-values)`);
+		}
+		if (sub === undefined && Object.hasOwn(SHORTHANDS, head)) return SHORTHANDS[head];
+		if (sub !== undefined && Object.hasOwn(axis, sub)) return axis[sub];
+		fail(`is not an axis path (${head} takes ${Object.keys(axis).join(', ')})`);
+	}
+	if (sub === undefined && PENDING.has(head)) return head;
+	return fail(`is not one of the 11 axes (${Object.keys(AXES).join(', ')}) or box`);
+}
+
+const isTokenNode = (node) => node !== null && typeof node === 'object' && '$value' in node;
+
+/** Each token below `node` as its property path, in file order. */
+function propertyPaths(node, base = []) {
+	const out = [];
+	for (const key of Object.keys(node ?? {})) {
+		if (key.startsWith('$')) continue;
+		const child = node[key];
+		if (isTokenNode(child)) out.push([...base, key]);
+		else if (child !== null && typeof child === 'object') out.push(...propertyPaths(child, [...base, key]));
+	}
+	return out;
+}
+
+/** The CSS properties a group of axis tokens writes, in file order. */
+export const propertiesIn = (node, at) => propertyPaths(node).map((prop) => cssPropertyOf(prop, at));
+
 const keys = (node) => Object.keys(node ?? {}).filter((k) => !k.startsWith('$'));
+
+/**
+ * Where a kind token sits: its section, and for variant/size/tone/state its
+ * name; for a part its slot and, under the part, `tone` / `state` and their
+ * name; then its property path.
+ */
+function locate(path) {
+	const [, section] = path;
+	if (section === 'base') return { section, prop: path.slice(2) };
+	if (section === 'part') {
+		const slot = path[2];
+		if (path[3] === 'tone' || path[3] === 'state') return { section, slot, within: path[3], name: path[4], prop: path.slice(5) };
+		return { section, slot, prop: path.slice(3) };
+	}
+	return { section, name: path[2], prop: path.slice(3) };
+}
 
 /**
  * A predicate for the tokens of the kind files' own groups. Path-based: a
@@ -123,23 +256,13 @@ function cssValue(token, nameByPath) {
 
 /** The selector a section's token is set under. */
 function selectorOf(sel, kind, token, attribute = 'data-kind') {
-	const [, section, name] = token.path;
+	const { section, slot, within, name } = locate(token.path);
 	if (section === 'part') {
-		const part = `[${attribute}="${kind}"][data-slot="${name}"]`;
-		if (token.path.length === 4) return part;
-		if (token.path.length === 6 && token.path[3] === 'tone') return `${part}[data-tone="${token.path[4]}"]`;
-		if (token.path.length === 6 && token.path[3] === 'state') {
-			const state = token.path[4];
-			if (!(state in STATE_SELECTORS)) throw new Error(`${kind}: unknown state "${state}" on part "${name}"`);
-			return `${part}${STATE_SELECTORS[state]}`;
-		}
-		throw new Error(
-			`${token.path.join('.')}: a part token sits at <kind>.part.<slot>.<property>, <kind>.part.<slot>.tone.<name>.<property> or <kind>.part.<slot>.state.<state>.<property>`,
-		);
-	}
-	const expected = section === 'base' ? 3 : 4;
-	if (token.path.length !== expected) {
-		throw new Error(`${token.path.join('.')}: a ${section} token sits at <kind>.${section}${section === 'base' ? '' : '.<name>'}.<property>`);
+		const part = `[${attribute}="${kind}"][data-slot="${slot}"]`;
+		if (within === undefined) return part;
+		if (within === 'tone') return `${part}[data-tone="${name}"]`;
+		if (!(name in STATE_SELECTORS)) throw new Error(`${kind}: unknown state "${name}" on part "${slot}"`);
+		return `${part}${STATE_SELECTORS[name]}`;
 	}
 	if (section === 'base') return sel;
 	if (section === 'state') {
@@ -148,6 +271,9 @@ function selectorOf(sel, kind, token, attribute = 'data-kind') {
 	}
 	return `${sel}[data-${section}="${name}"]`;
 }
+
+/** The CSS property a kind token writes. */
+const propertyOfToken = (token) => cssPropertyOf(locate(token.path).prop, token.path.join('.'));
 
 /**
  * What a variant that names a role reads from the family scope: each accepted
@@ -161,9 +287,9 @@ function roleReads(kind, group, name, accepted, scope) {
 		throw new Error(`${kind}.variant.${name}: unknown role "${role}" (roles: ${scope?.roles?.join(', ') ?? 'none'})`);
 	}
 	const own = new Set([
-		...keys(group.base),
-		...keys(group.size).flatMap((size) => keys(group.size[size])),
-		...keys(group.variant[name]),
+		...propertiesIn(group.base, `${kind}.base`),
+		...keys(group.size).flatMap((size) => propertiesIn(group.size[size], `${kind}.size.${size}`)),
+		...propertiesIn(group.variant[name], `${kind}.variant.${name}`),
 	]);
 	return scope.axes.filter((axis) => accepted.has(axis) && !own.has(axis)).map((axis) => [axis, `var(--surface-role-${role}-${axis})`]);
 }
@@ -197,7 +323,7 @@ export function kindCss(dictionary, kind, meta, group, scope) {
 
 	const tokens = dictionary.allTokens.filter((t) => t.path[0] === kind && SECTIONS.includes(t.path[1]));
 	const emit = (token) => {
-		const property = token.path.at(-1);
+		const property = propertyOfToken(token);
 		// Inherited from a family role and outside the kind's concerns.
 		if (!accepted.has(property) && !declares(group, token.path.slice(1))) return;
 		set(selectorOf(sel, kind, token, attribute), property, cssValue(token, nameByPath));
@@ -220,7 +346,7 @@ export function kindCss(dictionary, kind, meta, group, scope) {
 			for (const token of ordered) {
 				const selector = selectorOf(sel, kind, token, attribute);
 				const slot = token.path[2];
-				const property = token.path.at(-1);
+				const property = propertyOfToken(token);
 				const custom = `--${kind}-${slot}-${property}`;
 				const value = cssValue(token, nameByPath);
 				const target = PROPERTY_ALIAS[property] ?? property;
@@ -266,29 +392,54 @@ export function kindCss(dictionary, kind, meta, group, scope) {
 /**
  * A kind file's group and metadata, read straight from the source; null when
  * the file has no top group named after its kind (not in the kind-file shape).
- * Invalid JSON, an unknown section and an unknown state throw.
+ * Invalid JSON, a section out of order or unknown, an unknown state, a key
+ * that is not an axis, and `box` outside base, size and part throw.
  */
 export function readKindFile(path, kind) {
 	const json = JSON.parse(readFileSync(path, 'utf-8'));
 	const group = json[kind];
 	if (!group) return null;
-	for (const section of keys(group)) {
+	const sections = keys(group);
+	for (const section of sections) {
 		if (!SECTIONS.includes(section)) {
 			throw new Error(`${path}: unknown section "${section}" (sections: ${SECTIONS.join(', ')})`);
 		}
 	}
+	const order = sections.map((s) => SECTIONS.indexOf(s));
+	if (order.some((index, i) => i > 0 && index < order[i - 1])) {
+		throw new Error(`${path}: sections out of order [${sections.join(', ')}] (order: ${SECTIONS.join(', ')})`);
+	}
 	for (const state of keys(group.state)) {
 		if (!(state in STATE_SELECTORS)) throw new Error(`${path}: unknown state "${state}"`);
 	}
-	for (const slot of keys(group.part)) {
-		for (const key of keys(group.part[slot])) {
-			const node = group.part[slot][key];
-			if (key !== 'tone' && key !== 'state' && !(node && typeof node === 'object' && '$value' in node)) {
-				throw new Error(`${path}: part "${slot}": unknown group "${key}" (a part holds properties, "tone" and "state")`);
+	/**
+	 * Every key under `node` is a token on an axis or pending key, or a group of
+	 * sub-value tokens: a composite axis, or box where allowed.
+	 */
+	const check = (node, section, at) => {
+		for (const key of keys(node)) {
+			const child = node[key];
+			if (isTokenNode(child)) continue;
+			const composite = key === 'box' || (Object.hasOwn(AXES, key) && typeof AXES[key] === 'object');
+			if (!composite) throw new Error(`${path}: ${at}: unknown group "${key}" (a composite axis or box)`);
+			if (key === 'box' && !BOX_SECTIONS.has(section)) throw new Error(`${path}: ${at}: box belongs in base, size or part`);
+			for (const sub of keys(child)) {
+				if (!isTokenNode(child[sub])) throw new Error(`${path}: ${at}.${key}.${sub}: a sub-value is a token`);
 			}
 		}
-		for (const state of keys(group.part[slot]?.state)) {
-			if (!(state in STATE_SELECTORS)) throw new Error(`${path}: part "${slot}": unknown state "${state}"`);
+		for (const prop of propertyPaths(node)) cssPropertyOf(prop, `${path}: ${at}`);
+	};
+	check(group.base, 'base', 'base');
+	for (const section of ['variant', 'size', 'tone', 'state']) {
+		for (const name of keys(group[section])) check(group[section][name], section, `${section}.${name}`);
+	}
+	for (const slot of keys(group.part)) {
+		const { tone, state, ...own } = group.part[slot];
+		check(own, 'part', `part.${slot}`);
+		for (const name of keys(tone)) check(tone[name], 'part', `part.${slot}.tone.${name}`);
+		for (const name of keys(state)) {
+			if (!(name in STATE_SELECTORS)) throw new Error(`${path}: part "${slot}": unknown state "${name}"`);
+			check(state[name], 'part', `part.${slot}.state.${name}`);
 		}
 	}
 	return { group, meta: group.$extensions?.[EXT] ?? {} };

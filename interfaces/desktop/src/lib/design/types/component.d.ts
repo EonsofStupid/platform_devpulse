@@ -2956,1077 +2956,1351 @@ export type PresetCSSVar =
 
 export type PresetRecord = {
 	"chat-bubble-user": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"chat-bubble-ai-developer": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"chat-bubble-ai-planning": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"chat-bubble-ai-image": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"chat-bubble-ai-general": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"chat-bubble-system": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"chat-mode-pill-active": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"chat-mode-pill-idle": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"chat-decision-card": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"chat-voice-orb-idle": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"chat-voice-orb-listening": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"chat-cortex-node": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"chat-session-row-active": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"chat-frame-shell": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"chrome-elevated": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"chrome-elevated-hover": {
-		"background-color": string;
+		backgroundColor: string;
 		gradient: string;
-		"box-shadow": string;
-		"border-color": string;
+		shadow: string;
+		border: {
+			color: string;
+		};
 	};
 	"chrome-elevated-active": {
-		"background-color": string;
+		backgroundColor: string;
 		gradient: string;
-		"box-shadow": string;
+		shadow: string;
 	};
 	"chrome-elevated-disabled": {
-		"background-color": string;
+		backgroundColor: string;
 		opacity: string;
 		gradient: string;
-		"border-color": string;
+		border: {
+			color: string;
+		};
 		animation: string;
 	};
 	"chrome-deep": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"chrome-deep-hover": {
-		"background-color": string;
-		"box-shadow": string;
-		"border-color": string;
+		backgroundColor: string;
+		shadow: string;
+		border: {
+			color: string;
+		};
 	};
 	"chrome-deep-active": {
-		"background-color": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		shadow: string;
 	};
 	"chrome-deep-disabled": {
-		"background-color": string;
+		backgroundColor: string;
 		opacity: string;
 		gradient: string;
-		"border-color": string;
+		border: {
+			color: string;
+		};
 	};
 	"chrome-minimal": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"chrome-minimal-hover": {
-		"background-color": string;
-		"box-shadow": string;
-		"border-color": string;
+		backgroundColor: string;
+		shadow: string;
+		border: {
+			color: string;
+		};
 	};
 	"chrome-minimal-active": {
-		"background-color": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		shadow: string;
 	};
 	"chrome-minimal-disabled": {
-		"background-color": string;
+		backgroundColor: string;
 		color: string;
 		opacity: string;
-		"border-color": string;
+		border: {
+			color: string;
+		};
 	};
 	"chrome-solid": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"chrome-solid-hover": {
-		"background-color": string;
-		"box-shadow": string;
-		"border-color": string;
+		backgroundColor: string;
+		shadow: string;
+		border: {
+			color: string;
+		};
 	};
 	"chrome-solid-active": {
-		"background-color": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		shadow: string;
 	};
 	"chrome-solid-disabled": {
-		"background-color": string;
+		backgroundColor: string;
 		color: string;
 		opacity: string;
-		"border-color": string;
+		border: {
+			color: string;
+		};
 	};
 	"chrome-glow": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"chrome-glow-hover": {
-		"background-color": string;
-		"box-shadow": string;
-		"border-color": string;
+		backgroundColor: string;
+		shadow: string;
+		border: {
+			color: string;
+		};
 	};
 	"chrome-glow-active": {
-		"background-color": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		shadow: string;
 	};
 	"chrome-glow-disabled": {
-		"background-color": string;
+		backgroundColor: string;
 		opacity: string;
 		gradient: string;
-		"border-color": string;
+		border: {
+			color: string;
+		};
 		animation: string;
 	};
 	"chrome-muted": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"chrome-muted-hover": {
-		"background-color": string;
+		backgroundColor: string;
 		opacity: string;
-		"border-color": string;
+		border: {
+			color: string;
+		};
 	};
 	"chrome-muted-active": {
-		"background-color": string;
+		backgroundColor: string;
 		opacity: string;
 	};
 	"chrome-muted-disabled": {
-		"background-color": string;
+		backgroundColor: string;
 		color: string;
 		opacity: string;
 	};
 	"flat-elevated": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"flat-elevated-hover": {
-		"background-color": string;
+		backgroundColor: string;
 	};
 	"flat-elevated-active": {
-		"background-color": string;
+		backgroundColor: string;
 	};
 	"flat-elevated-disabled": {
-		"background-color": string;
+		backgroundColor: string;
 		color: string;
 		opacity: string;
 	};
 	"flat-deep": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"flat-deep-hover": {
-		"background-color": string;
+		backgroundColor: string;
 	};
 	"flat-deep-active": {
-		"background-color": string;
+		backgroundColor: string;
 	};
 	"flat-deep-disabled": {
-		"background-color": string;
+		backgroundColor: string;
 		color: string;
 		opacity: string;
 	};
 	"flat-minimal": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"flat-minimal-hover": {
-		"background-color": string;
+		backgroundColor: string;
 	};
 	"flat-minimal-active": {
-		"background-color": string;
+		backgroundColor: string;
 	};
 	"flat-minimal-disabled": {
 		color: string;
 		opacity: string;
 	};
 	"flat-solid": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"flat-solid-hover": {
-		"background-color": string;
-		"border-color": string;
+		backgroundColor: string;
+		border: {
+			color: string;
+		};
 	};
 	"flat-solid-active": {
-		"background-color": string;
+		backgroundColor: string;
 	};
 	"flat-solid-disabled": {
-		"background-color": string;
+		backgroundColor: string;
 		color: string;
 		opacity: string;
-		"border-color": string;
+		border: {
+			color: string;
+		};
 	};
 	"flat-glow": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"flat-glow-hover": {
-		"background-color": string;
+		backgroundColor: string;
 	};
 	"flat-glow-active": {
-		"background-color": string;
+		backgroundColor: string;
 	};
 	"flat-glow-disabled": {
-		"background-color": string;
+		backgroundColor: string;
 		color: string;
 		opacity: string;
 	};
 	"flat-muted": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"flat-muted-hover": {
-		"background-color": string;
+		backgroundColor: string;
 		opacity: string;
 	};
 	"flat-muted-active": {
-		"background-color": string;
+		backgroundColor: string;
 		opacity: string;
 	};
 	"flat-muted-disabled": {
-		"background-color": string;
+		backgroundColor: string;
 		color: string;
 		opacity: string;
 	};
 	"glass-elevated": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"glass-elevated-hover": {
-		"background-color": string;
-		"box-shadow": string;
-		"border-color": string;
+		backgroundColor: string;
+		shadow: string;
+		border: {
+			color: string;
+		};
 	};
 	"glass-elevated-active": {
-		"background-color": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		shadow: string;
 	};
 	"glass-elevated-disabled": {
-		"background-color": string;
+		backgroundColor: string;
 		opacity: string;
-		"border-color": string;
+		border: {
+			color: string;
+		};
 		animation: string;
 	};
 	"glass-deep": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"glass-deep-hover": {
-		"background-color": string;
-		"box-shadow": string;
-		"border-color": string;
+		backgroundColor: string;
+		shadow: string;
+		border: {
+			color: string;
+		};
 	};
 	"glass-deep-active": {
-		"background-color": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		shadow: string;
 	};
 	"glass-deep-disabled": {
-		"background-color": string;
+		backgroundColor: string;
 		opacity: string;
-		"border-color": string;
+		border: {
+			color: string;
+		};
 	};
 	"glass-minimal": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"glass-minimal-hover": {
-		"background-color": string;
-		"border-color": string;
+		backgroundColor: string;
+		border: {
+			color: string;
+		};
 	};
 	"glass-minimal-active": {
-		"background-color": string;
+		backgroundColor: string;
 	};
 	"glass-minimal-disabled": {
-		"background-color": string;
+		backgroundColor: string;
 		color: string;
 		opacity: string;
 	};
 	"glass-solid": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"glass-solid-hover": {
-		"background-color": string;
-		"box-shadow": string;
-		"border-color": string;
+		backgroundColor: string;
+		shadow: string;
+		border: {
+			color: string;
+		};
 	};
 	"glass-solid-active": {
-		"background-color": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		shadow: string;
 	};
 	"glass-solid-disabled": {
-		"background-color": string;
+		backgroundColor: string;
 		opacity: string;
-		"border-color": string;
+		border: {
+			color: string;
+		};
 	};
 	"glass-glow": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"glass-glow-hover": {
-		"background-color": string;
-		"box-shadow": string;
-		"border-color": string;
+		backgroundColor: string;
+		shadow: string;
+		border: {
+			color: string;
+		};
 	};
 	"glass-glow-active": {
-		"background-color": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		shadow: string;
 	};
 	"glass-glow-disabled": {
-		"background-color": string;
+		backgroundColor: string;
 		opacity: string;
-		"border-color": string;
+		border: {
+			color: string;
+		};
 		animation: string;
 	};
 	"glass-muted": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"glass-muted-hover": {
-		"background-color": string;
+		backgroundColor: string;
 		opacity: string;
-		"border-color": string;
+		border: {
+			color: string;
+		};
 	};
 	"glass-muted-active": {
-		"background-color": string;
+		backgroundColor: string;
 		opacity: string;
 	};
 	"glass-muted-disabled": {
-		"background-color": string;
+		backgroundColor: string;
 		color: string;
 		opacity: string;
 	};
 	"neuro-elevated": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"neuro-elevated-hover": {
-		"box-shadow": string;
-		"border-color": string;
+		shadow: string;
+		border: {
+			color: string;
+		};
 	};
 	"neuro-elevated-active": {
-		"background-color": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		shadow: string;
 	};
 	"neuro-elevated-disabled": {
 		color: string;
 		opacity: string;
 	};
 	"neuro-deep": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"neuro-deep-hover": {
-		"background-color": string;
+		backgroundColor: string;
 	};
 	"neuro-deep-active": {
-		"background-color": string;
+		backgroundColor: string;
 	};
 	"neuro-deep-disabled": {
 		color: string;
 		opacity: string;
 	};
 	"neuro-minimal": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"neuro-minimal-hover": {
-		"background-color": string;
+		backgroundColor: string;
 	};
 	"neuro-minimal-active": {
-		"background-color": string;
+		backgroundColor: string;
 	};
 	"neuro-minimal-disabled": {
 		color: string;
 		opacity: string;
 	};
 	"neuro-solid": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"neuro-solid-hover": {
-		"box-shadow": string;
+		shadow: string;
 	};
 	"neuro-solid-active": {
-		"background-color": string;
+		backgroundColor: string;
 	};
 	"neuro-solid-disabled": {
 		color: string;
 		opacity: string;
 	};
 	"neuro-glow": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"neuro-glow-hover": {
-		"box-shadow": string;
-		"border-color": string;
+		shadow: string;
+		border: {
+			color: string;
+		};
 	};
 	"neuro-glow-active": {
-		"background-color": string;
-		"border-color": string;
+		backgroundColor: string;
+		border: {
+			color: string;
+		};
 	};
 	"neuro-glow-disabled": {
 		color: string;
@@ -4034,28 +4308,34 @@ export type PresetRecord = {
 		animation: string;
 	};
 	"neuro-muted": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"neuro-muted-hover": {
-		"background-color": string;
+		backgroundColor: string;
 		opacity: string;
 	};
 	"neuro-muted-disabled": {
@@ -4063,34 +4343,42 @@ export type PresetRecord = {
 		opacity: string;
 	};
 	"retro-elevated": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"retro-elevated-hover": {
-		"background-color": string;
-		"box-shadow": string;
-		"border-color": string;
+		backgroundColor: string;
+		shadow: string;
+		border: {
+			color: string;
+		};
 	};
 	"retro-elevated-active": {
-		"background-color": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		shadow: string;
 	};
 	"retro-elevated-disabled": {
 		color: string;
@@ -4098,32 +4386,40 @@ export type PresetRecord = {
 		animation: string;
 	};
 	"retro-deep": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"retro-deep-hover": {
 		color: string;
-		"border-color": string;
+		border: {
+			color: string;
+		};
 	};
 	"retro-deep-active": {
-		"background-color": string;
+		backgroundColor: string;
 	};
 	"retro-deep-disabled": {
 		color: string;
@@ -4131,98 +4427,120 @@ export type PresetRecord = {
 		animation: string;
 	};
 	"retro-minimal": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"retro-minimal-hover": {
-		"background-color": string;
-		"border-color": string;
+		backgroundColor: string;
+		border: {
+			color: string;
+		};
 	};
 	"retro-minimal-active": {
-		"background-color": string;
+		backgroundColor: string;
 	};
 	"retro-minimal-disabled": {
 		color: string;
 		opacity: string;
 	};
 	"retro-solid": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"retro-solid-hover": {
-		"background-color": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		shadow: string;
 	};
 	"retro-solid-active": {
-		"background-color": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		shadow: string;
 	};
 	"retro-solid-disabled": {
-		"background-color": string;
+		backgroundColor: string;
 		opacity: string;
 	};
 	"retro-glow": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"retro-glow-hover": {
 		color: string;
-		"box-shadow": string;
-		"border-color": string;
+		shadow: string;
+		border: {
+			color: string;
+		};
 	};
 	"retro-glow-active": {
-		"background-color": string;
+		backgroundColor: string;
 	};
 	"retro-glow-disabled": {
 		color: string;
@@ -4230,23 +4548,29 @@ export type PresetRecord = {
 		animation: string;
 	};
 	"retro-muted": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
@@ -4259,223 +4583,293 @@ export type PresetRecord = {
 		opacity: string;
 	};
 	"stark-elevated": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"stark-elevated-hover": {
-		"background-color": string;
-		"box-shadow": string;
-		"border-color": string;
+		backgroundColor: string;
+		shadow: string;
+		border: {
+			color: string;
+		};
 	};
 	"stark-elevated-active": {
-		"background-color": string;
-		"box-shadow": string;
-		"border-color": string;
+		backgroundColor: string;
+		shadow: string;
+		border: {
+			color: string;
+		};
 	};
 	"stark-elevated-disabled": {
-		"background-color": string;
+		backgroundColor: string;
 		color: string;
 		opacity: string;
-		"border-color": string;
+		border: {
+			color: string;
+		};
 	};
 	"stark-deep": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"stark-deep-hover": {
-		"background-color": string;
-		"box-shadow": string;
-		"border-color": string;
+		backgroundColor: string;
+		shadow: string;
+		border: {
+			color: string;
+		};
 	};
 	"stark-deep-active": {
-		"background-color": string;
-		"box-shadow": string;
-		"border-color": string;
+		backgroundColor: string;
+		shadow: string;
+		border: {
+			color: string;
+		};
 	};
 	"stark-deep-disabled": {
-		"background-color": string;
+		backgroundColor: string;
 		color: string;
 		opacity: string;
-		"border-color": string;
+		border: {
+			color: string;
+		};
 	};
 	"stark-minimal": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"stark-minimal-hover": {
-		"background-color": string;
-		"border-color": string;
+		backgroundColor: string;
+		border: {
+			color: string;
+		};
 	};
 	"stark-minimal-active": {
-		"background-color": string;
-		"border-color": string;
+		backgroundColor: string;
+		border: {
+			color: string;
+		};
 	};
 	"stark-minimal-disabled": {
-		"background-color": string;
+		backgroundColor: string;
 		color: string;
 		opacity: string;
-		"border-color": string;
+		border: {
+			color: string;
+		};
 	};
 	"stark-solid": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"stark-solid-hover": {
-		"background-color": string;
-		"box-shadow": string;
-		"border-color": string;
+		backgroundColor: string;
+		shadow: string;
+		border: {
+			color: string;
+		};
 	};
 	"stark-solid-active": {
-		"background-color": string;
-		"box-shadow": string;
-		"border-color": string;
+		backgroundColor: string;
+		shadow: string;
+		border: {
+			color: string;
+		};
 	};
 	"stark-solid-disabled": {
-		"background-color": string;
+		backgroundColor: string;
 		color: string;
 		opacity: string;
-		"border-color": string;
+		border: {
+			color: string;
+		};
 	};
 	"stark-glow": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"stark-glow-hover": {
-		"background-color": string;
-		"box-shadow": string;
-		"border-color": string;
+		backgroundColor: string;
+		shadow: string;
+		border: {
+			color: string;
+		};
 	};
 	"stark-glow-active": {
-		"background-color": string;
-		"box-shadow": string;
-		"border-color": string;
+		backgroundColor: string;
+		shadow: string;
+		border: {
+			color: string;
+		};
 	};
 	"stark-glow-disabled": {
-		"background-color": string;
+		backgroundColor: string;
 		color: string;
 		opacity: string;
-		"border-color": string;
+		border: {
+			color: string;
+		};
 		animation: string;
 	};
 	"stark-muted": {
-		"background-color": string;
-		"border-radius": string;
-		"box-shadow": string;
+		backgroundColor: string;
+		borderRadius: string;
+		shadow: string;
 		color: string;
-		"border-color": string;
-		"border-width": string;
-		"backdrop-filter": string;
+		border: {
+			color: string;
+			width: string;
+		};
+		backgroundBlur: string;
 		opacity: string;
 		animation: string;
-		"transition-duration": string;
-		"transition-timing-function": string;
+		transition: {
+			duration: string;
+			timingFunction: string;
+		};
 		gradient: string;
-		"font-family": string;
-		"font-size": string;
-		"font-weight": string;
-		"letter-spacing": string;
-		"line-height": string;
+		typography: {
+			fontFamily: string;
+			fontSize: string;
+			fontWeight: string;
+			letterSpacing: string;
+			lineHeight: string;
+		};
 		"background-image": string;
 		"background-alpha": string;
 	};
 	"stark-muted-hover": {
-		"background-color": string;
+		backgroundColor: string;
 		opacity: string;
-		"border-color": string;
+		border: {
+			color: string;
+		};
 	};
 	"stark-muted-active": {
-		"background-color": string;
+		backgroundColor: string;
 		opacity: string;
 	};
 	"stark-muted-disabled": {
-		"background-color": string;
+		backgroundColor: string;
 		color: string;
 		opacity: string;
-		"border-color": string;
+		border: {
+			color: string;
+		};
 	};
 };

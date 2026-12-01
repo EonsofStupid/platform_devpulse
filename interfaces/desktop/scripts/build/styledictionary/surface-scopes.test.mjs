@@ -20,9 +20,9 @@ function presetsDir(files) {
 	return dir;
 }
 
-/** Preset tokens as Style Dictionary names them: preset-<id>-<axis>. */
+/** Preset tokens on their axis paths, named as Style Dictionary names them: preset-<id>-<css property>. */
 const presetTokens = (ids, axes) =>
-	ids.flatMap((id) => axes.map((axis) => ({ path: ['preset', id, axis], name: `preset-${id}-${axis}` })));
+	ids.flatMap((id) => axes.map(([path, css]) => ({ path: ['preset', id, ...path], name: `preset-${id}-${css}` })));
 
 test('families come from the preset files; a file naming no surface role is not one', () => {
 	const dir = presetsDir({
@@ -44,7 +44,7 @@ test('a family must define every role, for one family', () => {
 test('every role of every family carries the same axes', () => {
 	const withAxes = (family, extra = {}) => {
 		const file = familyFile(family);
-		for (const g of Object.values(file.preset)) Object.assign(g, { 'background-color': { $value: 'x' }, opacity: { $value: '1' } });
+		for (const g of Object.values(file.preset)) Object.assign(g, { backgroundColor: { $value: 'x' }, opacity: { $value: '1' } });
 		Object.assign(file.preset[`${family}-deep`], extra);
 		return file;
 	};
@@ -61,12 +61,18 @@ test('each family sets --surface-role-* to its presets; the default is also :roo
 		{ family: 'neuro', roles: Object.fromEntries(SURFACE_ROLES.map((r) => [r, `neuro-${r}`])) },
 	];
 	const ids = families.flatMap((f) => Object.values(f.roles));
-	const tokens = presetTokens(ids, ['background-color', 'background-alpha', 'opacity']);
+	const tokens = presetTokens(ids, [
+		[['backgroundColor'], 'background-color'],
+		[['border', 'color'], 'border-color'],
+		[['background-alpha'], 'background-alpha'],
+		[['opacity'], 'opacity'],
+	]);
 	const css = surfaceScopesCss({ allTokens: tokens, unfilteredAllTokens: tokens }, families, 'neuro');
 	assert.match(css, /^@layer tokens\.scopes \{\n\t:root,\n\t\[data-surface="neuro"\] \{/);
 	assert.ok(css.indexOf('[data-surface="glass"]') > css.indexOf(':root'), 'default first, so a glass root still wins');
 	assert.match(css, /--surface-role-deep-background-color: var\(--preset-glass-deep-background-color\);/);
 	assert.match(css, /--surface-role-muted-opacity: var\(--preset-neuro-muted-opacity\);/);
+	assert.match(css, /--surface-role-deep-border-color: var\(--preset-glass-deep-border-color\);/, 'a sub-value writes its CSS property');
 	assert.doesNotMatch(css, /background-alpha/, 'no concern takes it');
 });
 

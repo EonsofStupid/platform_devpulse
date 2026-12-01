@@ -78,14 +78,31 @@ feature (0s.7).
 
 **M3. The kind file.** Six sections, always in this order: `base`,
 `variant`, `size`, `tone`, `state`, `part`. Inside a section the only keys
-are the 11 axis names, plus one non-axis group, `box`, allowed only in
+are the 11 axis names, plus one non-axis group, `box`, allowed in `base`,
 `size` and `part`. `box` holds the component's own dimensions: `height`,
-`paddingInline`, `paddingBlock`, `gap` and `iconSize`. They come from
-dimension primitives. They are not page layout, so they are not Tailwind's.
-Every value is an alias. Composites are DTCG objects, never CSS strings. A
-`shadow` is a list of layers (depth, bevel, glow, per
+`minHeight`, `minWidth`, `paddingInline`, `paddingBlock`, `gap`,
+`marginBlock`, `marginInlineStart` (`iconSize` joins when a kind uses it).
+They come from dimension primitives. They are not page layout, so they are
+not Tailwind's. Every value is an alias. Composites are DTCG objects, never
+CSS strings. A `shadow` is a list of layers (depth, bevel, glow, per
 `scripts/docs/sprints/SPRINT-COLDLIGHT-PIPELINE.md:110`), written as one
 `box-shadow`.
+
+Owner rulings 2026-11-30 on the file shape:
+
+- **A partial change is a sub-value group,** named by DTCG's own sub-keys:
+  `"border": { "color": … }`, `"typography": { "fontSize": … }`,
+  `"transition": { "duration": … }`. A composite given whole writes its CSS
+  shorthand (`border`, `transition`).
+- **One-sided borders** keep the `border` axis and name their sides in
+  `$extensions["com.coldlight"].sides` (for example `["blockEnd"]`); the
+  generator writes `border-block-end`.
+- **Focus outlines, cursor and `pointer-events`** leave the kind files for
+  the cross-cutting rules: one focus ring, cursor from the interactive
+  behavior, and no `pointer-events: none`.
+
+`interfaces/desktop/scripts/build/styledictionary/kind-css.mjs` holds the
+tables (`AXES`, `SHORTHANDS`, `BOX`) and is the one source for them.
 
 **M4. Variant and tone:** §0s.2 unchanged. Actions keep `primary`,
 `secondary`, `ghost` and `danger` as variants. `tone` (Spectrum's six) is for
@@ -155,7 +172,10 @@ batch, checked by a command. Approval comes between phases.
 | # | Outcome | Files | Check |
 | --- | --- | --- | --- |
 | A1 | The rule sources state the model (K8 in part, K9) | this plan, `ADR-001-RENDER-FORGE.md`, `CLAUDE.md`, `.claude/CLAUDE.md`, `cl-primitive-verify/SKILL.md` | no rule source names 8 or 20 axes, `intent`, `preset` or inline `renderForge` as current |
-| A2 | Generator and validator on the model (K2): axis keys, `box`, attribute states in order, `:where()`, the M5 blocks, no fallbacks. The 20 kind files are converted in one batch (K1) | `kind-css.mjs`, `kind-coverage`, the conversion script, the global focus-ring token | `ds:tokens:check`; generated CSS for every kind the same as before except the named changes |
+| A2a | *Done 2026-11-30.* Every kind, feature and preset file is keyed by the 11 axes, sub-value groups and `box`. The generator reads them through `AXES` / `SHORTHANDS` / `BOX` and rejects any other key, a misplaced `box`, an unknown group and out-of-order sections. A preset's variables keep their CSS names (`--preset-<id>-<css property>`), which the family scopes and the inline chain read | `kind-css.mjs`, `surface-scopes.mjs`, `sd.config.mjs`, both tests; 20 kind files (both copies), 5 feature files, 7 presets, one batch | `ds:tokens:check`: every CSS output byte-identical (232, 0 changed); 33 token tests; `pnpm check` 0 errors in both packages |
+| A2b | Content to the model (K1, K2): the `PENDING` keys leave. One focus ring (`border.focus`, 2px, offset 2px) replaces 10 per-kind outlines and the undefined `--focus-ring` / `--focus-offset`. Cursor goes to the interactive rules. `pointer-events: none` is dropped. Six one-sided borders take `sides`. Physical padding and margin become `box`. `overflow` moves to layout classes. `:where()`; the M5 reduced-motion and forced-colors blocks | `kind-css.mjs`, its test, the focus-ring token, the kind files (one batch) | CSS diff limited to these rules; owner on screen: Switch, Toggle and Tree rings change from `currentColor` to `border.focus`, and menu items gain the ring |
+| A2c | Literals become aliases, composites become DTCG objects, and the validator turns strict on both. Needs A4's axis files first | the kind and preset files | `ds:tokens:check`; screenshots |
+| A2d | Attribute states (M6): the generator drops `:hover`, `:active`, `:focus-visible` and `data-state="checked"` once the behaviors emit the attributes (A3 onward). The undefined `--hover-filter` / `--active-filter` brightness looks become state-section deltas per kind | `kind-css.mjs`, per kind | owner on screen, per kind |
 | A3 | Button, the reference action (K4, K5): states from behaviors, slots rendered, hover and pressed looks live, the schema from the generated unions | `use-button.svelte.ts`, `Button.svelte`, `button.tokens.json`, `schema.ts`, `Button.test.ts` | `pnpm check`; tests; owner on screen |
 | A4 | `semantic/` becomes the 11 axis files; feature looks leave the global set (K3) | token moves + aliases, one batch | `ds:tokens:check` identical output |
 | A5 | One layer order (K6) | `index.css` files | `pnpm check`; live look unchanged |
@@ -1705,3 +1725,14 @@ Recorded per phase in the log below.
 - 2026-10-24 — **CodeBlock reports a copy only when the clipboard took it.** `copyCode` called `onCopy` without waiting for `navigator.clipboard.writeText`, so a window without focus (or a refused permission) copied nothing and still said it had; it now reports `onCopy` once the clipboard accepts the text and the new `onCopyError` when it refuses (fail loud). Found through plan 0001 B3.7's "Copy this command". Code's 4 tests pass; live: a real click put the command on the system clipboard. Found: the code kind has no kind file, so `CodeBlock.CopyButton` renders as unstyled text under the code (its 0s.6 batch).
 - 2026-11-26 — **Section "ColdLight as a full design system and engine" added** at owner direction (fix the notes so ColdLight is a real, full design system and engine; confirm what was restored). Evidence gathered read-only: the deletion audit of `main` (summer 2026-06..09: 512 of 522 deleted files back, 6 ColdLight token files lost; year: about 170 ColdLight files and 58,900 lines not back), a census of the package code (two live trees, the build reading the old one, the empty engine folders, the broken `ds:*` scripts, no catalog) and of all 135 notes (27 contradictions, owner rulings indexed), and `build.mjs --check` (232 outputs, 0 changed). Phases N1–N5, E1–E7, R1–R3 and decisions 1–8 await approval. No code or note changed.
 - 2026-11-30 — **The model ruled (M1–M9)** at the top of the 2026-11-26 section: 11 axes spelled one way; 11 semantic axis files; six kind-file sections with axis keys plus `box`; accessibility cross-cutting (behaviors, generator, validator); attribute-only states in a fixed order under `:where()`; per-kind CSS imports so a build bundles only used kinds; one copy of each kind in ColdLight, looks colocated with features. §0s D2 kept: `danger` stays a Button variant, `tone` stays with status kinds. Conflicts K1–K9 listed and alignment phases A1–A8 set. A1 (this plan, `ADR-001-RENDER-FORGE.md`, both ColdLight `CLAUDE.md` files, `cl-primitive-verify`) done the same day. Open: the animation axis.
+- 2026-11-30 — **A2a done: the files are keyed by the 11 axes.** The owner ruled the file shape (sub-value groups, border `sides`, `box` in base/size/part, focus/cursor/pointer-events to the cross-cutting rules), recorded under M3. A2 split into A2a–A2d after measuring:
+  - Kind files used 34 keys, of which 16 are not axes. They had 156 literal values; the presets have 1,161.
+  - `$extends` deep-merges presets into variants, so presets and kind files had to change shape together.
+  - `--focus-ring`, `--focus-offset`, `--hover-filter` and `--active-filter` are defined nowhere. Interactive kinds draw a `currentColor` ring and a brightness filter on hover.
+
+  The re-key is proven by every CSS output staying byte-identical (232, 0 changed). Only `PresetRecord`'s type tree and the manifest's paths changed, to the new source shape. Variable names and the type id lists are unchanged.
+
+  Found:
+  - Every preset's `background-image` is `none` and every `background-alpha` is `1`: the inline chain's own fallbacks. They are kept as pending; removing them needs the owner's OK.
+  - `retro`'s `cl-crt-flicker 0.1s steps(2, end) infinite` runs about 10 cycles a second. If it flashes, it breaks WCAG 2.3.1; it is for the M5 validator.
+  - The build still reads the old tree's kind files (`src/lib/design/components`). The package copies were rewritten to stay byte-identical (E1).
