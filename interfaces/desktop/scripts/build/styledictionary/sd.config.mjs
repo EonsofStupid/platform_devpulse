@@ -5,7 +5,8 @@
  * Style Dictionary v5 configuration — ColdLight token pipeline.
  * SSOT for all token transforms, formats, and platform outputs.
  *
- * Source: flat domain files (tokens/src/{domain}.json) — DTCG 1.0 format
+ * Source: packages/coldlight/tokens — `*.tokens.json` in primitives/, semantic/
+ *         and presets/ (DTCG 2025.10), plus the colocated kind, SVG and feature files
  * Output: tier-aware CSS, per-domain Tailwind @theme, per-domain TypeScript types
  *
  * Every SD5 built-in is referenced via its enum.
@@ -84,7 +85,7 @@ const groupExtensions = new Map();
 
 /**
  * Top-level roots introduced by the new DTCG 2025.10 tree
- * (tokens/src/primitives/**, tokens/src/semantic/**).
+ * (packages/coldlight/tokens/primitives/**, packages/coldlight/tokens/semantic/**).
  * Brand hues + wheel hues + achromatics are hoisted to root in the new tree.
  */
 const brandHues = ['teal', 'purple', 'magenta', 'ember', 'frost', 'cyber'];
@@ -157,9 +158,9 @@ const tw4Remap = {
  * SVG preset vars → design/svg/presets. Do not emit non-token glue here.
  */
 const paths = {
-	source: 'src/lib/design/tokens/src',
+	source: '../../packages/coldlight/tokens',
 	design: '../../packages/coldlight',
-	componentSource: 'src/lib/design/components',
+	componentSource: '../../packages/coldlight/components',
 };
 
 /** Every component folder with a `<kind>.tokens.json` whose top group is the kind (plan 0006 §0s). */
@@ -225,7 +226,7 @@ const pxToRem = (val) => {
 // ═══════════════════════════════════════════════════════════════
 // DTCG 2025.10 NORMALIZERS
 //
-// The new tokens/src/**/*.tokens.json tree emits DTCG Color Module
+// The new packages/coldlight/tokens/**/*.tokens.json tree emits DTCG Color Module
 // objects (`{ colorSpace, components, alpha?, hex }`), dimension
 // objects (`{ value, unit }`), duration objects, and cubic-bezier
 // arrays. SD5 built-ins (colorOklch, etc.) expect string inputs.

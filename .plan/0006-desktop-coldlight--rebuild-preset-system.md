@@ -1611,7 +1611,9 @@ scheme switch, so every mix can be seen before it ships.
 
 | # | Outcome | Check |
 | --- | --- | --- |
-| T0 | One source (C2c, K10–K12). The build reads token sources and kind files only from `packages/coldlight/`. The kind files switch to the package's (byte-identical to the app copy today). The token sources move to `packages/coldlight/tokens/`. The restored app copy is no longer read; whatever only it holds is traced under plan 0009 and kept. **Owner decides:** `git mv` the sources out of the restored copy (its provenance rows updated), or copy them and freeze the restored copy as history, with a test that fails if the build reads it | `ds:tokens:check`: every CSS output byte-identical |
+| T0a | *Done 2026-12-02 (owner: "do mv").* One source for the build (C2c, K10). `git mv` moved `interfaces/desktop/src/lib/design/tokens/src` (182 files) to `packages/coldlight/tokens/`, and the 24 provenance rows follow it. The build reads token sources and kind files only from the package: `sd.config.mjs` (`paths.source`, `paths.componentSource`) and the six scripts that named the old folder. The quality gate's token-file match is fixed (it never matched on Windows). Found: the package's Biome run, which no hook or CI job calls, reports 21 format findings in the moved JSON beside its existing 161 errors; T1 rewrites those files. Files: 7 build scripts, `checklist.ts`, `SOURCES.tsv`; the move (one batch) | `ds:tokens:check`: 234 outputs, 0 changed after the move; then only the two generated headers that name the folder; 36 token tests; `restore_history.py --check` |
+| T0b | The app takes its CSS from the package: `app.css` imports `@devpulse/coldlight/index.css` instead of the restored `lib/design/index.css`, and `build.mjs` stops mirroring `styles/`, `theme/`, `types/` and SVG presets into the restored copy (which is what keeps changing restored files, K10). The package's entry adds one import the app lacks, `generated/border-default.css` (Tailwind 4's default border colour), so borders may change on screen. Files: `app.css`, `build.mjs` | `ds:tokens:check`; `pnpm check`; owner on screen |
+| T0c | The third copy, `interfaces/desktop/scripts/build/styledictionary/tokens/src/` (presets and the light mode, read by nothing), and the two older configs (K12) are traced: each file is shown covered by `packages/coldlight/tokens/` or included there (M10); nothing deleted without the owner's OK | the coverage list |
 | T1a | The gate, in report mode: the schema for the 11 axis files and the structure files (M14), and a coverage report on K11's 1,712 unread tokens, each one either the same value as a read token or unique | the report lists every finding; no output changes |
 | T1b… | One or two axes a phase. The axis file is created. Its tokens move in from the topic files and the six families (as recipes, M11), and K11's unique tokens are included (M10). The gate turns strict for that axis | `ds:tokens:check`: CSS identical per axis |
 | T1z | The docs match the files (K13). The gate is strict for every axis. `data-surface` still sets everything | no rule source describes files that do not exist |
@@ -1621,10 +1623,10 @@ scheme switch, so every mix can be seen before it ships.
 | T4 | The `vector` recipe (flat vector 2.0), from the owner's references | owner on screen |
 | T5 | Physics: spring tokens to `linear()`, keyframes on the `animation` axis, the pointer behavior with `Spring` | reduced motion stops it; owner on screen |
 
-Order, owner 2026-12-01 ("11 files first"): T0 → T1a → T1b… → T1z → L1 →
-W1 → W2 → T2 → T3 → A3 → T4 → T5 → W3 → W4. T0 and L1 are proposed and wait
-for the owner's go; T0 comes first because T1 has nowhere single to write
-until the package owns its sources.
+Order, owner 2026-12-01 ("11 files first"): T0a → T0b → T0c → T1a → T1b… → T1z → L1 →
+W1 → W2 → T2 → T3 → A3 → T4 → T5 → W3 → W4. T0 comes first because T1 has
+nowhere single to write until the package owns its sources. Each phase after
+T0a waits for the owner's go.
 
 ### Tests and behaviour contracts (owner 2026-10-22: "fix the errors and not take shortcuts")
 
@@ -2041,3 +2043,11 @@ Recorded per phase in the log below.
   build never reads; two older Style Dictionary configs; docs describing
   axis files that do not exist; three names for each shell region. Nothing
   moved or deleted. T0 waits on the owner's move-or-freeze choice.
+- 2026-12-02 — **T0a done: the build reads ColdLight's sources from the package.**
+  Owner: "do mv". The token sources moved with `git mv` to
+  `packages/coldlight/tokens/` (182 files, provenance rows updated), and the
+  kind files are read from `packages/coldlight/components/`. Every output was
+  byte-identical after the move. Found on the way: the app's CSS still comes
+  from the restored copy (`app.css` imports `lib/design/index.css`), which the
+  build keeps mirrored; that is T0b, with the owner on screen. A third,
+  unread copy of the presets sits under the build scripts (T0c).

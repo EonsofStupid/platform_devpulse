@@ -8,7 +8,7 @@
  * The SSOT for every DevPulse primitive — colour ramps, gradients,
  * fluid dimensions, motion scales, shadow stacks, z-index, opacity,
  * typography — all derived from formulas and tables here, emitted as
- * `.tokens.json` files under `tokens/src/primitives/**` with matching
+ * `.tokens.json` files under `packages/coldlight/tokens/primitives/**` with matching
  * TS barrels.
  *
  * DTCG spec reference:
@@ -67,7 +67,7 @@ import {
 } from './dtcg-emit.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const TOKENS_ROOT = resolve(__dirname, '../../../src/lib/design/tokens/src');
+const TOKENS_ROOT = resolve(__dirname, '../../../../../packages/coldlight/tokens');
 const PRIMITIVES_ROOT = resolve(TOKENS_ROOT, 'primitives');
 
 const HEADER_WARNING =
@@ -82,7 +82,7 @@ const RAMP_LIGHTNESS = [0.97, 0.89, 0.81, 0.73, 0.65, 0.55, 0.46, 0.37, 0.28, 0.
 const RAMP_STOPS = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
 
 /**
- * The owner's ramp shape (design/tokens/src/color/primitive.json): chroma rises
+ * The owner's ramp shape (packages/coldlight/tokens/color/primitive.json): chroma rises
  * to its peak at stop 500 and falls away toward both ends, as a share of the peak.
  */
 const OWNER_CHROMA_CURVE = [0.111, 0.306, 0.511, 0.689, 0.867, 1, 0.844, 0.661, 0.472, 0.278, 0.167];

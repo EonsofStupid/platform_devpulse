@@ -348,7 +348,7 @@ function runChecklist(target: string): Violation[] {
 			}
 		}
 
-		if (ext === ".json" && file.includes("tokens/src")) {
+		if (ext === ".json" && file.replaceAll("\\", "/").includes("packages/coldlight/tokens/")) {
 			for (const rule of DTCG_RULES) {
 				violations.push(...rule(content, file));
 			}
