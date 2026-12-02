@@ -253,6 +253,59 @@ behind WCAG 3, tunes each mode.
   a behavior uses Svelte's built-in `Spring` (`svelte/motion`, no new
   dependency) and writes custom properties. Reduced motion stops both.
 
+**M14. One authored source, forced; sections named once (owner 2026-12-01).**
+
+> "We are owning and building coldlight first. all existing UI will be
+> properly authored as JSON that style dictionary will produce. We have 11
+> axis, and need to correct the confusion and have it use true named files
+> the json are properly forced so we are building out the concept that our
+> pages sections are all properly canonically named and borng and predictable
+> where we have the sections defined in chat and in the actual website so we
+> can have a true drag and drop defined and cssgrid and flexgrid"
+>
+> On Tailwind: "we properly register tailwind i thought already to manage the
+> structure and layout and have it so json is the only thing we author and it
+> is forced to adhere to absolute strict senior dev practices for style
+> dictionary"
+
+Section names: both, landmark names in code and the app's familiar names as
+layman labels. Order: the 11 axis files first.
+
+Ruled:
+
+- **JSON is the only authored source,** for looks and for structure. Style
+  Dictionary produces every CSS output and Tailwind's registration. It
+  already writes `@theme` (`coldlight/tailwind-theme`, 25 files in
+  `packages/coldlight/theme/`) and `@utility` (`coldlight/tailwind-typography`).
+  Tailwind classes place things on the page. They never carry a value the
+  JSON does not define (M2's layout primitives, 0e).
+- **Forced.** A schema per file kind fails the build on a file name outside
+  the list, a token whose `$type` does not belong in its file, a literal
+  outside primitives, or a missing recipe role (M9, M11).
+- **The 11 axis files come first,** before the workshop's W1.
+
+*Proposed, for owner review:*
+
+- **Structure sits beside the axes, not as a twelfth axis** (as accessibility
+  does). Layout primitives (space, size, breakpoint, layer) stay as M2 has
+  them. Sections join them as one source of canonical names and layouts.
+  DTCG has no grid type, so each layout's areas sit in
+  `$extensions["com.coldlight"]`. The generator writes Tailwind
+  `@utility layout-<name>` (areas, columns and rows per breakpoint) and
+  `@utility area-<section>` (`grid-area`), so placement stays Tailwind's.
+- **Names.** In code, the HTML and WAI-ARIA landmarks: `header`, `nav`,
+  `main`, `aside`, `footer`. Each has a layman label taken from what the app
+  calls it today (Top bar, Sidebar, Context panel, Status bar). A surface adds
+  its own named sections inside a landmark, for example chat's `thread` and
+  `composer`, each with both labels (the vocabulary pattern).
+- **One source, three outputs:** the Tailwind utilities, a TypeScript union
+  of section names, and the drop targets: each section lists the block
+  categories it accepts (`BLOCK_CATEGORIES` in `blocks/kinds.ts`). The VPB
+  and chat (A2UI) address the same names, so "put it in `aside`" means one
+  place everywhere.
+- Today three vocabularies name the same regions (K14). They become this one
+  list.
+
 **Open:** axis 5. The ADR types `animation` as a duration only. DTCG has no
 animation or keyframes type. Recommended: the axis keeps the duration, and
 the kind file's `state` section names the keyframes.
@@ -270,6 +323,11 @@ the kind file's `state` section names the keyframes.
 | K7 | build | `app.css` imports the whole library in every build |
 | K8 | notes teaching 8 or 20 axes, `intent`, `preset`, inline `renderForge` or `useColdLight` | `ADR-001-RENDER-FORGE.md`, its near-copy `ADR-001-STYLE-MACRO.md`, `CLAUDE.md`, `.claude/CLAUDE.md`, `DesignArchitecture.md`, `MASTER-PLAN.md`, `COLDLIGHT.md`, `CLASS_COMPOSITION.md`, `INVENTORY.md`, `STYLE_GUIDE.md`, `VISUAL-LANGUAGE.md`, `PRESET_SYSTEM.md`, `config/coldlight/styledictionary/SD5-OKLCH.md`, `docs/S2-STYLE-MACRO-REFERENCE.md` |
 | K9 | `.claude/skills/cl-primitive-verify/SKILL.md` | requires `_internal/`, `_shared/cn.js`, `useColdLight()`, zero ARIA in shells |
+| K10 | `interfaces/desktop/src/lib/design/` (4,441 tracked files, brought back by `2cd13bb9` "restore historical project sources", 4,297 of them in `recovered/repo/SOURCES.tsv`) and `packages/coldlight/` (1,696) | two ColdLights (found 2026-12-01). C2c never ran: the build reads the token sources (`paths.source`, `tokens/src`) and the kind files (`paths.componentSource`) from the restored app copy, and writes into the package. The package has no `tokens/`. Every kind-file change since has been made in both copies (A2a: 28 app + 22 package files; A2b: 35 + 37) |
+| K11 | `tokens/src`, outside `primitives/`, `semantic/`, `presets/` | 26 files, 1,712 tokens the build never reads (`sd.config.mjs:965` reads only `*.tokens.json` in those three folders and `svg-presets.json`). Among them: `modes/light.tokens.json` (the light mode never reaches CSS), `components/composite.json` (82), `tier-1/`, `tier-2/`, `style-presets.json` (1,297, marked "no longer read") and 19 topic `primitive.json` / `semantic.json` files. Some repeat read tokens (`tier-1/surfaces.json` and `surface/primitive.json`; two `textStyle` sets) |
+| K12 | `src/lib/design/config/coldlight/styledictionary/`, `styledictionary-v5/` | two older Style Dictionary configs beside the live one in `scripts/build/styledictionary/` |
+| K13 | ADR-001, both ColdLight `CLAUDE.md` files, M2 | state that the 11 axis files exist. They do not: `semantic/` is 34 files in 18 topic folders, beside 7 preset files and 12 more top-level topic folders |
+| K14 | region names | three names for the same regions: the shell's `TopBar`, `Sidebar`, `StatusBar` and context panel (`layouts/app/`); `topbar-height`, `sidebar-expanded`, `context-width`, `statusbar-height` (`semantic/layout/shell.tokens.json`, under `layout.*`, which no Tailwind theme filter registers); the VPB's `app-shell`, `top-bar`, `side-nav`, `status-bar`, `dock`, `chat-frame`, `chat-topbar`, `chat-sidebar` (`blocks/kinds.ts`) |
 
 ### Alignment phases (2026-11-30)
 
@@ -284,7 +342,7 @@ batch, checked by a command. Approval comes between phases.
 | A2c | Literals become aliases, composites become DTCG objects, and the validator turns strict on both. Needs A4's axis files first | the kind and preset files | `ds:tokens:check`; screenshots |
 | A2d | Attribute states (M6): the generator drops `:hover`, `:active`, `:focus-visible` and `data-state="checked"` once the behaviors emit the attributes (A3 onward). The undefined `--hover-filter` / `--active-filter` brightness looks become state-section deltas per kind | `kind-css.mjs`, per kind | owner on screen, per kind |
 | A3 | Button, the reference action (K4, K5): states from behaviors, slots rendered, the schema from the generated unions. The 7 parked looks are emitted (M10): `destructive` as a variant beside `danger`, and the hover, pressed and disabled looks as state entries. Nothing stays under `unused`. The two variants mean different things (owner 2026-12-01). `destructive` is the outcome: the action removes or loses data (delete, revoke, archive, purge, clear), often irreversibly. `danger` is broader: a costly mistake that deletes nothing (pay, publish live, change permissions, decline). Callers move by meaning. Seven delete, purge or clear Buttons take `destructive`: Turso row delete, RRO purge, HF token clear, chat Clear all, DeleteConfirmDialog, VPB block delete, and the story's "Delete Project". DecisionCard's Decline stays `danger`. The demo and stories show both | `use-button.svelte.ts`, `Button.svelte`, `button.tokens.json`, `schema.ts`, `Button.test.ts` | `pnpm check`; tests; owner on screen |
-| A4 | `semantic/` becomes the 11 axis files; feature looks leave the global set (K3) | token moves + aliases, one batch | `ds:tokens:check` identical output |
+| A4 | `semantic/` becomes the 11 axis files; feature looks leave the global set (K3). **Absorbed by T0–T1z (2026-12-01)** | token moves + aliases, one batch | `ds:tokens:check` identical output |
 | A5 | One layer order (K6) | `index.css` files | `pnpm check`; live look unchanged |
 | A6 | Build trimming (K7) | component CSS imports, `app.css` | dev loads every kind; a build bundles only imported kinds |
 | A7 | The remaining K8 notes rewritten, or moved to `docs/history/` with a "superseded by" header, `ADR-001-STYLE-MACRO.md` included; none deleted (M10) | the notes, 5 per phase | no note teaches a superseded rule |
@@ -1553,13 +1611,20 @@ scheme switch, so every mix can be seen before it ships.
 
 | # | Outcome | Check |
 | --- | --- | --- |
-| T1 | The 11 axis files exist, and the six families' preset values move into them as recipe groups (absorbs A4). `data-surface` still sets everything | `ds:tokens:check`: CSS identical; every recipe defines every role |
+| T0 | One source (C2c, K10–K12). The build reads token sources and kind files only from `packages/coldlight/`. The kind files switch to the package's (byte-identical to the app copy today). The token sources move to `packages/coldlight/tokens/`. The restored app copy is no longer read; whatever only it holds is traced under plan 0009 and kept. **Owner decides:** `git mv` the sources out of the restored copy (its provenance rows updated), or copy them and freeze the restored copy as history, with a test that fails if the build reads it | `ds:tokens:check`: every CSS output byte-identical |
+| T1a | The gate, in report mode: the schema for the 11 axis files and the structure files (M14), and a coverage report on K11's 1,712 unread tokens, each one either the same value as a read token or unique | the report lists every finding; no output changes |
+| T1b… | One or two axes a phase. The axis file is created. Its tokens move in from the topic files and the six families (as recipes, M11), and K11's unique tokens are included (M10). The gate turns strict for that axis | `ds:tokens:check`: CSS identical per axis |
+| T1z | The docs match the files (K13). The gate is strict for every axis. `data-surface` still sets everything | no rule source describes files that do not exist |
+| L1 | Sections (M14): the canonical list with both labels, the sections source, its Tailwind utilities, the TypeScript union and the drop targets. The shell's `layout.*` dimensions are registered | the shell renders the same; the VPB lists the drop targets |
 | T2 | Per-axis selection: `data-<axis>` attributes, the generated per-recipe CSS, themes as data, a look prop on components; kind files name roles | `pnpm check`; the workshop mixes recipes live |
 | T3 | Modes and eye care: `light-dark()` from the axis files, a per-entity `color-scheme`, the WCAG AA gate and APCA report, glass solid under reduced transparency, the generated resolver document | validator; both modes in the workshop |
 | T4 | The `vector` recipe (flat vector 2.0), from the owner's references | owner on screen |
 | T5 | Physics: spring tokens to `linear()`, keyframes on the `animation` axis, the pointer behavior with `Spring` | reduced motion stops it; owner on screen |
 
-Proposed order: W1 → T1 → W2 → T2 → T3 → A3 → T4 → T5 → W3 → W4.
+Order, owner 2026-12-01 ("11 files first"): T0 → T1a → T1b… → T1z → L1 →
+W1 → W2 → T2 → T3 → A3 → T4 → T5 → W3 → W4. T0 and L1 are proposed and wait
+for the owner's go; T0 comes first because T1 has nowhere single to write
+until the package owns its sources.
 
 ### Tests and behaviour contracts (owner 2026-10-22: "fix the errors and not take shortcuts")
 
@@ -1967,3 +2032,12 @@ Recorded per phase in the log below.
     - Storybook 11.0.0 was released today. Upgrading is its own phase.
     - The S0 content rewrites (welcome page, Provider and Terminology pages,
       Panel → Surfaces) are still to do.
+- 2026-12-01 — **M14 ruled; T0, T1a–T1z and L1 proposed.** The owner: ColdLight
+  first, JSON the only authored source, schema-forced, Tailwind registered
+  from it for structure, and sections named once for chat, the site and drag
+  and drop (both labels). The 11 axis files come first. Found while checking
+  the disk (K10–K14): two ColdLights, with the build reading the restored
+  app copy; 26 token files (1,712 tokens, the light mode among them) that the
+  build never reads; two older Style Dictionary configs; docs describing
+  axis files that do not exist; three names for each shell region. Nothing
+  moved or deleted. T0 waits on the owner's move-or-freeze choice.
