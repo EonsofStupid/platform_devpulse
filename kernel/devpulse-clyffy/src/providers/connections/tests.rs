@@ -267,6 +267,55 @@ async fn checking_uses_saved_url_and_key_and_edits_clear_evidence() {
 }
 
 #[tokio::test]
+async fn identified_save_keeps_configuration_when_its_endpoint_check_fails() {
+    let tree = tempfile::tempdir().unwrap();
+    let db = database(&tree).await;
+    let vault = Arc::new(Vault::default());
+    let connections = Connections::new(db.clone(), vault.clone());
+    // Keep the port bound so this failure is deterministic, even in parallel runs.
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let endpoint = format!("http://{}/v1", listener.local_addr().unwrap());
+    let server = tokio::spawn(async move {
+        let (mut stream, _) = listener.accept().await.unwrap();
+        let mut request = [0_u8; 4096];
+        stream.read(&mut request).await.unwrap();
+        stream
+            .write_all(
+                b"HTTP/1.1 401 Unauthorized\r\nContent-Length: 0\r\nConnection: close\r\n\r\n",
+            )
+            .await
+            .unwrap();
+    });
+
+    let (pending, id) = connections
+        .save_identified(request(
+            None,
+            "Unreachable endpoint",
+            &endpoint,
+            ConnectionCredential::Replace("private-endpoint-key".into()),
+        ))
+        .await
+        .unwrap();
+    assert_eq!(pending.items.len(), 1);
+    assert_eq!(pending.items[0].id, id);
+    assert!(pending.items[0].check.is_none());
+
+    let checked = connections.check(&id).await.unwrap();
+    server.await.unwrap();
+    assert_eq!(checked.items.len(), 1);
+    assert_eq!(checked.items[0].id, id);
+    assert!(checked.items[0].check.as_ref().unwrap().error.is_some());
+    assert_eq!(checked.items[0].label, "Unreachable endpoint");
+    assert_eq!(vault.keys.lock().await.len(), 1);
+    assert!(
+        !serde_json::to_string(&checked)
+            .unwrap()
+            .contains("private-endpoint-key")
+    );
+    db.close().await;
+}
+
+#[tokio::test]
 async fn replacement_discards_only_the_old_key_and_missing_key_fails_closed() {
     let tree = tempfile::tempdir().unwrap();
     let db = database(&tree).await;

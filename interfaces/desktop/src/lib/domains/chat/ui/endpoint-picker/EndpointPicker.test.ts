@@ -18,6 +18,36 @@ function props(): EndpointPickerProps {
 			disclosure: "This conversation is sent to your server.",
 			read_only: "Archived",
 		},
+		connectionCopy: {
+			title: "Saved endpoints",
+			description: "Check model discovery only.",
+			unavailable: "Unavailable",
+			empty: "No saved endpoints",
+			add: "Add",
+			edit: "Edit",
+			name: "Name",
+			provider: "Provider",
+			endpoint: "Endpoint",
+			credential: "Credential",
+			keep_key: "Keep key",
+			replace_key: "Replace key",
+			clear_key: "Clear key",
+			key: "Key",
+			key_hint: "Saved securely",
+			key_saved: "Key saved",
+			save: "Save",
+			cancel: "Cancel",
+			check: "Check models",
+			unchecked: "Not checked",
+			checked: "Model list received: {count} at {time}",
+			remove: "Remove",
+			remove_confirm: "Remove {name}?",
+			try_description: "Test a model",
+			try_prompt: "Answer briefly",
+			try_model: "Test model",
+			try_action: "Try model",
+			try_answered: "Model {model} answered at {time}",
+		},
 		connections: [
 			{
 				id: "remote",
@@ -55,4 +85,40 @@ it("shows setup guidance and cannot start without advertised models", async () =
 	await expect.element(screen.getByText("Check models in Your AI")).toBeVisible();
 	await expect.element(screen.getByRole("button", { name: "Start chat" })).toBeDisabled();
 	expect(p.onStart).not.toHaveBeenCalled();
+});
+
+it("shows successful model-list evidence without implying inference readiness", async () => {
+	const p = props();
+	const screen = await render(EndpointPicker, { props: p });
+	await screen.getByRole("combobox", { name: "Connection", exact: true }).click();
+	await screen.getByRole("option", { name: "Workshop", exact: true }).click();
+	await expect.element(screen.getByRole("status")).toHaveTextContent(`Model list received: 1 at ${new Date(1).toLocaleString()}`);
+	await expect.element(document.querySelector<HTMLElement>('[data-status="ready"]')).toBeInTheDocument();
+	await expect.element(screen.getByRole("status")).not.toHaveTextContent("inference ready");
+});
+
+it("shows the backend's safe connection failure in the picker", async () => {
+	const p = props();
+	p.connections[0].check = { checkedAtMs: 1, error: "Endpoint refused the connection", models: [] };
+	const screen = await render(EndpointPicker, { props: p });
+	await screen.getByRole("combobox", { name: "Connection", exact: true }).click();
+	await screen.getByRole("option", { name: "Workshop", exact: true }).click();
+	await expect.element(screen.getByRole("status")).toHaveTextContent("Endpoint refused the connection");
+	await expect.element(document.querySelector<HTMLElement>('[data-status="failed"]')).toBeInTheDocument();
+});
+
+it("marks an unchecked saved connection as pending", async () => {
+	const p = props();
+	p.connections[0].check = null;
+	const screen = await render(EndpointPicker, { props: p });
+	await screen.getByRole("combobox", { name: "Connection", exact: true }).click();
+	await screen.getByRole("option", { name: "Workshop", exact: true }).click();
+	await expect.element(screen.getByRole("status")).toHaveTextContent("Not checked");
+	await expect.element(document.querySelector<HTMLElement>('[data-status="pending"]')).toBeInTheDocument();
+	await screen.rerender({ connections: props().connections });
+	await expect.element(screen.getByRole("status")).toHaveTextContent(`Model list received: 1 at ${new Date(1).toLocaleString()}`);
+	await expect.element(document.querySelector<HTMLElement>('[data-status="ready"]')).toBeInTheDocument();
+	await screen.rerender({ connections: [{ ...p.connections[0], check: { checkedAtMs: 2, error: "Endpoint unavailable", models: [] } }] });
+	await expect.element(screen.getByRole("status")).toHaveTextContent("Endpoint unavailable");
+	await expect.element(document.querySelector<HTMLElement>('[data-status="failed"]')).toBeInTheDocument();
 });

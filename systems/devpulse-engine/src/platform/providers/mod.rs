@@ -135,8 +135,16 @@ impl Providers {
     /// Propagates kernel validation, vault and storage errors.
     pub async fn save_connection(&self, request: SaveConnection) -> Result<ProvidersState> {
         let _serial = self.serial.lock().await;
-        let state = self.connection_service()?.save(request).await?;
+        let (state, id) = self.connection_service()?.save_identified(request).await?;
         self.state.lock().await.connections = Some(state);
+        self.publish().await;
+
+        // Keep this engine operation serialized across save and check: the
+        // returned identity belongs to this exact save, including a new row.
+        // Endpoint/auth failures become published evidence; they do not undo
+        // the configuration that the user just saved.
+        let checked = self.connection_service()?.check(&id).await?;
+        self.state.lock().await.connections = Some(checked);
         Ok(self.publish().await)
     }
 

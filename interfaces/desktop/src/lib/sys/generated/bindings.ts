@@ -1107,6 +1107,10 @@ export const commands = {
 	 *  previous page) asks for the next older one.
 	 */
 	agenthubSessionPage: (providerId: ProviderId, locator: string, cursor: string | null) => typedError<FoundPage, CommandError>(__TAURI_INVOKE("agenthub_session_page", { providerId, locator, cursor })),
+	/**  Tickets belong to a project in the platform's user database. */
+	agenthubTickets: (projectId: string) => typedError<Ticket[], CommandError>(__TAURI_INVOKE("agenthub_tickets", { projectId })),
+	/**  Create a durable work specification; this does not dispatch an agent. */
+	agenthubCreateTicket: (projectId: string, title: string, goal: string, criteria: string[]) => typedError<Ticket, CommandError>(__TAURI_INVOKE("agenthub_create_ticket", { projectId, title, goal, criteria })),
 	/**  Your own notes (`project_id` absent) or one project's, newest first. */
 	memoryNotes: (projectId: string | null) => typedError<MemoryNote[], CommandError>(__TAURI_INVOKE("memory_notes", { projectId })),
 	/**  Write a note, if it is still at `expected_version` (absent for a new one). */
@@ -10405,6 +10409,24 @@ export type ThoughtRecord = {
 	checkpoint: string | null,
 	/**  Wall-clock creation time, milliseconds since UNIX epoch. */
 	created_at_ms: number,
+};
+
+/**  A persisted human-authored work specification. */
+export type Ticket = {
+	/**  Stable internal identity. */
+	id: string,
+	/**  Project that owns the ticket. */
+	projectId: string,
+	/**  Short description. */
+	title: string,
+	/**  Desired result. */
+	goal: string,
+	/**  Evidence required before acceptance. */
+	criteria: string[],
+	/**  Current work revision. */
+	revision: number,
+	/**  Creation time, Unix seconds. */
+	createdAt: number,
 };
 
 /**

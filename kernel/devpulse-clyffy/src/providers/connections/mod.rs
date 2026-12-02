@@ -122,6 +122,19 @@ impl Connections {
     /// Invalid configuration, vault failure or database failure leaves the prior
     /// configuration intact. A failed database write discards the replacement key.
     pub async fn save(&self, request: SaveConnection) -> Result<ConnectionsState> {
+        self.save_identified(request).await.map(|(state, _)| state)
+    }
+
+    /// Save a connection and return its stable identity for an immediate check.
+    /// The caller can publish the saved state before checking without guessing
+    /// which record was inserted when labels and endpoints are duplicated.
+    /// # Errors
+    /// Invalid configuration, vault failure or database failure leaves the prior
+    /// configuration intact. A failed database write discards the replacement key.
+    pub async fn save_identified(
+        &self,
+        request: SaveConnection,
+    ) -> Result<(ConnectionsState, String)> {
         let mut checks = self.checks.lock().await;
         let label = request.label.trim();
         ensure!(
@@ -179,7 +192,7 @@ impl Connections {
         } else {
             self.discard_key(old_key.as_deref()).await
         };
-        self.view(&checks, problem).await
+        Ok((self.view(&checks, problem).await?, id))
     }
 
     /// Remove saved configuration and its private key after an explicit action.
