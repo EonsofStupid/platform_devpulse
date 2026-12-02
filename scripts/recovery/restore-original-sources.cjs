@@ -13,8 +13,31 @@ const lines = contents.split(/\r?\n/);
 const header = lines[0].split("\t");
 const column = Object.fromEntries(header.map((name, index) => [name, index]));
 const mode = process.argv[2] || "alpha";
-if (!["alpha", "design-css", "design-data", "design-source", "design-docs", "onboarding-archive", "historical-rust", "inactive-rust", "old-projects"].includes(mode)) throw new Error("Unknown restoration group");
-const prefixes = mode === "alpha"
+if (!["alpha", "design-css", "design-data", "design-source", "design-docs", "onboarding-archive", "historical-rust", "inactive-rust", "old-projects", "remaining"].includes(mode)) throw new Error("Unknown restoration group");
+// The remaining scattered files go back to their original paths too, except
+// the ones a tool would load on its own: SvelteKit routes, the state registry's
+// `*.state.svelte.ts` glob, Storybook stories, the Svelte and Tauri platform
+// configs, Cargo test targets, nested package/tsconfig files, and files whose
+// path clashes with a live Rust module. Those stay staged until each is
+// reconciled in its live owner. Git-ignored destinations (local test output,
+// personal settings) are never recorded: a clean checkout would not have them.
+const heldExact = new Set([
+  "interfaces/desktop/svelte.config.js",
+  "interfaces/desktop/src-tauri/tauri.windows.conf.json",
+  "kernel/model-loader/tests/personaplex_smoke.rs",
+  "systems/devpulse-engine/src/ai_providers/mod.rs",
+  "systems/devpulse-engine/src/signals.rs",
+]);
+const nestedPackageFiles = new Set(["package.json", "tsconfig.json", "package-lock.json", "pnpm-lock.yaml"]);
+const isHeld = (sourcePath) =>
+  heldExact.has(sourcePath) ||
+  sourcePath.startsWith("interfaces/desktop/src/routes/") ||
+  sourcePath.startsWith("interfaces/desktop/src/stories/") ||
+  sourcePath.endsWith(".state.svelte.ts") ||
+  (sourcePath.startsWith("interfaces/desktop/src/") && nestedPackageFiles.has(path.posix.basename(sourcePath)));
+const prefixes = mode === "remaining"
+  ? [""]
+  : mode === "alpha"
   ? ["alpha/desktop/", "alpha/engine/", "alpha/orchestrator/", "alpha/shared/", "alpha/bad_desktop/", "alpha/lab/", "alpha/archive/", "alpha/scripts/", "alpha/xtask/"]
   : mode === "design-css"
     ? ["interfaces/desktop/src/lib/design/"]
@@ -43,6 +66,7 @@ for (let i = 1; i < lines.length; i++) {
   if (mode === "design-data" && (!/\.(json|svg|png|webp|ttf|woff2?)$/i.test(sourcePath) || /(?:^|\/)(package|tsconfig)\.json$/i.test(sourcePath))) continue;
   if (mode === "design-source" && (!/\.(ts|svelte|tsx|js|mjs)$/i.test(sourcePath) || sourcePath.includes("/.claude/"))) continue;
   if (fields[column.restored_to] || fields[column.recovered_as] !== sourcePath) continue;
+  if (mode === "remaining" && isHeld(sourcePath)) continue;
   const destination = path.resolve(root, sourcePath);
   const source = path.resolve(archive, fields[column.recovered_as]);
   if (!destination.startsWith(`${root}${path.sep}`) || !source.startsWith(`${archive}${path.sep}`)) {
@@ -63,6 +87,19 @@ for (let i = 1; i < lines.length; i++) {
   if (targets.has(targetKey)) throw new Error(`Case collision: ${sourcePath}`);
   targets.add(targetKey);
   pending.push({ i, fields, sourcePath, source, destination, alreadyPresent, query: `${fields[column.copied_from]}:${sourcePath}` });
+}
+
+if (mode === "remaining" && pending.length) {
+  const ignoredCheck = spawnSync("git", ["check-ignore", "--stdin", "--no-index"], {
+    input: pending.map((item) => item.sourcePath).join("\n") + "\n",
+    encoding: "utf8",
+  });
+  // Exit 1 means nothing matched; anything above that is a real failure.
+  if (ignoredCheck.error || ignoredCheck.status > 1) throw ignoredCheck.error || new Error(ignoredCheck.stderr);
+  const ignored = new Set(ignoredCheck.stdout.split(/\r?\n/).filter(Boolean));
+  for (let index = pending.length - 1; index >= 0; index--) {
+    if (ignored.has(pending[index].sourcePath)) pending.splice(index, 1);
+  }
 }
 
 // Batch-read the original Git blobs and compare before creating any file.

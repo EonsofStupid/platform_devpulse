@@ -87,6 +87,54 @@ rendered elements and retain its existing disclosure behavior.
 The related collapsible shortcode and recipe are likewise restored into its
 existing trigger/content slots; no second disclosure component is introduced.
 
+## The remaining scattered files — 2026-11-11
+
+Owner: "get them restored so we can fix this mess". The 221 files left staged
+on 2026-11-06 were the ones scattered through live build folders. 174 are now
+at their original paths, each compared with its original Git blob first
+(`node scripts/recovery/restore-original-sources.cjs remaining`). No existing
+file was overwritten and the staging copies remain. Among them are the DevForge
+bootstrap and sidecar, the engine's `boot/devforge.rs`, `xtask`
+`refresh_devforge.rs`, and the engine's Claude MCP handler, protocol and
+stdio/SSE transports.
+
+Nothing is wired yet. No restored Rust file is declared as a module. The
+restored desktop TS/Svelte files are listed in the desktop `tsconfig.json`
+exclusions. That list is the reconciliation queue: a file leaves it when it is
+reconciled in its live owner.
+
+47 stay staged. Each comes back by reconciling it into its live owner:
+
+- 15 SvelteKit route files. The route manifest globs every page, so each would
+  go live.
+- `libsql.state.svelte.ts`. The state registry globs `*.state.svelte.ts`.
+- 9 Storybook template files. Storybook loads `src/**/*.stories.svelte`.
+- `svelte.config.js` and `src-tauri/tauri.windows.conf.json`. Both are loaded
+  automatically.
+- The `model-loader` `personaplex_smoke` test. Cargo builds every `tests/*.rs`
+  as a target.
+- `ai_providers/mod.rs` and `signals.rs`. They would clash with the live
+  `ai_providers.rs` and `signals/`.
+- 6 nested `package.json`, `tsconfig.json` and lock files under `src/`.
+- `HStack.svelte` and `VPB.svelte`. Their live versions differ.
+- `alpha/.claude/settings.local.json` and 8 ColdLight screenshots and trace
+  zips. Git ignores these, so a clean checkout would not have them.
+
+The whitespace hook now treats any file the manifest records as restored
+byte-for-byte as historical, wherever it sits. CI's provenance check still
+holds those files to their original blob.
+
+Verified: all 174 match their Git blobs, and so do the 182 copies from the
+first run. Desktop `svelte-check` reports 0 errors and 0 warnings over 6,159
+files. The 18 recovery tests pass and the whitespace hook passes.
+
+Found at HEAD, not caused by this change: the provenance check fails on 35
+recorded files. Commit `40650026` rewrote 34 historical design CSS and type
+files under `src/lib/design/{styles,theme,types}` without a review note or
+digest, and `kernel/model-loader/Cargo.toml` no longer matches its recorded
+digest. A clean worktree of HEAD plus this change shows the same 35 failures
+and no others.
+
 ## AgentHub durable intake — 2026-11-05
 
 The owner requests substantial implementation before broad tests. The historical
@@ -241,6 +289,37 @@ model test in Your AI, displaying its actual answer separately from model-list
 evidence. Limit the action to protocol implementations actually supported;
 subscription login and other vendor protocols must not be guessed or rerouted.
 Editing/removing a connection clears its operation evidence.
+
+### Endpoint status after save — 2026-11-07
+
+Saving an endpoint in Your AI now publishes the saved configuration as pending,
+then asks the kernel to list models from that exact saved connection and
+publishes the resulting success or failure evidence. The engine serializes the
+save and check together and uses the ID returned by the kernel, so duplicate
+labels or URLs cannot redirect the probe. A failed network or authentication
+check leaves the saved configuration intact. Model listing remains discovery,
+not proof that chat inference works. Startup probing and background refresh
+remain unimplemented.
+
+The existing chat endpoint picker now subscribes to provider state for its own
+lifetime and renders pending, ready, or failed from the selected connection's
+check evidence using the existing StatusDot and localized endpoint copy. It
+shows the observed model count/time or actual failure; Svelte does not probe
+providers or assign optimistic readiness.
+
+Validation: 15 focused Rust connection tests passed (including a deterministic
+HTTP 401 fixture preserving saved configuration), 5 browser picker tests passed
+(including pending -> ready -> failed updates), and svelte-check reported zero
+errors and warnings. Canonical run-dev compiled and launched the new native
+executable; the desktop and separate chat window were observed running. No live
+external provider inference was performed. The native build regenerated the
+previously committed ticket commands/types in the TypeScript bindings.
+
+Storage: removed only untracked target/bindings-export, target/xtask-alt, and
+target/debug/incremental after confirming their resolved paths and idle Cargo
+state. Their audited logical size totaled about 351 GiB; D: had 314 GiB free
+after the rebuild. Recovered source, user databases, models, and runtime/build
+dependencies were retained. This is not completion of the broader UI recovery.
 
 Verify actual loopback HTTP requests, streaming fragmentation / truncation,
 authentication isolation, response validation, connection edits, typed IPC and
@@ -2334,3 +2413,66 @@ permission protocol remains in place; do not conflate a provider terminal
 permission with a DevPulse-owned machine action authorization. Workbench source
 recovery and implementation, canonical endpoint schema consolidation, and the
 account/onboarding changes remain outstanding.
+
+## Owner clarification — the app is the fabric (2026-11-07)
+
+This section records the owner's current direction, not a claim of implemented
+behavior. It takes precedence over conflicting historical implementation notes.
+DevPulse is the fabric and portal into the AngryVibes LLC ecosystem
+(shippin.ai / wiredFRONT). Chat and the main viewport are coordinated surfaces
+of that fabric, not separate products with disconnected state.
+
+- Each Clyffy assigned to a major engram has a baseline specialist complement,
+  including PSYCH. The owner describes approximately eight dedicated MoE
+  specialists. The Council preserves intent, agreed standards and practices,
+  and prevents drift. Historical eight-minion and nine-seat rosters conflict;
+  preserve them as evidence, not permission to silently pick or rename roles.
+  This is specialist orchestration; do not substitute a model's internal MoE
+  architecture or a generic multi-model voting room for that product behavior.
+- Provide preset responsibility slots for vision, voice and deep thinking.
+  Users add real endpoints and bind capabilities and individual specialists
+  (including PSYCH) to a designated endpoint/model. Explicit assignments must
+  not silently fall back to the primary model or its credential. Presets define
+  responsibilities, not invented endpoints or fabricated availability.
+- Rust owns routing, assignments, service/process lifecycle, capability checks
+  and durable state. Local service runtimes are independently patchable,
+  supervised subprocesses. A saved URL, started PID, discovered model list,
+  successful capability call and healthy specialist are distinct evidence.
+  Available/green is derived from the relevant service capability, not a
+  hardcoded display flag or global inference from a single connection check.
+- Chat is a rich, UI-friendly view into the AI and a learning aide. It can be
+  passive, actively engaged, layered, attached or detached. Fabric actions can
+  drive both chat interactions and the main viewport through typed contracts.
+  UI state may live in Svelte; orchestration/business state must not migrate
+  there. Keep the established Grid/Flex layout and generated design contracts.
+- The landing viewport includes updates/highlights from our websites, user-added
+  news/RSS rendered as visual cards with thumbnails, site alerts, user alerts,
+  and real project statistics. The Pulse badge alone does not implement this.
+- Overmind is the modular lab for user-introduced tools, workbenches and test
+  suites. Shipped workbenches/suites must be independently updateable through
+  Pulse. A static dashboard or AgentHub link does not implement that lifecycle.
+- Shared widget/component foundations and semantic, composite and component
+  style tokens belong under design. Domain-specific widget UI, types and
+  variant tokens are colocated in that domain/feature's UI boundary. Generated
+  CSS is output; index.css aggregates named styles. Preserve the intended
+  design/Storybook inspection path. Do not invent a second design system or
+  claim that Svelte mandates one particular widgets/components folder name.
+
+### Located notes and observed gaps
+
+| Boundary | Existing evidence | Observed limit / work required |
+| --- | --- | --- |
+| Council, PSYCH, learning | `scripts/docs/PHILOSOPHY.md`, Council and Teaching Without Lecturing; `scripts/docs/consolidation/LOCKED_DECISIONS.md`, specialist/connector decisions | Historical rosters and runtime choices conflict. Original full engram specification was not located in this audit. |
+| Endpoint assignment | `kernel/devpulse-clyffy/src/rooms/seating.rs`; `src/providers/connections/speech.rs`; `systems/devpulse-engine/src/platform/chat/mod.rs` | Direct chat has connection/revision/model; speech has role bindings. Room Assignment has provider/persona/role/parameters, not the same saved-endpoint binding. |
+| Chat and UI events | `interfaces/desktop/src/lib/layouts/chat/README.md`; `src/lib/sys/events/signal-fabric.ts` | Layered passive chat and interactive responses are documented. Typed UI signal delivery exists; it alone does not prove the complete specialist-to-viewport action journey. |
+| Home / Pulse | `interfaces/desktop/src/lib/domains/app/devpulse/ReadMe.md`; `src/lib/layouts/app/TopBar.svelte` | Home/community/project stats are documented. Pulse is a static badge. The complete original website/RSS/thumbnail specification has not been located; preserve the owner's present requirement here. |
+| Overmind | `interfaces/desktop/src/lib/domains/app/overmind/OVERMIND_SPEC.md`, `README.md`; existing Workbench section above | Sandbox/learning intent survives. `feature/dashboard/OvermindDashboard.svelte` still has placeholder playground/experiment content; modular Pulse delivery is not established by it. |
+| Runtime lifecycle | `scripts/docs/ARCHITECTURE-SSOT.md`, minion process lifecycle; plan 0007 | Desktop Cargo dependency still enables engine candle/inference/burn, including compiled-in backends. This does not meet a completed subprocess migration. Do not simply disable features without recovering their services. |
+| Design ownership | `interfaces/desktop/src/lib/design/MASTER-PLAN.md`, `CHECKLIST.md`; plan 0006 | Generated token/design source is restored, but active Widget comes from `packages/coldlight/blocks/widgets`; original design has widget fragments. Reconcile ownership and imports without deleting recovered source. |
+
+Acceptance must follow one real fabric journey: configure and verify an endpoint,
+assign a specialist, trigger its work, observe the responsible process/endpoint
+and resulting state in chat and the main viewport, and observe truthful failure
+without silent reassignment. Feed ingestion and workbench update lifecycles need
+their own real journeys. Documentation, restored files or green badges alone
+do not close these items.
