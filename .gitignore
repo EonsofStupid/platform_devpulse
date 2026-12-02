@@ -99,3 +99,7 @@ interfaces/desktop/src-tauri/resources/devforge/darwin-arm64/*
 
 # Built by xtask before dev/release; shipped via tauri.agenthub.conf.json.
 interfaces/desktop/src-tauri/binaries/
+
+# recovered/ is a byte-for-byte archive of lost files (plan 0009); its manifest
+# expects every file, so no pattern above may hide one. Keep this last.
+!recovered/**

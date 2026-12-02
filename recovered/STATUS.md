@@ -5,7 +5,8 @@
 The manifest now has 6,081 records: 6,034 have a recorded destination and 47
 remain staged. On 2026-11-11, 174 of the scattered files left over were copied
 to their original paths; the 47 that a tool would load on its own, that clash
-with a live file, or that git ignores stay here (plan 0009 lists them). In the
+with a live file, or that git ignores at their original path stay here (plan
+0009 lists them; everything under `recovered/` is tracked). In the
 2026-11-06 pass, 4,888 files were copied to their recorded
 original paths after comparison with their Git blobs. The recovery copies were
 retained and existing destinations were not overwritten. Of these, 594 are

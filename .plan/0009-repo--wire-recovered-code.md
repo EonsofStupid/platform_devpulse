@@ -118,7 +118,10 @@ reconciled in its live owner.
 - 6 nested `package.json`, `tsconfig.json` and lock files under `src/`.
 - `HStack.svelte` and `VPB.svelte`. Their live versions differ.
 - `alpha/.claude/settings.local.json` and 8 ColdLight screenshots and trace
-  zips. Git ignores these, so a clean checkout would not have them.
+  zips. Git ignores them at their original paths. Their staged copies are
+  tracked: until 2026-12-02 the root `.gitignore` hid the 8 under
+  `recovered/` too, so CI's clean checkout lacked them and the provenance
+  job failed. `.gitignore` now ends with `!recovered/**`.
 
 The whitespace hook now treats any file the manifest records as restored
 byte-for-byte as historical, wherever it sits. CI's provenance check still
