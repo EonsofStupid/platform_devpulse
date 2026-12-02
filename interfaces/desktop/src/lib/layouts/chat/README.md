@@ -1,5 +1,12 @@
 # layouts/chat
 
+> **Current owner direction (2026-11-07):** Chat is an interactive and optionally
+> passive view into the app-wide fabric, able to layer, attach/detach and drive
+> the main viewport through typed actions. It shares specialist assignments and
+> observed service state with the platform. See the [fabric clarification and
+> implementation gaps](../../../../../../.plan/0009-repo--wire-recovered-code.md#owner-clarification--the-app-is-the-fabric-2026-11-07).
+> The scaffold inventory below is historical, not proof of current completion.
+
 > **Status:** `SCAFFOLD`
 > **Version:** `0.1.0`
 > **Last Updated:** `2026-01-22`

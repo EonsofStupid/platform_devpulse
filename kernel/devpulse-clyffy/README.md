@@ -1,5 +1,12 @@
 # Kernel: devpulse-clyffy (The Blackbox)
 
+> **Historical boundary text below requires reconciliation.** Current owner
+> direction makes the app a fabric with Clyffy specialists, Council governance,
+> explicit specialist endpoint assignments and supervised service processes.
+> Kernel terminology is visible in the shipped app (CLAUDE.md, 2026-11-01), so
+> the old mandatory IP-remapping claim below is superseded. See the [current
+> clarification, source notes and implementation gaps](../../.plan/0009-repo--wire-recovered-code.md#owner-clarification--the-app-is-the-fabric-2026-11-07).
+
 > **ROLE**: The "Brain". Proprietary IP. Pure Logic.
 > **ACCESS**: `unsafe_code = "forbid"`. NO UI DEPENDENCIES.
 > **VISIBILITY**: Private (publish = false).

@@ -1,5 +1,11 @@
 # domains/app/overmind
 
+> **Current owner direction (2026-11-07):** Overmind is the modular lab for
+> user-introduced tools, workbenches and test suites. Shipped lab modules must be
+> independently updateable through Pulse and participate in the platform fabric.
+> The sandbox notes below do not establish that lifecycle as implemented. See
+> the [fabric clarification and evidence](../../../../../../../.plan/0009-repo--wire-recovered-code.md#owner-clarification--the-app-is-the-fabric-2026-11-07).
+
 > **Status:** `SCAFFOLD`
 > **Version:** `0.1.0`
 > **Last Updated:** `2026-01-22`

@@ -1,5 +1,11 @@
 # domains/app/devpulse
 
+> **Current owner direction (2026-11-07):** The landing viewport is the ecosystem
+> portal: website updates/highlights, user-added news/RSS with visual thumbnails,
+> site/user alerts and real project statistics. A Pulse badge is not the feed.
+> Shared design widgets compose domain UI with colocated types/variant tokens.
+> See the [fabric clarification and evidence](../../../../../../../.plan/0009-repo--wire-recovered-code.md#owner-clarification--the-app-is-the-fabric-2026-11-07).
+
 > **Status:** `SCAFFOLD`
 > **Version:** `0.2.0`
 > **Last Updated:** `2026-01-22`

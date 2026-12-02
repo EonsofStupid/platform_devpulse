@@ -8,11 +8,13 @@ paths:
   - kernel/devpulse-clyffy/config/guidance/
   - kernel/devpulse-clyffy/src/profile/
   - interfaces/desktop/src/lib/sys/events/signal-fabric.ts
+  - kernel/devpulse-clyffy/src/mcpl/
+  - kernel/devpulse-clyffy/config/mcpl/
 touches: [kernel-clyffy, kernel-model-loader, desktop-tauri, desktop-sys, desktop-models, desktop-coldlight, desktop-layouts, desktop-clyffy, desktop-devtools, repo]
 status: draft
 owner: jesse
 created: 2026-10-10
-updated: 2026-10-12
+updated: 2026-11-11
 supersedes: []
 specs:
   - docs/knowledge_library/00_MASTER_SPEC.md
@@ -21,6 +23,8 @@ specs:
   - scripts/docs/specs/PROMPT-STUDIO-UI-SPEC.md
   - scripts/docs/specs/MODEL-LOADER-UX-REQUIREMENTS.md
   - .claude/plans/coldlight-recovery/07-wizard-recode-spec.md
+  - docs/wardenclyffe/clyffy-mcp-server-spec.md
+  - docs/wardenclyffe/claude-integration-plan.md
 ---
 
 # Contextual guidance — tooltips, pop-ups and Knowledge Drops from real signals, fitted to each developer
@@ -231,6 +235,57 @@ any UI edit that uses them. Each phase deletes the path it replaces.
 | C6 | Personalization: trigger rules gain profile conditions (level, term known/unknown); prompt assembly reads the profile (`user.profile`) | `guidance/mod.rs`, rule files, prompt assembly | the same trigger shows a different guide to a beginner vs an expert profile |
 | C7 | Onboarding view: "Point me at your projects / Connect GitHub", renders the captured stats (dumb UI) | plan 0001 UI phase files | first run → stats fill in live as the scan runs |
 
+### Part D — MCPL: scripted events the AI runs with the operator
+
+Added 2026-11-11 at owner direction ("MCP for learning"). Guides (Part B)
+*show* something when a signal fires. MCPL lets the AI *run* a scripted
+event: present a screen, ask the operator, collect the answer, then act in
+DevPulse or in the editor as the operator would, and record every step so the
+operator learns by watching the exchange.
+
+How it is built, from shipping practice (check each against the current spec
+in D1, because MCP Apps and elicitation have moved between spec versions):
+
+- **Scripts are data.** A scenario is a list of steps — `present`, `ask`,
+  `collect`, `collect_secret`, `act`, `verify`, `teach` — in rule files beside
+  the guidance rules. Same trigger type as Part B, so a signal can start a
+  scenario. Nothing about a scenario is compiled in.
+- **Actions are a catalog.** Each action has an id, a surface (`devpulse` or
+  `devforge`), a risk (`read`, `write`, `destructive`) and a confirm policy.
+  The AI can only name catalog ids; an id not in the catalog does not run.
+  `destructive` always asks the operator first. The catalog is configuration
+  with shipped defaults and user overrides, like `signals.toml` (A2c).
+- **Asking the operator is MCP elicitation.** Clyffy's MCP server sends a
+  form request; DevPulse renders it with ColdLight and returns the answer.
+- **Sensitive input never passes through the model.** `collect_secret` uses
+  elicitation's URL mode: DevPulse opens its own window, the value goes to the
+  OS keyring through the kernel's existing `keyring` dependency, and the model
+  receives only a reference (`secret://<id>`). Sync of those secrets to the
+  operator's vaultix.cloud account (and the minimal free tier when none
+  exists) is a later phase whose spec the owner supplies.
+- **Rich prompts are MCP Apps (`ui://` resources) or A2UI**, rendered through
+  ColdLight components. The renderer is generic ColdLight; chat-specific
+  presets stay in `domains/chat`.
+- **Acting in the editor is VS Code commands.** Nearly every action in VS Code
+  is a named command, and an extension can run it. The DevPulse extension
+  (plan 0010) runs allow-listed `devforge` actions; DevPulse's own screens run
+  `devpulse` actions through Rust intents, never from UI logic.
+- **The record is the learning.** Every step, the operator's answer and the
+  action taken ride the signal fabric as an `Mcpl` signal and are stored in
+  Turso (one connection per operation). The developer profile (Part C) reads
+  them.
+
+| # | Outcome | Files | Live check |
+| --- | --- | --- | --- |
+| D1 | Contract: scenario + action-catalog types, parsed from rule files; tests parse every shipped file and reject unknown step kinds, action ids and anchors. Spec check recorded: current MCP elicitation (form + URL mode) and MCP Apps versions; whether the pinned `rmcp` supports them (upgrade to latest stable if not, as its own step) | `kernel/devpulse-clyffy/src/mcpl/{mod.rs, scenario.rs, actions.rs}`, `config/mcpl/actions.default.toml`, `config/mcpl/scenarios/first-project.toml` | `cargo test -p devpulse-clyffy`: every file parses; a bad id fails |
+| D2 | Runner + record: a scenario advances step by step, each step publishes an `Mcpl` signal and writes an `mcpl_steps` row | `mcpl/runner.rs`, `mcpl/record.rs`, `signals/variants.rs`, `signals/spec.rs`, contract test | tests on real Turso; signal and row match per step |
+| D3 | MCP surface: Clyffy's MCP server exposes `mcpl_list`, `mcpl_start`, `mcpl_step`; `ask`/`collect` go out as elicitation form requests | MCP server tool module, `mcpl/mod.rs`, server registration | Claude Code connected over stdio starts `first-project`; the form appears in DevPulse; the answer reaches the runner |
+| D4 | `collect_secret`: URL-mode elicitation → DevPulse secure window → keyring; model gets `secret://<id>` only | `mcpl/secrets.rs`, a Tauri command, the secure window route | a test key is stored; the MCP transcript and Turso row contain only the reference |
+| D5 | `devpulse` actions: open a route, highlight an anchor (B5 `guideAnchor`), fill a field — through Rust intents | `commands/mcpl.rs`, `commands/mod.rs`, `src-tauri/src/lib.rs`, `mcpl.service.ts`, `mcpl.state.svelte.ts` | the scenario opens Projects and highlights "Add project" |
+| D6 | `devforge` actions through the DevPulse extension (needs plan 0010 B3; the visible highlight, narration and code view are plan 0010 B4) | extension command bridge, `actions.default.toml` | the scenario opens a file and a terminal in DevForge |
+| D7 | Rich prompts: MCP Apps / A2UI view rendered with ColdLight | ColdLight renderer kind, chat preset in `domains/chat` | an A2UI form from the scenario renders with ColdLight tokens |
+| D8 | Gates: an action outside the catalog is refused and logged; `destructive` cannot run without an operator confirmation row | runner, contract test | refusal test; confirmation row present for every destructive step |
+
 ## Decisions needed
 
 1. Placement: rule data, knowledge content and the developer profile in
@@ -255,6 +310,16 @@ any UI edit that uses them. Each phase deletes the path it replaces.
    no-auto-load directive. Recommended.
 10. GitHub sign-in by OAuth device flow with the token in the OS keychain
     (C3). Confirm against GitHub's current docs in C3.
+11. MCPL placement: scenarios, the action catalog and the runner in
+    `kernel-clyffy` (they drive the AI connection); the action executors in
+    the desktop shell and the DevPulse extension. Confirm.
+12. Clyffy's MCP server: the live one is `systems/devpulse-engine/src/claude/mcp/`
+    (`rmcp`). By the kernel rule it belongs in the kernel. Move it before D3,
+    or build D3 where it is and move it later?
+13. vaultix.cloud / shippin sync for secrets (D4 follow-on): where is the spec
+    — API, free-tier terms, account link? Not found in the repo.
+14. First scenario: `first-project` (create a project, open it in DevForge,
+    run it). Or another?
 
 ## Verification
 
@@ -324,3 +389,10 @@ any UI edit that uses them. Each phase deletes the path it replaces.
   clippy/test output; `RUSTC_WRAPPER` is set in three places; (3) clippy on a single library crate
   resolves its own feature set, so it builds a separate artifact set once (cargo feature
   unification, not thrash). CI's clippy step is unchanged (clean runner).
+- 2026-11-11 — Part D (MCPL) added at owner direction: scripted events the AI
+  runs with the operator, built on the fabric (A) and guide triggers (B).
+  Grounded in the repo: no MCPL text exists anywhere active (the only match is
+  inside the unopened `recovered/.../design.zip`); the WardenClyffe specs
+  already plan elicitation (`clyffy-mcp-server-spec.md:57`) and MCP Apps +
+  elicitation (`claude-integration-plan.md:99`); the kernel already depends on
+  `keyring`. Editor actions depend on plan 0010. Not started.

@@ -1,5 +1,13 @@
 # ColdLight Design System — Master Plan
 
+> **Current owner direction (2026-11-07):** Shared widget/component foundations
+> and semantic/composite/component style tokens belong under design; a feature's
+> widget UI, types and variant tokens stay colocated in its UI boundary. CSS is
+> generated, and index.css aggregates named files. Active package imports and the
+> recovered design tree still need ownership reconciliation. See the [fabric
+> clarification](../../../../../.plan/0009-repo--wire-recovered-code.md#owner-clarification--the-app-is-the-fabric-2026-11-07)
+> and plan 0006; this note does not mark migration complete.
+
 > **@devpulse/coldlight** v0.3.0 (Updated 2026-03-16)
 >
 > ColdLight is a **visual compiler** — Style Dictionary 5 is the engine that drives CSS generation, TypeScript type generation, and token manifest generation. Everything downstream (components, blocks, recipes, presets, VPB controls) consumes what SD5 produces.
