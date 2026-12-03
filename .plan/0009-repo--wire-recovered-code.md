@@ -62,6 +62,34 @@ Order, one verified commit each:
 3. **The 114 excluded and 7 undeclared files, a folder at a time:** each file
    is wired into its live owner or recorded as the older version of one,
    imports fixed to the live owners, its exclusion removed, build green.
+   Classified 2026-12-03 (each verdict read against the live code with
+   path:line evidence; spot-checked):
+   - **114 older versions of live code.** Their jobs are done live elsewhere:
+     the sidecar commands were renamed (`ollama_*`, `surreal_*`), DevForge
+     REH boots through the engine service, boot status flows through the
+     signal fabric, libSQL became Turso, the wizard steps were absorbed into
+     `SetupWizardOverlay` views, devtool navigation is built from route
+     folders (plan 0008), the VPB shell absorbed its old panels, and the
+     pre-SvelteKit entries and TS-authored token builders were replaced by
+     SvelteKit and the DTCG build. 11 of them are header-only stubs. They
+     stay excluded; removing any is the owner's call per item.
+   - **5 lost: the token-build checks and one test.** `kind-coverage`
+     (.mjs/.ts), `registry-refs`, `token-contract` and
+     `scripts/dev/file-schema.test.ts`. They go into plan 0006 T1a.
+     Evidence the gap is live: `borderRise` is a listed primitive with
+     source tokens, but no `--border-rise-*` is emitted, while
+     `GlassButton.svelte:77` and `GlassCard.svelte:49` use it.
+   - **2 unclear:** chat `StatusBar.svelte` and `QuickMenu.svelte` under
+     `layouts/chat/components/`, header-only, nothing to recover.
+   - **Small behaviours with no live counterpart:** the libSQL devtool's
+     `SELECT 1` debug probe (Turso's devtool has none), a per-hardware table
+     of installed llama-server builds, the per-hub glass tint.
+   - **Live defects found on the way:** the setup wizard still asks the
+     experience level (`WelcomeView`) and sends it to `update_user_profile`,
+     which drops it, but plan 0001 settled item 6 says skill level is never
+     asked. `CLAUDE.md` names `src/lib/devtools/registry.ts` (+ `meta.ts`) as
+     the devtool SSOT; both are excluded older files and the route folders
+     are the source.
 4. **The ColdLight phases** (plan 0006 T0b onward) absorb the March design
    tree.
 
