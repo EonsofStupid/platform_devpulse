@@ -47,8 +47,18 @@ Order, one verified commit each:
 1. **CI stops gating on provenance.** `restore_history.py --check` stays and
    runs by hand; the original bytes stay in Git history at each row's
    `copied_from`. Done 2026-12-03.
-2. **Baseline the real build:** the desktop production build and the Rust
-   workspace, so every later step is measured against a build, not a check.
+2. **Baseline the real build:** `cargo xtask build-release --portable-only`,
+   so every later step is measured against a build, not a check. Done
+   2026-12-03. The first run compiled (27 min cold) and its launch check
+   failed: the smoke test read `%APPDATA%` while the app writes
+   `.userdata/logs/boot.log` (it had reached `[READY]` in 4.8 s). The
+   smoke test now resolves the data folder in the app's own order
+   (`paths.rs`). Rerun: all stages pass, ready in 5.4 s, portable zip
+   259 MB. Still open: the build's npm SBOM step cannot start `pnpm` on
+   Windows (`program not found`), so the SBOM lists Rust only; and
+   `interfaces/desktop/dist/` is tracked build output (restored by
+   `ca30084c`), so every build rewrites `index.html`, `_app/env.js` and
+   `_app/version.json` in the working tree.
 3. **The 114 excluded and 7 undeclared files, a folder at a time:** each file
    is wired into its live owner or recorded as the older version of one,
    imports fixed to the live owners, its exclusion removed, build green.

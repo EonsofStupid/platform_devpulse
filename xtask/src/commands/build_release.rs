@@ -626,7 +626,8 @@ fn run_inner(ws: &Workspace, sink: &EventSink, portable_only: bool) -> anyhow::R
     }
 
     // ── Stage 11: Automated smoke test ──
-    // Launch the standalone exe, poll :8822/health for up to 90s, kill
+    // Launch the standalone exe, poll its boot log for `[READY]` for up to
+    // 90s (see `crate::smoke`), kill
     // the child. If the app never reported healthy we quarantine every
     // artifact (standalone + installers) by prepending `REJECTED-` so
     // a broken installer is not mistaken for a shippable one. This is
@@ -640,7 +641,7 @@ fn run_inner(ws: &Workspace, sink: &EventSink, portable_only: bool) -> anyhow::R
         stage::section("Smoke test");
         let smoke_guard = sink.start("smoke-test");
         println!(
-            "  Launching {} and polling http://127.0.0.1:8822/health  (timeout 90s)…",
+            "  Launching {} and waiting for [READY] in its boot log  (timeout 90s)…",
             standalone.display(),
         );
         let result = crate::smoke::run_smoke(&standalone);
@@ -656,7 +657,7 @@ fn run_inner(ws: &Workspace, sink: &EventSink, portable_only: bool) -> anyhow::R
                         .classification("smoke_unhealthy_or_timeout")
                         .detail(r.summary())
                         .hint(
-                            "app launched but never reported healthy on :8822 — \
+                            "app launched but its boot log never reached [READY] — \
                              check .userdata/logs/boot.log for the stalled stage",
                         ),
                 );
@@ -717,7 +718,7 @@ fn run_inner(ws: &Workspace, sink: &EventSink, portable_only: bool) -> anyhow::R
     println!();
     if smoke_passed {
         println!("  Smoke test: PASSED");
-        println!("    :8822/health answered healthy after launching the standalone exe.");
+        println!("    The standalone exe booted and confirmed every critical service.");
     } else if smoke_result.is_none() {
         println!("  Smoke test: SKIPPED (no standalone exe to exercise)");
     } else {

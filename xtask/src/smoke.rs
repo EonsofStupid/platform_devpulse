@@ -13,14 +13,11 @@
 //!
 //! # Why not the `SurrealDB` sidecar :8822/health
 //!
-//! The previous revision of this file probed `http://127.0.0.1:8822/health`
-//! and verified a `surreal-version:` response header. That contract was
-//! tied to the `SurrealDB` SIDECAR architecture. The platform has since
-//! moved to **embedded** `SurrealKV` (`kv-surrealkv` in-process, no HTTP,
-//! no port — see `project_surreal_purpose`), so :8822 intentionally no
-//! longer answers. Polling it produces a guaranteed timeout, masking
-//! a perfectly healthy boot. Reading the boot log follows the engine's
-//! current contract directly.
+//! An earlier revision probed `http://127.0.0.1:8822/health`. Surreal is
+//! one service among several (Turso, `DuckDB`, model loader, graph store);
+//! it runs as a supervised subprocess (plan 0007 Part S) and its readiness
+//! is one `[  OK ]` line in the boot log. `[READY]` covers every critical
+//! service, so the boot log is the stronger signal.
 //!
 //! # Why the boot log file (not stderr or a Tauri-served endpoint)
 //!
@@ -39,14 +36,19 @@
 //!
 //! # Boot log location
 //!
-//! Resolved from the Tauri app identifier `com.devpulse.desktop`:
-//! - Windows: `%APPDATA%\com.devpulse.desktop\logs\boot.log`
-//! - macOS:   `~/Library/Application Support/com.devpulse.desktop/logs/boot.log`
-//! - Linux:   `$XDG_DATA_HOME/com.devpulse.desktop/logs/boot.log`
-//!   (or `~/.local/share/com.devpulse.desktop/logs/boot.log`)
+//! `{data_dir}/logs/boot.log`, with `data_dir` found in the app's own order
+//! (`interfaces/desktop/src-tauri/src/paths.rs`, `resolve_data_dir`):
 //!
-//! The portable build also uses these paths because the bundled exe
-//! resolves `data_dir` via the same Tauri convention as a normal install.
+//! 1. `<exe_dir>/.userdata` — a portable folder's own data.
+//! 2. The first `.userdata` in up to six parents of `<exe_dir>` — a release
+//!    exe under `target/release/` uses the `DevPulse` folder's `.userdata`.
+//! 3. The OS app-data folder for `com.devpulse.desktop` — only when the exe
+//!    sits outside any `DevPulse` folder (`%APPDATA%` on Windows,
+//!    `~/Library/Application Support` on macOS, `$XDG_DATA_HOME` or
+//!    `~/.local/share` on Linux).
+//!
+//! The app's compile-time project root (its step 3) is the workspace root,
+//! which step 2 already reaches for an exe built inside the workspace.
 //!
 //! # Why not `--smoke-test-mode` in the app
 //!
@@ -151,7 +153,7 @@ pub fn run_smoke(exe: &Path) -> Result<SmokeResult> {
         anyhow::bail!("smoke target does not exist: {}", exe.display());
     }
 
-    let log_path = boot_log_path()
+    let log_path = boot_log_path(exe)
         .ok_or_else(|| anyhow::anyhow!("could not resolve data_dir for {APP_IDENTIFIER}"))?;
 
     // Snapshot the pre-spawn state so we only count READY/FAIL lines
@@ -304,14 +306,26 @@ fn read_boot_log(log_path: &Path, pre_mtime: Option<SystemTime>) -> BootLogState
     }
 }
 
-/// Resolve `{data_dir}/logs/boot.log` for the bundled app.
-///
-/// Mirrors what Tauri's `app_data_dir()` and `BootLog::open()` produce
-/// on the running app. We compute it from env vars instead of pulling
-/// `tauri` or `dirs` into xtask — those crates would balloon the build.
-fn boot_log_path() -> Option<PathBuf> {
-    let data_dir = app_data_dir()?;
+/// Parents of the exe's folder searched for `.userdata`. Must match
+/// `USERDATA_WALK_UP_LIMIT` in `interfaces/desktop/src-tauri/src/paths.rs`.
+const USERDATA_WALK_UP_LIMIT: usize = 6;
+
+/// Resolve `{data_dir}/logs/boot.log` for `exe`, in the app's own order
+/// (module docs, "Boot log location"). The OS fallback is computed from
+/// env vars instead of pulling `tauri` or `dirs` into xtask.
+fn boot_log_path(exe: &Path) -> Option<PathBuf> {
+    let data_dir = workspace_userdata(exe).or_else(app_data_dir)?;
     Some(data_dir.join("logs").join("boot.log"))
+}
+
+/// Steps 1 and 2 of the app's resolution: `<exe_dir>/.userdata`, then the
+/// first `.userdata` among up to [`USERDATA_WALK_UP_LIMIT`] parents.
+fn workspace_userdata(exe: &Path) -> Option<PathBuf> {
+    let exe_dir = exe.parent()?;
+    std::iter::once(exe_dir)
+        .chain(exe_dir.ancestors().skip(1).take(USERDATA_WALK_UP_LIMIT))
+        .map(|dir| dir.join(".userdata"))
+        .find(|candidate| candidate.is_dir())
 }
 
 #[cfg(target_os = "windows")]

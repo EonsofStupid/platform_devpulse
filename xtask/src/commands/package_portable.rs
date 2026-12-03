@@ -1132,9 +1132,7 @@ fn print_summary(plan: &PackagePlan, report: &PortableReport, zip_size: u64) {
     crate::xinfo!("  Smoke test:");
     crate::xinfo!("    1. cd \"{}\"", plan.portable_dir.display());
     crate::xinfo!("    2. Run {}", plan.exe_name);
-    crate::xinfo!(
-        "    3. Expect: window opens, services start, `http://127.0.0.1:8822/health` healthy."
-    );
+    crate::xinfo!("    3. Expect: window opens; .userdata/logs/boot.log ends with [READY].");
     crate::xinfo!("");
 }
 
