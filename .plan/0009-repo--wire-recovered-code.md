@@ -8,7 +8,7 @@ touches: [kernel-clyffy, engine, desktop, desktop-coldlight]
 status: in-progress
 owner: Jesse Hades Hall
 created: 2026-10-24
-updated: 2026-11-02
+updated: 2026-12-03
 supersedes: []
 specs:
   - CLAUDE.md
@@ -25,6 +25,35 @@ Reconcile existing implementations without overwriting or discarding authored
 work. AI configuration and connection/execution logic belong under `kernel/`,
 with configurable endpoints. Restore functioning consumers directly; do not
 introduce compatibility layers or parallel replacement implementations.
+
+## Back to a real build — 2026-12-03
+
+Owner, 2026-12-02/03: the files should have been restored to their
+locations and then fixed, "as a true senior dev would during pre-release";
+"lets get this moving forward to a real build".
+
+Where it stood (measured 2026-12-03): 6,034 of 6,081 deleted files are at
+their original or recorded paths and 47 stay staged. 5,246 of the restored
+files also keep a second copy under `recovered/`. 4,165 restored files are the
+March design tree under `src/lib/design/`, which is a second ColdLight and is
+absorbed into `packages/coldlight` by plan 0006 T0–T1z, not fixed in place.
+Outside it, about 100 restored desktop files already compile, 114 sit in the
+desktop `tsconfig.json` exclusions, and 7 restored Tauri command files are not
+declared as modules. The CI provenance job held every restored file to its old
+bytes unless a digest and note were recorded, so each fix cost bookkeeping.
+
+Order, one verified commit each:
+
+1. **CI stops gating on provenance.** `restore_history.py --check` stays and
+   runs by hand; the original bytes stay in Git history at each row's
+   `copied_from`. Done 2026-12-03.
+2. **Baseline the real build:** the desktop production build and the Rust
+   workspace, so every later step is measured against a build, not a check.
+3. **The 114 excluded and 7 undeclared files, a folder at a time:** each file
+   is wired into its live owner or recorded as the older version of one,
+   imports fixed to the live owners, its exclusion removed, build green.
+4. **The ColdLight phases** (plan 0006 T0b onward) absorb the March design
+   tree.
 
 ## Restoration and lighter checks — 2026-11-06
 
